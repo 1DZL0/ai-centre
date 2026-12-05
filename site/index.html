@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Centre: AI research in one place</title>
+<meta name="description" content="AI research in one place: new papers, conference deadlines in your own time, what labs and institutes publish, news and policy, collected from more than a hundred sources.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Centre">
+<meta property="og:description" content="AI research in one place: papers, conferences, labs, news and policy.">
+<meta property="og:image" content="og.png">
+<meta property="og:url" content="./">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="AI Centre daily digest" href="digest.xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" id="skip" href="#main">Skip to content</a>
+<div class="app">
+  <header class="top">
+    <h1><a class="brand" href="./"><svg class="mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="#2a78d6" stroke-width="5" stroke-dasharray="11.31 72.26" stroke-dashoffset="0.00" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#eb6834" stroke-width="5" stroke-dasharray="10.58 72.26" stroke-dashoffset="-13.01" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#1baf7a" stroke-width="5" stroke-dasharray="19.98 72.26" stroke-dashoffset="-25.29" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#eda100" stroke-width="5" stroke-dasharray="9.14 72.26" stroke-dashoffset="-46.97" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#e87ba4" stroke-width="5" stroke-dasharray="5.53 72.26" stroke-dashoffset="-57.81" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#6250d6" stroke-width="5" stroke-dasharray="5.53 72.26" stroke-dashoffset="-65.03" transform="rotate(-90 16 16)"/><circle class="c" cx="16" cy="16" r="4.3" fill="#12151a"/></svg>AI Centre</a></h1>
+    <div class="tabs" role="tablist" aria-label="Views"><button class="tab on" id="tab-map" role="tab" aria-selected="true" aria-controls="view-map">Map</button><button class="tab" id="tab-screen" role="tab" aria-selected="false" aria-controls="grid" tabindex="-1">Screen</button><button class="tab" id="tab-daily" role="tab" aria-selected="false" aria-controls="view-daily" tabindex="-1">Daily</button><button class="tab" id="tab-watch" role="tab" aria-selected="false" aria-controls="view-watch" tabindex="-1">Watchlist</button><button class="tab" id="tab-papers" role="tab" aria-selected="false" aria-controls="view-papers" tabindex="-1">Papers</button><button class="tab" id="tab-conf" role="tab" aria-selected="false" aria-controls="view-conf" tabindex="-1">Conferences</button><button class="tab" id="tab-sources" role="tab" aria-selected="false" aria-controls="view-sources" tabindex="-1">Sources</button></div>
+    <span id="clock"></span>
+    <input id="q" type="search" placeholder="Search every tab (press /)" aria-label="Search every tab. Every word must match. Escape leaves the box and keeps the search.">
+    <button class="btn" id="clear" hidden>Clear filter</button>
+    <button class="btn solid" id="fresh" hidden>New data. Reload</button>
+    <button class="btn" id="srcbtn" title="Where everything comes from and how fresh it is">Sources</button>
+    <button class="btn" id="aboutbtn">About</button>
+    <span id="updated">Loading…</span>
+    <nav class="found" id="found" aria-label="What the search finds in every tab" hidden></nav>
+  </header>
+  <div class="tape" id="tape">
+    <button class="tapebtn" id="tape-toggle" aria-pressed="false" aria-label="Pause the moving topics" title="Pause the moving topics"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path class="ico-pause" d="M2 1h2v8H2zM6 1h2v8H6z"/><path class="ico-play" d="M2 1l7 4-7 4z"/></svg></button>
+    <div class="tapewin" id="tapewin" role="toolbar" aria-label="Topics in the last three days. Pick one to search for it."><div class="run" id="run"></div></div>
+  </div>
+  <main id="main" tabindex="-1">
+  <div class="mapview" id="view-map" role="tabpanel" aria-labelledby="tab-map">
+    <div class="stage">
+      <div class="mapbar" id="mapbar">
+        <div class="seg" id="lens" role="group" aria-label="What the map shows"><button data-lens="news" class="on" aria-pressed="true">News</button><button data-lens="papers" aria-pressed="false">Papers</button></div>
+        <div class="seg" id="window" role="group" aria-label="Time window"><button data-days="1" aria-pressed="false">24 hours</button><button data-days="3" class="on" aria-pressed="true">3 days</button><button data-days="7" aria-pressed="false">Week</button><button data-days="14" aria-pressed="false">2 weeks</button></div>
+        <div class="legend" id="legend" role="group" aria-label="Areas"></div>
+      </div>
+      <div class="board" id="board">
+        <div class="intro" id="intro" role="region" aria-label="Welcome" hidden>
+          <p><b>Welcome to AI Centre.</b> AI research in one place. This map shows the topics in the headlines of the last few days: each bubble is a topic, so pick one to read its headlines. The Papers tab lists the week's new papers and the ones people vote for, Conferences has deadlines in your own time, and Sources shows where it all comes from, how fresh it is and what is left out.</p>
+          <div><button class="btn" id="intro-more">How it works</button><button class="btn solid" id="intro-ok">Got it</button></div>
+        </div>
+        <svg id="map" role="group" aria-label="Map of topics in the news, or of new AI papers. The up and down arrow keys move between topics, Tab leaves the map."><g id="mapzoom"></g></svg>
+        <div class="zoomer"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit the whole map">Fit</button></div>
+      </div>
+      <p class="maphint" id="maphint"></p>
+    </div>
+    <aside class="panel" id="detail" aria-labelledby="detail-title" data-refocus="detail-title">
+      <header><h2 id="detail-title" tabindex="-1">Right now</h2><button class="btn" id="detail-copy" title="Copy the address of this view, with what is picked" hidden>Copy link</button><button class="btn" id="detail-close" hidden>Back</button></header>
+      <div class="body" id="detail-body" data-rove role="group" aria-label="Details. The up and down arrow keys move along this list, Tab leaves it, Escape goes back."></div>
+    </aside>
+  </div>
+  <div class="daily" id="view-daily" role="tabpanel" aria-labelledby="tab-daily" hidden>
+    <aside class="panel" aria-labelledby="days-h">
+      <header><h2 id="days-h">Days</h2><a class="meta" href="digest.xml" title="An Atom feed with one entry for each complete day, for a feed reader">Digest feed</a></header>
+      <div class="findbar"><input id="find" type="search" placeholder="Search every day" aria-label="Search every day"><button class="btn" id="find-go">Search</button></div>
+      <p class="daynote">Each day runs from midnight to midnight UTC, and the times on these pages are UTC.<span id="digest-note"></span></p>
+      <div class="body" id="days-list" data-refocus="day-h" data-rove role="group" aria-label="The week, the month and the days. The up and down arrow keys move along this list, Tab leaves it."></div>
+    </aside>
+    <div class="page" id="day-page" data-refocus="day-h"></div>
+  </div>
+  <div class="watch" id="view-watch" role="tabpanel" aria-labelledby="tab-watch" hidden>
+    <div class="page" id="watch-page" data-refocus="watch-h"></div>
+  </div>
+  <div class="solo" id="view-papers" role="tabpanel" aria-labelledby="tab-papers" hidden>
+    <div class="page" id="papers-page" data-refocus="papers-h"></div>
+  </div>
+  <div class="solo" id="view-conf" role="tabpanel" aria-labelledby="tab-conf" hidden>
+    <div class="page" id="conf-page" data-refocus="conf-h"></div>
+  </div>
+  <div class="solo" id="view-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+    <div class="page" id="src-page" data-refocus="src-h">
+      <div class="pagehead"><h2 id="src-h" tabindex="-1">Sources and methods</h2><p class="hint" id="src-sum"></p></div>
+      <div class="seg" id="src-sec" role="group" aria-label="Section"><button data-sec="list" data-key="sec:list" class="on" aria-pressed="true">Sources</button><button data-sec="methods" data-key="sec:methods" aria-pressed="false">How it is put together</button><button data-sec="about" data-key="sec:about" aria-pressed="false">About</button></div>
+      <div id="src-list"></div>
+      <div class="prose" id="src-methods" hidden>
+        <p>No headline or count on this site is typed in by hand, and no date except in the conference entries and series named below: a program collects what the sources publish, and this page turns it into the views you see. What is made by hand is the list of sources with each one's area, organisation and filters, the list of names and their spellings, a short list of conference entries checked on the official sites, a list of well-known conference series with the year of each one's last edition, the venues taken from ccf-deadlines outside its AI area, the field and the spelling given to some conferences, and the lists of common words that are not topics. Each step is described below with its limits, so you can judge how far to trust it.</p>
+        <h3>Collecting</h3>
+        <p>A program reads each of the <span class="src-n">many</span> sources in the Sources table: <span id="m-how">most through the feed they publish for programs, some by reading their web page and some through a public data address</span>. <span id="m-runs">When it ran is recorded with the data.</span> It keeps the items dated within the last 14 days. From one run it takes at most 15 items per source, or the number the Sources table gives after "up to" for that source. A source that does not answer is skipped and shown as failing, with how many runs in a row it has failed. A web page, whether a source's listing or an article opened for its date, is read only when the site's robots.txt allows it: a listing it forbids shows as failing. Feeds and data addresses are published for programs and are read without that check. A run starts no new request after 15 minutes and finishes with what it has, and a reply larger than 5 MB is refused.</p>
+        <h3>What is left out</h3>
+        <p><span id="m-ai">Some</span> sources cover more than AI and are filtered, marked "AI only" in the Sources table: a post is kept only when its title or summary has a word from a fixed list of AI words, such as the names of labs and models, "AI", "agents", "chips" or "robot". The filter is crude. It keeps a post that uses "chips" or "agents" in another sense and drops an AI story that uses none of the words. For those sources "Quiet" can mean that nothing matched. <span id="m-only"></span> A web page without a feed is read by taking the links whose address fits a pattern set for that source, so "Quiet" there can mean that no link fitted. For some sources, links that are not posts, such as a team page or one chapter of a report, are skipped by a second address pattern: the Sources table does not mark those sources. For a source set up that way, three or more posts published within a few minutes of one another are taken as the sections of one report: the one published last stays as the item and its preview names up to 12 of the others. A feed lists only its latest posts, so a busy source can lose items between two runs, and more of them across a long stop in collecting. X (Twitter) is not among the sources, though another source can link to a post there.</p>
+        <h3>What each date means</h3>
+        <p>A headline's date is the publication time its feed gives, or the feed's "updated" time when it gives no publication time. A web page without a feed is dated from its listing when the listing writes a date. Otherwise the program opens the article, at most 20 per source in one run while the rest wait for a later run, and takes the publication date stated there. A listing or an article that states only the day is dated 12:00 UTC of that day, and one that states only a month 12:00 UTC on the first of that month: such an item shows its day or month with no time of day, and sorts as if published at noon UTC. When no date is found at all, a post met on the first read of its source is taken as old and left out. One met later is dated no later than the time it was found and no newer than the dated post listed above it on the page, and is marked "date found, not published". No item is dated in the future.</p>
+        <p>A paper's date is its publication date: the submission time arXiv gives, or for a paper that is not on arXiv the date the site listing it states. A paper has a second date, when it was listed. For Hugging Face that is the day it put the paper on its daily list, shown as "trending since". alphaXiv states no listing date, so there it is the time of the collection run that first found the paper on its list, shown as "first seen on alphaXiv". When that run is the first on record, or the first after a stop of more than 12 hours, the paper may have been on the list for days already, and the label reads "on or before". A paper from arXiv's own feed is filed under the day arXiv announced it, which is no trending date. On the wire, in the area tiles, on the Daily tab, in the per-day charts and in the daily feed a paper is filed under this second date, and its row gives the publication day when that is another day. A paper known only from the paper map shows the day Paperscape listed it, not a publication date. Times are shown in your own time zone, except on the Daily tab and in the per-day charts, which keep to UTC days and say so. A conference deadline is shown in your time zone, with the same moment in the zone it was set in beside it.</p>
+        <h3>Duplicates</h3>
+        <p>When two sources list the same link it is shown once, and the other source is named under "Also listed by". Links are compared after removing tracking parameters, "www." and a trailing slash. An article that sits on two sites under the same headline, such as a cross-post, is also shown once, under the earlier copy, when the headline is long enough to tell articles apart. A paper that both alphaXiv and Hugging Face list stays two items in the data, since each site has its own votes. The page shows it as one paper and counts it once on the wire, in the tiles and in the mention counts. The Daily tab and the chart of items per day on the Screen count both copies. The chart counts the items held now and a Daily page reads the record kept for its day, which still holds the few items that have since left the held set, so the Daily count for a day can be a little higher than the bar.</p>
+        <h3>Stories</h3>
+        <p>Articles from the last four days are compared by the words in their titles and summaries, weighted so that rare words count more. Two articles are compared only when they share at least three words. Articles that are alike enough and come from at least two publishers become one story. A story of several articles must also have a word of its own: one that at least half of its articles use and that is used mostly inside it. Papers and posts never form stories. Two feeds of one publisher count as one source. A source named under "Also listed by" counts as covering the story too, so a story can be one article that two publishers carry. Stories are ranked by how many sources cover them, each source counting half as much for every 24 hours since its newest article, and the 20 highest are kept. The day, week and month views of the Daily tab order stories by the number of sources alone. This is word statistics, not reading: unrelated headlines that share unusual words can be grouped, and one event told in different words can be split.</p>
+        <h3>Topics and names</h3>
+        <p>Topics are the words and word pairs in headlines, counted per day and per source after common words are dropped. Paper titles and posts count towards topics only when one area is selected, and a word in a post counts only when a headline or a paper title also uses it. A topic is shown when enough sources used it in the window: three on the moving tape and in the Screen's table, two when one area is selected. The map asks for two sources over 24 hours or inside one area, four over three days and five over a week or two. The tape holds at most 26 topics, the table 40 and the map 44, or 20 on a small screen. Names (labs, companies, institutes, models, benchmarks, people and policies) are found by matching a hand-kept list of names and their spellings against each title and the first 300 characters of its summary, as whole words. Both are plain word matching: a name that is also an ordinary word can match wrongly, and a name that is not on the list is never found.</p>
+        <p>A mention of a name is a headline, a post or a paper summary from someone else that names it. What a name published itself and the papers listed under it are counted apart, so the numbers on a name's card, its row and its page never count one item twice, and they mean the same thing in all three places. They cover the 14 days the data holds.</p>
+        <h3>Who published it, and whose paper it is</h3>
+        <p>"Published by" lists what an organisation wrote itself: the items of its own feed or page, without those the collector can tell are someone else's, such as press coverage an institute lists on its site or a community post on a platform it runs. "Papers listed under" a name matches the organisations alphaXiv gives for a paper against the same hand-kept list of names. Hugging Face names only who shared a paper there, which is not used. Only papers that reached one of the two trending lists are counted, never arXiv as a whole. An institution that is not on the list of names has no page, and a paper for which alphaXiv gives no organisation is counted for no one. These counts are a floor, not a total.</p>
+        <h3>Papers: the trending lists and their votes</h3>
+        <p>Trending papers come from two lists: alphaXiv's "Hot" list for the last seven days, of which the first 40 papers are read on each run, and Hugging Face's daily papers, of which the newest 60 are read on each run and each past day's whole list once that day is well over. A paper stays for 14 days from the day it was listed. alphaXiv's list covers all of arXiv, so a paper whose main arXiv category is not an AI one is left out. Hugging Face's list is kept whole: a paper there from outside the AI categories is shown under Other, next to neural computing and information retrieval. Papers from arXiv's own feed appear on the wire and the Daily tab but were never on a trending list, so they are not counted as trending. A paper on both lists is one paper here. "Most voted" orders by the two sites' votes added together, and that total is shown on each row.</p>
+        <p>A vote count is read whenever the paper is on a list during a run. For papers that have dropped off the lists, a limited number per site are read again on each run from the paper's own page, the stalest first. So the counts differ in age: each one says how long ago it was read and links to the page it came from, where you can check it.</p>
+        <h3>Papers: the week's list and the map</h3>
+        <p>"All new this week" is read from arXiv's own listing: every paper submitted in the last seven days whose main category is an AI one (computer vision, machine learning, language, AI, multi-agent systems, robotics, neural computing or information retrieval), with its authors, its categories and the first 400 characters of its abstract. It is read again at most every 12 hours. arXiv shows a paper a day or more after it was submitted and not at weekends, so the newest days fill in later. When arXiv stops answering part way through, the list says that it is not complete. <span id="m-week"></span> A paper's field (Vision, Machine learning, Language, AI and agents, Robotics or Other) comes from its main arXiv category. In the week's list Other is neural computing and information retrieval. Among the trending papers it also holds the Hugging Face papers from outside the AI categories.</p>
+        <p>The map shows the papers that <a href="https://paperscape.org/" target="_blank" rel="noopener">Paperscape</a> has placed, each dated by the day Paperscape listed it. Paperscape lays arXiv out by citations, so neighbours cite similar work. It can run days behind arXiv and does not place every paper, so the map holds fewer papers than the week's list: the line under the map gives the dates it covers, and the Sources tab says how many of the week's papers it has placed. Region names are the most telling title words of each cluster, picked automatically.</p>
+        <h3>Conferences</h3>
+        <p>Dates and deadlines come from two public lists, ccf-deadlines and ai-deadlines, each read at most every 12 hours, and from a short list of entries checked by hand on the conferences' own sites. ccf-deadlines covers all of computer science: its AI area is taken whole, with about 30 named venues from its other areas. ai-deadlines is taken whole. A conference in both lists, matched by its short name and year, is shown once. ccf-deadlines is used where it has a value, and ai-deadlines adds only the kinds of deadline ccf-deadlines lacks, so a deadline both lists give is shown as ccf-deadlines has it. A hand-checked entry replaces every field it gives, and the card names the page it was checked on and the day. A deadline whose date or time zone cannot be read is left out. An event stays for 60 days after it ends or after its last deadline.</p>
+        <p>Conference dates are the dates as the source words them, from the first day to the last. Whether those are the main conference days or the whole meeting with workshops and tutorials differs from source to source and is not recorded. A "paper" deadline is the main track's: a deadline whose label names a side track, such as short papers, demos or workshops, is listed as another deadline. A notification date is shown with the rest but is not a deadline, so it does not decide where a conference sorts.</p>
+        <p>An event is marked "sources disagree" when the two lists give paper deadlines more than a day apart, a different first day or a different town, and both versions are shown in each list's own words. A different last day is not flagged when the first day agrees. A hand-checked entry settles a disagreement about the fields it gives. Deadlines are converted to your time zone from the moment the source states, most often the end of a day "anywhere on earth" (UTC-12). Any source can lag behind a change, so confirm on the official site before you plan around a date. The series listed as "not announced yet" come from a hand-kept list of well-known series: one is shown when the sources hold no coming edition of it, with the last edition known, which is the later of the year typed in that list and the last edition the sources hold. A series that is not on the list is not shown there.</p>
+        <h3>Search</h3>
+        <p>The search box looks in every tab at once and shows the counts in a bar under the header, each a link to that tab. It finds what has every word you type, in any order. Capitals, accents and hyphens do not matter, so "tool use" finds "Tool-Use". A word of up to four letters must be a whole word, give or take a final s, and a longer one may be the start of a word. It looks in titles, summaries and source names, and for papers also in authors, organisations and abstracts. The Screen and the name pages hold the last 14 days. The search on the Daily tab reads the archive, which reaches further back, so the two can give different totals, and each says which days it covers.</p>
+        <h3>Incomplete days</h3>
+        <p>A day is "incomplete" when it began before collecting started, when it is still going, or when collecting stopped for more than 12 hours in or around it: a feed lists only its latest posts, so part of what was published during a long stop is lost. The newest day can be both still going and touched by a stop, and then says both. Incomplete days are marked on the Daily tab, drawn faint in the charts and left out of the daily feed, which is an Atom feed and stays empty until a day has been collected whole. Counts for incomplete days run low.</p>
+        <h3>Change figures</h3>
+        <p>Change figures use 24-hour days counted back from the last collection. For topics and names they compare the last three days, taken per day, with the average of the complete days among the eleven before them. The area tiles on the Screen compare the last 24 hours with the average of the complete days among the thirteen before, counting each paper once, when it was listed. A figure is given only when the days compared have no gap in collecting and at least two complete days are there to compare with, so the baseline can be as short as two days. It reads "new" when there was nothing before to compare with and "n/a" when no figure can be given.</p>
+        <h3>"New" on the Watchlist</h3>
+        <p>"New" means collected since you last opened the Watchlist in this browser, going by when the program first saw an item, not by its publication date.</p>
+        <h3>Known limits</h3>
+        <p>Like counts on posts are what they were the last time the post was among the latest read from its account. When a written briefing appears, an AI model wrote it from the day's headlines and it can be wrong. A "likely release" mark, and the list of likely releases in the week and month views, is a guess: it is put on a lab's own post when its title has a word such as "introducing", "launches" or "now available". It is wrong for some posts and misses a release worded differently, so it is never a full list of releases. The site has no way to tell you that a source changed its address or its layout, other than the source turning "Quiet" or "Failing" in the Sources table.</p>
+      </div>
+      <div class="prose" id="src-about" hidden>
+        <p>AI Centre collects what AI research and the world around it publishes and puts it in one place: new papers, conference dates and deadlines, what labs and institutes release, news, policy writing and posts. It reads <span class="src-n">many</span> sources. It is a set of plain files: there is no account and nothing to install.</p>
+        <h3>Search</h3>
+        <p>Type in the box at the top, or press / to jump to it. A bar under the header then counts what every tab holds for your words, and each count opens that tab with the search applied. Every word must match, capitals and hyphens do not matter, and Escape leaves the box without clearing it.</p>
+        <h3>Map</h3>
+        <p><b>News</b> draws the topics in the headlines of the chosen window as bubbles. A bigger bubble means more sources mention the topic, the ring shows which areas its headlines come from, and a line joins two topics that appear in the same headlines. <b>Papers</b> shows the new AI papers that Paperscape has placed on its map of arXiv, each as a dot. It opens on the newest week of them, and the line under the map gives the dates. Dots that sit close together cite similar work, and a ringed dot is on a trending list. Picking a dot brings it to the middle and draws lines to its nearest neighbours. With a search typed, what does not match fades and the line under the map says how many topics or papers do.</p>
+        <h3>Screen</h3>
+        <p>The same news as a dense market-style screen: a wire of everything held from the last 14 days, newest first, with each paper at the time it was listed, the top stories of the last four days, a table of topics, trending papers, posts and a chart of items per UTC day with the count on each bar.</p>
+        <h3>Daily</h3>
+        <p>One page per day, midnight to midnight UTC, with its times in UTC: the briefing when there is one, the top stories, the most mentioned names and topics, the papers listed or first seen trending that day and everything collected. It opens on the newest day, which is still filling up. <b>This week</b> and <b>This month</b> add the days up: the top stories, the most voted papers, the most mentioned names, what the names you follow published, and likely releases, guessed from the words of the labs' own headlines. The search there looks through the days the archive keeps, up to the last 60, and older days when you ask. The result says how many days that is. Each day that was collected whole is also published in an Atom <a href="digest.xml">feed</a> you can follow in a feed reader. <span id="a-digest"></span></p>
+        <h3>Watchlist</h3>
+        <p>Labs, companies, institutes, models, benchmarks, people and policies, with how often others mention them, what they published and the trending papers for which alphaXiv names them. Click a name for its page. Follow names, topics, sources or conferences with ☆ and the Watchlist shows one feed of what they published, their papers and what mentions them, newest first, with "new" marks for what was collected since you last opened it.</p>
+        <h3>Papers</h3>
+        <p><b>Trending</b> lists the papers on the trending lists of alphaXiv and Hugging Face from the last 7 or 14 days, with their authors, publication date, the day Hugging Face listed them or this site first saw them on alphaXiv, and each vote count with its age and a link to where it was read. <b>All new this week</b> lists the new AI papers submitted to arXiv in the last seven days with their abstracts, and says how complete the list is. Both can be searched, narrowed by field and by one or more institutions, and cut down to what you follow. Institutions are known only where alphaXiv names them.</p>
+        <h3>Conferences</h3>
+        <p>Upcoming deadlines, soonest first, shown in your own time zone with a countdown, next to the same moment in the zone the deadline was set in. A strip on top shows what is on now and what starts within 30 days. Every conference has its own address and a button that copies it. Any deadline or conference can be added to your calendar as a file made in your browser. Follow a conference with ☆ and its next deadline appears on your Watchlist. A well-known series from a hand-kept list is shown as not announced yet when the sources hold no coming edition of it.</p>
+        <h3>Previews and links</h3>
+        <p>Clicking a headline, paper or post opens a preview with its summary, other coverage of the same story, its topics and the names it mentions. Open the original from there, step through the list with the arrow keys, or hold Cmd (Mac) or Ctrl while clicking to go straight to the page. "Copy source link" copies the original's address and "Copy link to this view" copies this site's address with the preview open. Names, conferences and what is picked on the map have a copy-link button too.</p>
+        <h3>Getting around</h3>
+        <p>The browser's Back button retraces your steps inside the site: tabs, names, papers, conferences, days and previews. With a keyboard, the tabs, the moving tape, the bubbles of the map and the long lists of headlines, papers, names, conference cards and source rows are one Tab stop each: the arrow keys move along them and Tab leaves them. Filters, column headings and the links in the notes are each their own stop. Escape closes a preview, the welcome note and what is picked on the map.</p>
+        <h3>Where it comes from</h3>
+        <p>Every headline links to its publisher. The <button class="lnk" id="about-src">Sources</button> section lists every source with when it was last read, what is filtered and when the collector ran, and <button class="lnk" id="about-how">How it is put together</button> explains each step and its limits.</p>
+        <h3>Privacy</h3>
+        <p>No accounts, no cookies and no tracking. Fonts, scripts and data are served by this site, and the page asks no other site for anything. Your watchlist, when you last opened it, whether you paused the ticker and whether you closed the welcome note are kept in this browser only and never sent anywhere. Calendar files are made in your browser, and a copied link goes only to your clipboard.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid" id="grid" role="tabpanel" aria-labelledby="tab-screen" hidden>
+    <section class="panel" data-area="wire">
+      <header><h2>Wire</h2><span class="meta" id="wire-n"></span></header>
+      <div class="body"><div id="briefing"></div><div id="feed" data-rove role="group" aria-label="Wire. The up and down arrow keys move along the headlines, Tab leaves the list."></div></div>
+    </section>
+    <div class="tiles" id="tiles"></div>
+    <section class="panel" data-area="stories">
+      <header><h2>Top stories</h2><span class="meta" title="Articles of the last 4 days that are alike are grouped into a story. A story ranks by its sources, each counting half as much for every 24 hours since it wrote.">Last 4 days, by sources, newest weigh most</span></header>
+      <div class="body" id="stories" data-rove role="group" aria-label="Top stories. The up and down arrow keys move along the list, Tab leaves it."></div>
+    </section>
+    <section class="panel" data-area="movers">
+      <header><h2>Topics</h2><span class="meta" id="movers-note"></span></header>
+      <div class="body">
+        <div class="cols"><span>Topic</span><span>14 days</span><span title="Sources that mentioned it in the last 3 days">Src</span><span>Change</span></div>
+        <div id="movers" data-rove role="group" aria-label="Topics. The up and down arrow keys move along the list, Tab leaves it."></div>
+      </div>
+    </section>
+    <section class="panel" data-area="papers">
+      <header><h2>Trending papers</h2><span class="meta">Last 14 days, most votes on alphaXiv and Hugging Face</span></header>
+      <div class="body" id="papers" data-rove role="group" aria-label="Trending papers. The up and down arrow keys move along the list, Tab leaves it."></div>
+    </section>
+    <section class="panel" data-area="activity">
+      <header><h2>Activity</h2><span class="meta" id="activity-note">Items per UTC day, by area</span></header>
+      <div class="body" id="activity">
+        <svg id="days" viewBox="0 0 400 128" role="img" aria-label="Items per UTC day for the last two weeks, stacked by area, with the count on each bar"></svg>
+        <h3 class="sub">Busiest sources</h3>
+        <p class="cap">Items per UTC day over 14 days. A paper that two sites list counts once here, for one of them. The Items column of the Sources tab counts every copy held, so it can be higher.</p>
+        <div id="heat"></div>
+      </div>
+    </section>
+    <section class="panel" id="p-social" data-area="social">
+      <header><h2>Posts</h2><span class="meta">Most liked on Bluesky, last 4 days</span></header>
+      <div class="body" id="social" data-rove role="group" aria-label="Posts. The up and down arrow keys move along the list, Tab leaves it."></div>
+    </section>
+  </div>
+  </main>
+</div>
+<p class="vh" id="status" role="status"></p>
+<dialog id="preview" aria-labelledby="pv-title">
+  <div class="pv">
+    <header class="pv-head">
+      <button class="btn" id="pv-back" hidden>Back</button>
+      <span class="src" id="pv-src"></span>
+      <span class="pv-nav" id="pv-nav"><button class="btn icon" id="pv-prev" aria-label="Previous item">‹</button><span class="num" id="pv-pos"></span><button class="btn icon" id="pv-next" aria-label="Next item">›</button></span>
+      <button class="btn icon" data-close aria-label="Close preview">×</button>
+    </header>
+    <div class="pv-body" id="pv-body"></div>
+    <footer class="pv-foot">
+      <a class="btn solid" id="pv-open" target="_blank" rel="noopener">Open in new tab</a>
+      <button class="btn" id="pv-copy" title="Copy the address of the original page">Copy source link</button>
+      <button class="btn" id="pv-copy-view" title="Copy the address of this view of AI Centre, with this preview open">Copy link to this view</button>
+      <span class="pv-host" id="pv-host"></span>
+    </footer>
+  </div>
+</dialog>
+<div id="tip" hidden></div>
+<script src="vendor/d3.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

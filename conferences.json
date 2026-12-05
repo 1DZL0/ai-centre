@@ -1,0 +1,326 @@
+{
+  "about": "Conference entries checked by hand on the conferences' own sites. Each event names the page it was checked on (official) and the day (checked). An entry replaces what the two deadline lists say for every field it has; one with deadlines gives the whole official timeline, in the site's own words. A date with no time means the end of that day in the given zone. Add an entry only for what the official page itself states, and update checked when you look again. An entry with kind review is a rolling review (ARR), not a meeting: it has deadlines and no dates or place. series are well-known conference series: the site shows one as 'not announced yet' while the data has no coming edition of it.",
+  "events": [
+    {
+      "title": "SaTML", "year": 2027, "full_name": "IEEE Conference on Secure and Trustworthy Machine Learning",
+      "official": "https://satml.org/", "checked": "2026-12-01",
+      "date_text": "May 3-6, 2027", "start": "2027-05-03", "end": "2027-05-06", "place": "Reykjavik, Iceland",
+      "note": "The workshops are on May 3, ahead of the main conference.",
+      "tags": ["machine-learning", "safety-and-security"],
+      "deadlines": [
+        {"type": "abstract", "label": "Mandatory abstract registration deadline", "date": "2026-09-22", "tz": "AoE"},
+        {"type": "paper", "label": "Paper submission deadline", "date": "2026-09-29", "tz": "AoE"},
+        {"type": "other", "label": "Anonymized artifacts updated by", "date": "2026-10-02", "tz": "AoE"},
+        {"type": "notification", "label": "Early reject notification", "date": "2026-11-04", "tz": "AoE"},
+        {"type": "rebuttal", "label": "Interactive discussion and revision phase ends", "date": "2026-12-09", "tz": "AoE", "note": "The phase runs from November 25 to December 9."},
+        {"type": "notification", "label": "Decision notification", "date": "2026-12-16", "tz": "AoE"},
+        {"type": "other", "label": "Final artifacts of accepted papers due on Zenodo", "date": "2027-01-14", "tz": "AoE"},
+        {"type": "other", "label": "Revisions due", "date": "2027-01-21", "tz": "AoE", "note": "For papers asked to revise at the decision on December 16."},
+        {"type": "notification", "label": "Revision notification", "date": "2027-02-01", "tz": "AoE"}
+      ]
+    },
+    {
+      "title": "RSS", "year": 2027, "full_name": "Robotics: Science and Systems",
+      "official": "https://roboticsconference.org/", "checked": "2026-12-01",
+      "date_text": "July 6-11, 2027", "start": "2027-07-06", "end": "2027-07-11", "place": "Athens, Greece",
+      "tags": ["robotics", "machine-learning"],
+      "deadlines": [
+        {"type": "abstract", "label": "Extended abstract submission deadline", "date": "2026-12-04", "tz": "AoE", "note": "Stage 1 of a two-stage process. Authors invited after stage 2 submit the full paper by April 16, 2027."},
+        {"type": "other", "label": "Workshop pre-proposal submission deadline", "date": "2026-12-20", "tz": "AoE"},
+        {"type": "notification", "label": "Decision stage 1 (reject or invitation to rebuttal)", "date": "2027-02-05", "tz": "AoE"},
+        {"type": "rebuttal", "label": "Rebuttal submission deadline", "date": "2027-02-12", "tz": "AoE"},
+        {"type": "notification", "label": "Decision stage 2 (reject or invitation to execute an extension charter)", "date": "2027-02-26", "tz": "AoE"},
+        {"type": "paper", "label": "Final paper submission deadline", "date": "2027-04-16", "tz": "AoE", "note": "Only for papers invited at decision stage 2."},
+        {"type": "supplementary", "label": "Supplementary material submission deadline", "date": "2027-04-19", "tz": "AoE"},
+        {"type": "notification", "label": "Paper acceptance notification", "date": "2027-04-30", "tz": "AoE"},
+        {"type": "camera_ready", "label": "Camera-ready paper submission", "date": "2027-05-14", "tz": "AoE"}
+      ]
+    },
+    {
+      "title": "NeurIPS", "year": 2026,
+      "official": "https://neurips.cc/Conferences/2026/Dates", "checked": "2026-12-01",
+      "date_text": "December 6-12 (Sydney), December 9-13 (Atlanta and Paris), 2026", "start": "2026-12-06", "end": "2026-12-13",
+      "note": "Sydney: expo December 6, tutorials December 7, main conference December 8 to 10, workshops and competitions December 11 and 12. Atlanta and Paris are satellite meetings from December 9."
+    },
+    {
+      "title": "ARR", "year": 2026, "full_name": "ACL Rolling Review, October 2026 cycle and what follows",
+      "official": "https://aclrollingreview.org/dates", "checked": "2026-12-01",
+      "kind": "review",
+      "note": "ACL Rolling Review is where papers for ACL, EMNLP, NAACL, EACL, AACL and COLING are submitted and reviewed. Its page gives days only; the conferences that use it state 11:59 pm UTC-12. Cycles after October 2026 were not on the page on the day it was checked, except that ACL 2027 takes submissions in January 2027.",
+      "tags": ["natural-language-processing"],
+      "deadlines": [
+        {"type": "paper", "label": "October 2026 cycle: submission deadline", "date": "2026-10-12", "tz": "AoE"},
+        {"type": "other", "label": "October 2026 cycle: reviewer registration", "date": "2026-10-14", "tz": "AoE"},
+        {"type": "other", "label": "October 2026 cycle: reviews due", "date": "2026-11-16", "tz": "AoE"},
+        {"type": "rebuttal", "label": "October 2026 cycle: author response ends", "date": "2026-11-30", "tz": "AoE", "note": "The author response runs from November 24 to November 30."},
+        {"type": "notification", "label": "October 2026 cycle: meta-reviews released", "date": "2026-12-17", "tz": "AoE"},
+        {"type": "other", "label": "October 2026 cycle ends", "date": "2026-12-20", "tz": "AoE"},
+        {"type": "other", "label": "Commitment date for NAACL 2027 and COLING 2027", "date": "2026-12-23", "tz": "AoE", "note": "For papers already reviewed in ARR; the final ARR submission date for both was October 12, 2026."},
+        {"type": "paper", "label": "Submission deadline for ACL 2027", "date": "2027-01-04", "tz": "AoE", "note": "The ARR page says January 2027; the day is from the ACL 2027 site, https://2027.aclweb.org/."}
+      ]
+    },
+    {
+      "title": "ACL", "year": 2027,
+      "official": "https://2027.aclweb.org/", "checked": "2026-12-01",
+      "date_text": "August 17-22, 2027", "start": "2027-08-17", "end": "2027-08-22", "place": "Kyoto, Japan",
+      "note": "Tutorials August 17, workshops August 18 and 19, main conference August 20 to 22. The commitment, notification and camera-ready dates were not announced on the day this was checked.",
+      "deadlines": [
+        {"type": "paper", "label": "ARR submission deadline", "date": "2027-01-04", "tz": "UTC-12"}
+      ]
+    },
+    {
+      "title": "NAACL", "year": 2027,
+      "official": "https://2027.naacl.org/", "checked": "2026-12-01",
+      "date_text": "June 1-5, 2027", "start": "2027-06-01", "end": "2027-06-05", "place": "San Francisco, California, USA",
+      "deadlines": [
+        {"type": "other", "label": "Workshop proposal deadline", "date": "2026-09-04", "tz": "UTC-12"},
+        {"type": "other", "label": "Tutorial proposal deadline", "date": "2026-10-02", "tz": "UTC-12"},
+        {"type": "paper", "label": "Main submission deadline (ARR)", "date": "2026-10-12", "tz": "UTC-12"},
+        {"type": "other", "label": "Industry track submission deadline", "date": "2026-10-31", "tz": "UTC-12"},
+        {"type": "other", "label": "System demo submission deadline", "date": "2026-12-04", "tz": "UTC-12"},
+        {"type": "other", "label": "NAACL commitment deadline", "date": "2026-12-23", "tz": "UTC-12", "note": "For papers already reviewed in ARR."},
+        {"type": "notification", "label": "Notification of acceptance (main and system demos)", "date": "2027-02-10", "tz": "UTC-12"},
+        {"type": "notification", "label": "Notification of acceptance (industry track)", "date": "2027-02-24", "tz": "UTC-12"},
+        {"type": "camera_ready", "label": "Camera-ready papers due (main and system demos)", "date": "2027-03-03", "tz": "UTC-12"}
+      ]
+    },
+    {
+      "title": "COLING", "year": 2027, "full_name": "International Conference on Computational Linguistics",
+      "official": "https://2027.coling-iccl.org/", "checked": "2026-12-01",
+      "date_text": "May 9-14, 2027", "start": "2027-05-09", "end": "2027-05-14", "place": "Macau, China",
+      "note": "Virtual conference May 6 and 7, tutorials May 9, main conference May 10 to 12, workshops May 13 and 14.",
+      "tags": ["natural-language-processing"],
+      "deadlines": [
+        {"type": "paper", "label": "ARR submission deadline", "date": "2026-10-12", "tz": "UTC-12"},
+        {"type": "other", "label": "Commitment after meta-reviews", "date": "2026-12-23", "tz": "UTC-12", "note": "For papers already reviewed in ARR."},
+        {"type": "notification", "label": "Notification of acceptance", "date": "2027-02-10", "tz": "UTC-12"}
+      ]
+    },
+    {
+      "title": "WWW", "year": 2027, "full_name": "The ACM Web Conference",
+      "official": "https://www2027.thewebconf.org/important-dates/", "checked": "2026-12-01",
+      "date_text": "May 10-14, 2027", "start": "2027-05-10", "end": "2027-05-14", "place": "Dublin, Ireland",
+      "note": "Workshops, tutorials and Web4All May 10 and 11, main conference May 12 to 14.",
+      "deadlines": [
+        {"type": "abstract", "label": "Research and industry tracks: abstract submission", "date": "2026-10-18", "tz": "AoE"},
+        {"type": "paper", "label": "Research and industry tracks: paper submission", "date": "2026-10-25", "tz": "AoE"},
+        {"type": "other", "label": "Short papers: paper submission", "date": "2026-11-16", "tz": "AoE"},
+        {"type": "other", "label": "Result release", "date": "2026-12-15", "tz": "AoE", "note": "Reviews go to authors and the rebuttal period opens."},
+        {"type": "rebuttal", "label": "Rebuttal period ends", "date": "2026-12-20", "tz": "AoE", "note": "The rebuttal period runs from December 15 to December 20."},
+        {"type": "notification", "label": "Notification", "date": "2027-01-04", "tz": "AoE"},
+        {"type": "camera_ready", "label": "Final version deadline", "date": "2027-01-31", "tz": "AoE"}
+      ]
+    },
+    {
+      "title": "ICLR", "year": 2027,
+      "official": "https://iclr.cc/Conferences/2027/Dates", "checked": "2026-12-01",
+      "date_text": "April 26-30, 2027", "start": "2027-04-26", "end": "2027-04-30", "place": "San Francisco, California, USA",
+      "note": "Main conference April 26 to 28, workshops April 29 and 30. The city and the workshop dates are from the call for workshops (https://iclr.cc/Conferences/2027/CallForWorkshops), which names San Francisco; the dates page and the home page say only California.",
+      "deadlines": [
+        {"type": "abstract", "label": "Abstract deadline", "date": "2026-09-18", "tz": "AoE"},
+        {"type": "paper", "label": "Paper deadline", "date": "2026-09-25", "tz": "AoE"},
+        {"type": "other", "label": "Reviews released", "date": "2026-11-05", "tz": "AoE"},
+        {"type": "rebuttal", "label": "Author and reviewer discussion ends", "date": "2026-11-18", "tz": "AoE"},
+        {"type": "notification", "label": "Workshop acceptance notification", "date": "2026-12-07", "tz": "AoE", "note": "Tells workshop organisers which proposals were accepted."},
+        {"type": "notification", "label": "Final decisions", "date": "2026-12-16", "tz": "AoE"},
+        {"type": "other", "label": "Workshop papers: suggested submission deadline", "date": "2027-02-01", "tz": "AoE", "note": "Each workshop sets its own deadline; this is the date ICLR suggests to them."},
+        {"type": "notification", "label": "Workshop papers: accept or reject notification, at the latest", "date": "2027-02-26", "tz": "AoE"}
+      ]
+    },
+    {
+      "title": "ICCV", "year": 2027, "full_name": "IEEE/CVF International Conference on Computer Vision",
+      "official": "https://iccv.thecvf.com/Conferences/2027/Dates", "checked": "2026-12-01",
+      "date_text": "October 3-7, 2027", "start": "2027-10-03", "end": "2027-10-07", "place": "Hong Kong Convention and Expo Center, Hong Kong",
+      "note": "Workshops and tutorials October 3 and 4, main conference October 5 to 7. The paper deadlines were not announced on the day this was checked.",
+      "tags": ["computer-vision"],
+      "deadlines": [
+        {"type": "other", "label": "Workshop proposal submission deadline", "date": "2027-02-17", "tz": "AoE"},
+        {"type": "notification", "label": "Workshop proposal notifications", "date": "2027-03-24", "tz": "AoE"}
+      ]
+    },
+    {
+      "title": "CVPR", "year": 2027,
+      "official": "https://cvpr.thecvf.com/Conferences/2027/Dates", "checked": "2026-12-01",
+      "date_text": "June 20-24, 2027", "start": "2027-06-20", "end": "2027-06-24",
+      "note": "Workshops and tutorials June 20 and 21, main conference sessions June 22 to 24.",
+      "deadlines": [
+        {"type": "other", "label": "Workshop proposal deadline", "date": "2026-11-04", "tz": "AoE"},
+        {"type": "abstract", "label": "Paper registration deadline", "date": "2026-11-10", "tz": "AoE"},
+        {"type": "paper", "label": "Submission deadline", "date": "2026-11-16", "tz": "AoE"},
+        {"type": "supplementary", "label": "Supplementary materials deadline", "date": "2026-11-23", "tz": "AoE"},
+        {"type": "notification", "label": "Workshop proposal decision", "date": "2026-12-23 02:00", "tz": "UTC"},
+        {"type": "other", "label": "Reviews released", "date": "2027-01-25", "tz": "AoE"},
+        {"type": "rebuttal", "label": "Author rebuttals due", "date": "2027-02-01", "tz": "AoE"},
+        {"type": "notification", "label": "Final decisions", "date": "2027-02-25", "tz": "AoE"}
+      ]
+    },
+    {
+      "title": "Eurographics", "year": 2027,
+      "official": "https://eg2027.isti.cnr.it/call-for-papers/", "checked": "2026-12-01",
+      "date_text": "May 10-14, 2027", "start": "2027-05-10", "end": "2027-05-14", "place": "Lucca, Italy",
+      "deadlines": [
+        {"type": "abstract", "label": "Abstract and submission form deadline", "date": "2026-09-25", "tz": "AoE"},
+        {"type": "paper", "label": "Full paper deadline", "date": "2026-10-02 00:59", "tz": "AoE", "note": "October 1, extended to 00:59 on October 2."},
+        {"type": "other", "label": "Reviews released", "date": "2026-11-23", "tz": "AoE"},
+        {"type": "rebuttal", "label": "Rebuttal due", "date": "2026-11-30", "tz": "AoE"},
+        {"type": "notification", "label": "Notification of conditional acceptance or rejection", "date": "2026-12-18", "tz": "AoE"},
+        {"type": "other", "label": "Revised version due", "date": "2027-01-26", "tz": "AoE"},
+        {"type": "notification", "label": "Final notification", "date": "2027-02-09", "tz": "AoE"},
+        {"type": "camera_ready", "label": "Camera-ready version due", "date": "2027-02-23", "tz": "AoE"}
+      ]
+    },
+    {
+      "title": "FAccT", "year": 2027, "full_name": "ACM Conference on Fairness, Accountability, and Transparency",
+      "official": "https://facctconference.org/2027/cfp.html", "checked": "2026-12-01",
+      "date_text": "June 21-24, 2027", "start": "2027-06-21", "end": "2027-06-24",
+      "note": "The call for papers gives the dates. The place was not announced on the day this was checked.",
+      "tags": ["ethics-and-society", "machine-learning"],
+      "deadlines": [
+        {"type": "abstract", "label": "Abstract submission deadline", "date": "2026-10-27", "tz": "AoE"},
+        {"type": "paper", "label": "Paper submission deadline", "date": "2026-11-03", "tz": "AoE"},
+        {"type": "notification", "label": "Reviews and first round decisions released to authors", "date": "2026-12-22", "tz": "AoE", "note": "Accept, revise (major or minor) or reject."},
+        {"type": "rebuttal", "label": "Revision and rebuttal due", "date": "2027-01-28", "tz": "AoE"},
+        {"type": "notification", "label": "Final notification of accept or reject decisions", "date": "2027-03-23", "tz": "AoE"}
+      ]
+    },
+    {
+      "title": "AAMAS", "year": 2027, "full_name": "International Conference on Autonomous Agents and Multiagent Systems",
+      "official": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/", "checked": "2026-12-01",
+      "date_text": "May 3-7, 2027", "start": "2027-05-03", "end": "2027-05-07", "place": "JW Marriott Hotel, Hanoi, Vietnam",
+      "note": "The official page gives days only, with no time zone; the two deadline lists say anywhere on Earth. The main track closed on October 8, 2026: the December 11 deadline is for the AAAI fast track only.",
+      "deadlines": [
+        {"type": "abstract", "label": "Main track: abstract submission", "date": "2026-10-01", "tz": "AoE"},
+        {"type": "paper", "label": "Main track: paper submission", "date": "2026-10-08", "tz": "AoE"},
+        {"type": "other", "label": "Blue Sky Ideas: paper submission", "date": "2026-11-12", "tz": "AoE"},
+        {"type": "rebuttal", "label": "Main track: rebuttal period ends", "date": "2026-11-24", "tz": "AoE", "note": "The rebuttal period runs from November 20 to November 24."},
+        {"type": "other", "label": "Tutorials: proposal submission", "date": "2026-12-10", "tz": "AoE"},
+        {"type": "other", "label": "AAAI fast track: submission deadline", "date": "2026-12-11", "tz": "AoE", "note": "For papers reviewed at AAAI. Not a second main track deadline."},
+        {"type": "notification", "label": "Main track: author notification", "date": "2026-12-21", "tz": "AoE"},
+        {"type": "other", "label": "Demonstrations: submission deadline", "date": "2026-12-27", "tz": "AoE"},
+        {"type": "other", "label": "Doctoral consortium: submission deadline", "date": "2027-01-08", "tz": "AoE"},
+        {"type": "other", "label": "Workshop papers: recommended submission deadline", "date": "2027-01-24", "tz": "AoE", "note": "Each workshop sets its own deadline; this is the date AAMAS recommends to them."},
+        {"type": "camera_ready", "label": "Main track: camera-ready paper", "date": "2027-01-25", "tz": "AoE"},
+        {"type": "notification", "label": "AAAI fast track: decision notification", "date": "2027-02-01", "tz": "AoE"}
+      ]
+    },
+    {
+      "title": "ICML", "year": 2027,
+      "official": "https://icml.cc/Conferences/2027/Dates", "checked": "2026-12-01",
+      "date_text": "July 31 - August 6, 2027", "start": "2027-07-31", "end": "2027-08-06",
+      "note": "Expo day July 31, tutorials August 1, main conference August 2 to 4, workshops August 5 and 6.",
+      "deadlines": [
+        {"type": "abstract", "label": "Abstract submission deadline", "date": "2027-01-14", "tz": "AoE"},
+        {"type": "paper", "label": "Full paper submission deadline", "date": "2027-01-22", "tz": "AoE"},
+        {"type": "notification", "label": "First-stage rejection notification", "date": "2027-02-23", "tz": "AoE", "note": "The official page gives this day without a time zone."},
+        {"type": "notification", "label": "Author notification (final decisions)", "date": "2027-05-03", "tz": "AoE", "note": "The official page gives this day without a time zone."}
+      ]
+    },
+    {
+      "title": "CIKM", "year": 2026,
+      "official": "https://cikm2026.diag.uniroma1.it/", "checked": "2026-12-02",
+      "date_text": "November 7-11, 2026", "start": "2026-11-07", "end": "2026-11-11", "place": "Rome, Italy",
+      "note": "Tutorials, Industry Day and PhD Symposium November 7, workshops and AnalytiCup November 8, main conference November 9 to 11."
+    },
+    {
+      "title": "ACM MM", "year": 2026,
+      "official": "https://2026.acmmm.org/", "checked": "2026-12-02",
+      "date_text": "November 10-14, 2026", "start": "2026-11-10", "end": "2026-11-14", "place": "Rio de Janeiro, Brazil",
+      "note": "The official site gives November 10 to 14 for the whole meeting. One deadline list gives November 11 to 14; the official page does not say which days are the main conference."
+    },
+    {
+      "title": "ICDM", "year": 2026,
+      "official": "http://icdm2026.neu.edu.cn/", "checked": "2026-12-02",
+      "date_text": "November 12-15, 2026", "start": "2026-11-12", "end": "2026-11-15", "place": "Shenyang, China",
+      "note": "The front page of the official site gives November 12 to 15 for the whole meeting and does not say there which days are the main conference; the site has a main conference page and a programme for that. One deadline list gives November 13 to 15."
+    },
+    {
+      "title": "WSDM", "year": 2027,
+      "official": "https://wsdm-conference.org/2027/", "checked": "2026-12-02",
+      "date_text": "February 15-19, 2027", "start": "2027-02-15", "end": "2027-02-19", "place": "Cordis, Hong Kong",
+      "note": "The official site gives February 15 to 19 for the whole meeting. One deadline list gives February 16 to 18; the official page does not say which days are the main conference."
+    },
+    {
+      "title": "HICSS", "year": 2027,
+      "official": "https://hicss.hawaii.edu/", "checked": "2026-12-02",
+      "date_text": "January 5-8, 2027", "start": "2027-01-05", "end": "2027-01-08", "place": "Hilton Waikoloa Village, Big Island, Hawaii, USA"
+    },
+    {
+      "title": "SIGIR", "year": 2027,
+      "official": "https://sigir2027.org/", "checked": "2026-12-02",
+      "date_text": "July 19-24, 2027", "start": "2027-07-19", "end": "2027-07-24", "place": "Signia by Hilton San Jose, San Jose, California, USA",
+      "note": "The official site gives July 19 to 24 for the whole meeting and does not say which days are the main conference. One deadline list gives July 20 to 22."
+    },
+    {
+      "title": "ICAPS", "year": 2027,
+      "official": "https://icaps27.icaps-conference.org/", "checked": "2026-12-02",
+      "date_text": "June 27 - July 2, 2027", "start": "2027-06-27", "end": "2027-07-02", "place": "Columbia, SC, USA",
+      "note": "The official site gives June 27 to July 2 for the whole meeting and does not say which days are the main conference. One deadline list gives June 30 to July 2."
+    },
+    {
+      "title": "WACV", "year": 2027,
+      "official": "https://wacv.thecvf.com/", "checked": "2026-12-02",
+      "date_text": "January 4-8, 2027", "start": "2027-01-04", "end": "2027-01-08", "place": "Disney Springs, Buena Vista, FL, USA",
+      "note": "Workshops January 4 and 5, main conference sessions January 6 to 8."
+    },
+    {
+      "title": "ECIR", "year": 2027,
+      "official": "https://ecir2027.co.uk/", "checked": "2026-12-02",
+      "date_text": "March 21-25, 2027", "start": "2027-03-21", "end": "2027-03-25", "place": "Southampton Football Club, Southampton, England, UK",
+      "note": "Tutorials and Doctoral Consortium March 21, main conference March 22 to 24, Industry Day March 25. The official page gives its deadlines as days only, with no time zone."
+    },
+    {
+      "title": "EMNLP", "year": 2026,
+      "official": "https://2026.emnlp.org/", "checked": "2026-12-02",
+      "date_text": "October 24-29, 2026", "start": "2026-10-24", "end": "2026-10-29", "place": "Budapest, Hungary",
+      "note": "The official site gives October 24 to 29 for the whole meeting and lists the days of the workshops and tutorials as to be decided. One deadline list gives October 25 to 27 as the main conference."
+    },
+    {
+      "title": "CPAL", "year": 2027, "full_name": "Conference on Parsimony and Learning",
+      "official": "https://cpal.cc/deadlines/", "checked": "2026-12-02",
+      "date_text": "March 23-26, 2027", "start": "2027-03-23", "end": "2027-03-26", "place": "Tokyo, Japan",
+      "note": "The official page gives December 12, 2026 for the proceedings paper deadline; one deadline list still gives December 5, the date before it was extended. The page says submission deadlines are 23:59 anywhere on Earth and gives the other dates as days only.",
+      "deadlines": [
+        {"type": "paper", "label": "Proceedings track: paper deadline", "date": "2026-12-12 23:59", "tz": "AoE", "note": "December 5 was the date before it was extended."},
+        {"type": "other", "label": "Tutorials: proposal deadline", "date": "2026-12-15 23:59", "tz": "AoE"},
+        {"type": "other", "label": "Rising Stars: application deadline", "date": "2026-12-17 23:59", "tz": "AoE"},
+        {"type": "notification", "label": "Tutorials: results announced", "date": "2027-01-14", "tz": "AoE"},
+        {"type": "rebuttal", "label": "Proceedings track: author rebuttal ends", "date": "2027-01-17", "tz": "AoE", "note": "Reviews are released on January 11 and the rebuttal runs from January 11 to January 17."},
+        {"type": "other", "label": "Recent Spotlight track: submission deadline", "date": "2027-01-18 23:59", "tz": "AoE"},
+        {"type": "notification", "label": "Rising Stars: notification", "date": "2027-01-21", "tz": "AoE"},
+        {"type": "other", "label": "Proceedings track: author and reviewer discussion ends", "date": "2027-01-22", "tz": "AoE", "note": "The discussion runs from January 18 to January 22."},
+        {"type": "notification", "label": "Proceedings track: notification", "date": "2027-02-01", "tz": "AoE"},
+        {"type": "notification", "label": "Recent Spotlight track: notification", "date": "2027-02-01", "tz": "AoE"},
+        {"type": "camera_ready", "label": "Proceedings track: camera-ready deadline", "date": "2027-02-12", "tz": "AoE"}
+      ]
+    }
+  ],
+  "series": [
+    {"title": "NeurIPS", "full_name": "Conference on Neural Information Processing Systems", "tags": ["machine-learning"], "link": "https://neurips.cc/"},
+    {"title": "ICML", "full_name": "International Conference on Machine Learning", "tags": ["machine-learning"], "link": "https://icml.cc/"},
+    {"title": "ICLR", "full_name": "International Conference on Learning Representations", "tags": ["machine-learning"], "link": "https://iclr.cc/"},
+    {"title": "AAAI", "full_name": "AAAI Conference on Artificial Intelligence", "tags": ["machine-learning"], "link": "https://aaai.org/conference/aaai/"},
+    {"title": "IJCAI", "full_name": "International Joint Conference on Artificial Intelligence", "tags": ["machine-learning"], "link": "https://www.ijcai.org/"},
+    {"title": "CVPR", "full_name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition", "tags": ["computer-vision"], "link": "https://cvpr.thecvf.com/"},
+    {"title": "ICCV", "full_name": "IEEE/CVF International Conference on Computer Vision", "tags": ["computer-vision"], "link": "https://iccv.thecvf.com/"},
+    {"title": "ECCV", "full_name": "European Conference on Computer Vision", "tags": ["computer-vision"], "last_year": 2026, "link": "https://eccv.ecva.net/"},
+    {"title": "WACV", "full_name": "IEEE/CVF Winter Conference on Applications of Computer Vision", "tags": ["computer-vision"], "link": "https://wacv.thecvf.com/"},
+    {"title": "ACL", "full_name": "Annual Meeting of the Association for Computational Linguistics", "tags": ["natural-language-processing"], "link": "https://www.aclweb.org/"},
+    {"title": "EMNLP", "full_name": "Conference on Empirical Methods in Natural Language Processing", "tags": ["natural-language-processing"], "last_year": 2026, "link": "https://2026.emnlp.org/"},
+    {"title": "NAACL", "full_name": "Annual Conference of the Nations of the Americas Chapter of the ACL", "tags": ["natural-language-processing"], "link": "https://naacl.org/"},
+    {"title": "EACL", "full_name": "Conference of the European Chapter of the ACL", "tags": ["natural-language-processing"], "link": "https://eacl.org/"},
+    {"title": "COLING", "full_name": "International Conference on Computational Linguistics", "tags": ["natural-language-processing"], "link": "https://coling.org/"},
+    {"title": "ARR", "full_name": "ACL Rolling Review", "tags": ["natural-language-processing"], "link": "https://aclrollingreview.org/dates"},
+    {"title": "ICRA", "full_name": "IEEE International Conference on Robotics and Automation", "tags": ["robotics"], "link": "https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra"},
+    {"title": "IROS", "full_name": "IEEE/RSJ International Conference on Intelligent Robots and Systems", "tags": ["robotics"], "link": "https://www.ieee-ras.org/conferences-workshops/financially-co-sponsored/iros"},
+    {"title": "RSS", "full_name": "Robotics: Science and Systems", "tags": ["robotics"], "link": "https://roboticsconference.org/"},
+    {"title": "CoRL", "full_name": "Conference on Robot Learning", "tags": ["robotics", "machine-learning"], "last_year": 2026, "link": "https://www.corl.org/"},
+    {"title": "KDD", "full_name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining", "tags": ["data-mining"], "link": "https://kdd.org/"},
+    {"title": "SaTML", "full_name": "IEEE Conference on Secure and Trustworthy Machine Learning", "tags": ["machine-learning", "safety-and-security"], "link": "https://satml.org/"},
+    {"title": "FAccT", "full_name": "ACM Conference on Fairness, Accountability, and Transparency", "tags": ["ethics-and-society"], "link": "https://facctconference.org/"},
+    {"title": "AIES", "full_name": "AAAI/ACM Conference on AI, Ethics, and Society", "tags": ["ethics-and-society"], "last_year": 2026, "link": "https://www.aies-conference.com/"},
+    {"title": "IASEAI", "full_name": "Conference of the International Association for Safe and Ethical AI", "tags": ["safety-and-security", "ethics-and-society"], "link": "https://www.iaseai.org/"},
+    {"title": "AAMAS", "full_name": "International Conference on Autonomous Agents and Multiagent Systems", "tags": ["machine-learning", "robotics"], "link": "https://www.ifaamas.org/"},
+    {"title": "COLM", "full_name": "Conference on Language Modeling", "tags": ["natural-language-processing"], "link": "https://colmweb.org/"},
+    {"title": "Interspeech", "full_name": "Conference of the International Speech Communication Association", "tags": ["speech"], "link": "https://www.isca-archive.org/"}
+  ]
+}

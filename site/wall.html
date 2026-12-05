@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Centre wallpaper</title>
+<meta name="description" content="AI Centre on one screen, made to sit on a desktop: top stories, the wire, papers, deadlines and the paper map, refreshed as new data arrives.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#e8eaed">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="wall.css?v=8">
+</head>
+<body>
+<div class="wall" id="wall">
+  <header class="head">
+    <a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34"><span>AI Centre</span></a>
+    <div class="now"><span id="time">--:--</span><span id="day"></span></div>
+    <div class="areas" id="areas" aria-label="Items collected in the last 24 hours, by area"></div>
+    <div class="fresh" id="fresh"><span class="pulse" id="pulse"></span><span id="freshtext">Loading</span></div>
+  </header>
+
+  <section class="card lead" aria-labelledby="h-lead">
+    <h2 id="h-lead">Top story <span class="sub" id="leadpos"></span></h2>
+    <a class="leadbox" id="lead" target="_blank" rel="noopener"></a>
+    <ol class="stories" id="stories"></ol>
+  </section>
+
+  <section class="card wire" aria-labelledby="h-wire">
+    <h2 id="h-wire">Wire <span class="sub">newest first, always moving</span></h2>
+    <ul class="rows" id="wire"></ul>
+  </section>
+
+  <section class="card map" aria-labelledby="h-map">
+    <h2 id="h-map">Paper map <span class="sub" id="mapsub"></span></h2>
+    <div class="legend groups" id="groups" role="group" aria-label="Groups on the map" hidden></div>
+    <div class="legend" id="legend" role="group" aria-label="Show one field of papers"></div>
+    <div class="mapbox" id="mapbox"><canvas id="canvas"></canvas><div class="ring" id="ring"></div><div class="maplabels" id="maplabels"></div>
+      <div class="tip" id="tip" hidden></div>
+      <aside class="group" id="group" hidden aria-live="polite"></aside>
+    </div>
+    <a class="spot" id="spot" target="_blank" rel="noopener"></a>
+  </section>
+
+  <section class="card dead" aria-labelledby="h-dead">
+    <h2 id="h-dead">Next deadlines <span class="sub">counting down, your time</span></h2>
+    <ul class="rows" id="dead"></ul>
+  </section>
+
+  <section class="card papers" aria-labelledby="h-papers">
+    <h2 id="h-papers">Most voted papers <span class="sub">both vote sites, last 7 days</span></h2>
+    <ol class="rows" id="papers"></ol>
+  </section>
+
+  <section class="card labs" aria-labelledby="h-alpha">
+    <h2 id="h-alpha">New papers <span class="sub" id="newsub">latest first, click to read</span></h2>
+    <div class="legend" id="newfrom" role="group" aria-label="Where the new papers come from"></div>
+    <ul class="rows" id="alpha"></ul>
+  </section>
+
+  <footer class="tape" aria-label="Names most mentioned in the last 48 hours"><div class="run" id="tape"></div></footer>
+</div>
+<script src="wall.js?v=8"></script>
+</body>
+</html>

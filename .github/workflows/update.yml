@@ -1,0 +1,126 @@
+name: Update dashboard
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every three hours, at 17 minutes past
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+# None by default. Each job asks for what it needs, so the job that runs packages from PyPI cannot push or deploy.
+permissions: {}
+
+# One run at a time. A new run waits rather than cancelling the current one, so a run never stops between its
+# commit and its deploy; the job timeouts stop a stuck run from holding up the queue for long.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # Installs, tests and crawls with a read-only token. It hands on only the data files, never the page code.
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      # Exact versions checked against their hashes, wheels only so no package runs setup code at install time.
+      # requirements-dev.lock is made from requirements-dev.txt with the command at its top.
+      - run: |
+          pip install --require-hashes --only-binary :all: -r requirements-dev.lock
+      - run: python -m pytest -q   # a crawler that fails its tests does not publish
+      - run: python crawl.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}   # repository variable; empty if unset, then the digest links are relative
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: data
+          path: |
+            site/data.json
+            site/papers.json
+            state.json
+            site/archive/
+            site/digest.xml
+          if-no-files-found: error
+          retention-days: 1
+
+  # Commits the data and builds the site from a fresh checkout. It installs and runs nothing from PyPI, so the push
+  # token never meets that code, and the deployed page code is exactly what is in the repo.
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'   # a run started by hand on another branch only tests and crawls
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: data
+          path: ${{ runner.temp }}/data
+      # Take only the expected data files, and only as plain files, so nothing else the build job left behind can
+      # reach the repo or the site (a link could point at the push token's file).
+      - run: |
+          dl="$RUNNER_TEMP/data"
+          if find "$dl" ! -type f ! -type d | grep -q .; then echo "::error::The data artifact holds links or other special files."; exit 1; fi
+          cp "$dl/state.json" .
+          cp "$dl/site/data.json" "$dl/site/digest.xml" site/
+          if [ -f "$dl/site/papers.json" ]; then cp "$dl/site/papers.json" site/; fi   # absent when the week's list is turned off
+          cp "$dl"/site/archive/index.json "$dl"/site/archive/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json site/archive/
+      # The site serves digest.xml as XML, where an element from the HTML or SVG namespace would run as script,
+      # so only plain Atom gets through. A DOCTYPE is refused before parsing, so there are no entities to expand.
+      - run: |
+          python3 -I - <<'EOF'
+          import sys, xml.etree.ElementTree as ET
+          raw, atom = open("site/digest.xml", "rb").read(), "{http://www.w3.org/2005/Atom}"
+          if b"<!DOCTYPE" in raw or b"<?xml-stylesheet" in raw or any(not e.tag.startswith(atom) for e in ET.fromstring(raw).iter()):
+              sys.exit("digest.xml holds something other than Atom elements")
+          EOF
+      # Keep data.json, papers.json, state.json and the archive in the repo so the history and what the crawler remembers survive
+      # between runs. The archive files are only ever added to, so they hold the days older than data.json's 14.
+      # A push made with this job's own token starts no new run, so the bot's commits cannot loop.
+      - run: |
+          git config user.name "ai-radar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data.json state.json site/archive site/digest.xml
+          if [ -f site/papers.json ]; then git add site/papers.json; fi
+          git diff --cached --quiet || git commit -m "Update feed data"
+          git push || { git pull --rebase && git push; }   # main moved during the run: put the data on top
+      # Share cards need full addresses. Only the deployed copy is changed, after the commit above.
+      - if: vars.SITE_URL != ''
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          url=$(printf '%s' "$SITE_URL" | sed 's|/*$||')
+          if [[ ! "$url" =~ ^https?://[A-Za-z0-9._~:/%-]+$ ]]; then
+            echo "::warning::SITE_URL is not a plain web address, so the share tags stay relative."; exit 0
+          fi
+          sed -i "s|content=\"og.png\"|content=\"$url/og.png\"|g; s|content=\"\./\"|content=\"$url/\"|g" site/index.html
+          if [ "$(grep -oF "content=\"$url/" site/index.html | wc -l)" -lt 3 ]; then
+            echo "::warning::index.html lacks some of the og:image, twitter:image and og:url tags."
+          fi
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  # Holds the Pages permissions and runs nothing but the deploy.
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
