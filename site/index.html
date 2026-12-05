@@ -26,7 +26,7 @@
 <div class="app">
   <header class="top">
     <h1><a class="brand" href="./"><svg class="mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="#2a78d6" stroke-width="5" stroke-dasharray="11.31 72.26" stroke-dashoffset="0.00" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#eb6834" stroke-width="5" stroke-dasharray="10.58 72.26" stroke-dashoffset="-13.01" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#1baf7a" stroke-width="5" stroke-dasharray="19.98 72.26" stroke-dashoffset="-25.29" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#eda100" stroke-width="5" stroke-dasharray="9.14 72.26" stroke-dashoffset="-46.97" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#e87ba4" stroke-width="5" stroke-dasharray="5.53 72.26" stroke-dashoffset="-57.81" transform="rotate(-90 16 16)"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#6250d6" stroke-width="5" stroke-dasharray="5.53 72.26" stroke-dashoffset="-65.03" transform="rotate(-90 16 16)"/><circle class="c" cx="16" cy="16" r="4.3" fill="#12151a"/></svg>AI Centre</a></h1>
-    <div class="tabs" role="tablist" aria-label="Views"><button class="tab on" id="tab-map" role="tab" aria-selected="true" aria-controls="view-map">Map</button><button class="tab" id="tab-screen" role="tab" aria-selected="false" aria-controls="grid" tabindex="-1">Screen</button><button class="tab" id="tab-daily" role="tab" aria-selected="false" aria-controls="view-daily" tabindex="-1">Daily</button><button class="tab" id="tab-watch" role="tab" aria-selected="false" aria-controls="view-watch" tabindex="-1">Watchlist</button><button class="tab" id="tab-papers" role="tab" aria-selected="false" aria-controls="view-papers" tabindex="-1">Papers</button><button class="tab" id="tab-conf" role="tab" aria-selected="false" aria-controls="view-conf" tabindex="-1">Conferences</button><button class="tab" id="tab-sources" role="tab" aria-selected="false" aria-controls="view-sources" tabindex="-1">Sources</button></div>
+    <div class="tabs" role="tablist" aria-label="Views"><button class="tab on" id="tab-screen" role="tab" aria-selected="true" aria-controls="grid">Screen</button><button class="tab" id="tab-map" role="tab" aria-selected="false" aria-controls="view-map" tabindex="-1">Map</button><button class="tab" id="tab-daily" role="tab" aria-selected="false" aria-controls="view-daily" tabindex="-1">Daily</button><button class="tab" id="tab-watch" role="tab" aria-selected="false" aria-controls="view-watch" tabindex="-1">Watchlist</button><button class="tab" id="tab-papers" role="tab" aria-selected="false" aria-controls="view-papers" tabindex="-1">Papers</button><button class="tab" id="tab-conf" role="tab" aria-selected="false" aria-controls="view-conf" tabindex="-1">Conferences</button><button class="tab" id="tab-sources" role="tab" aria-selected="false" aria-controls="view-sources" tabindex="-1">Sources</button></div>
     <span id="clock"></span>
     <input id="q" type="search" placeholder="Search every tab (press /)" aria-label="Search every tab. Every word must match. Escape leaves the box and keeps the search.">
     <button class="btn" id="clear" hidden>Clear filter</button>
@@ -41,7 +41,7 @@
     <div class="tapewin" id="tapewin" role="toolbar" aria-label="Topics in the last three days. Pick one to search for it."><div class="run" id="run"></div></div>
   </div>
   <main id="main" tabindex="-1">
-  <div class="mapview" id="view-map" role="tabpanel" aria-labelledby="tab-map">
+  <div class="mapview" id="view-map" role="tabpanel" aria-labelledby="tab-map" hidden>
     <div class="stage">
       <div class="mapbar" id="mapbar">
         <div class="seg" id="lens" role="group" aria-label="What the map shows"><button data-lens="news" class="on" aria-pressed="true">News</button><button data-lens="papers" aria-pressed="false">Papers</button></div>
@@ -49,9 +49,6 @@
         <div class="legend" id="legend" role="group" aria-label="Areas"></div>
       </div>
       <div class="board" id="board">
-        <div class="intro" id="intro" role="region" aria-label="Welcome" hidden>
-          <p><b>Welcome to AI Centre.</b> AI research in one place. This map shows the topics in the headlines of the last few days: each bubble is a topic, so pick one to read its headlines. The Papers tab lists the week's new papers and the ones people vote for, Conferences has deadlines in your own time, and Sources shows where it all comes from, how fresh it is and what is left out.</p>
-          <div><button class="btn" id="intro-more">How it works</button><button class="btn solid" id="intro-ok">Got it</button></div>
         </div>
         <svg id="map" role="group" aria-label="Map of topics in the news, or of new AI papers. The up and down arrow keys move between topics, Tab leaves the map."><g id="mapzoom"></g></svg>
         <div class="zoomer"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit the whole map">Fit</button></div>
@@ -154,7 +151,7 @@
       </div>
     </div>
   </div>
-  <div class="grid" id="grid" role="tabpanel" aria-labelledby="tab-screen" hidden>
+  <div class="grid" id="grid" role="tabpanel" aria-labelledby="tab-screen">
     <section class="panel" data-area="wire">
       <header><h2>Wire</h2><span class="meta" id="wire-n"></span></header>
       <div class="body"><div id="briefing"></div><div id="feed" data-rove role="group" aria-label="Wire. The up and down arrow keys move along the headlines, Tab leaves the list."></div></div>
@@ -189,6 +186,9 @@
       <div class="body" id="social" data-rove role="group" aria-label="Posts. The up and down arrow keys move along the list, Tab leaves it."></div>
     </section>
   </div>
+  <div class="intro" id="intro" role="region" aria-label="Welcome" hidden>
+    <p><b>Welcome to AI Centre.</b> AI research in one place. This screen shows the newest headlines, the top stories, the topics on the rise and the papers people vote for, all at once: pick anything to read it. Map draws the same topics and the week's papers as a picture, Papers lists every new paper, Conferences has deadlines in your own time, and Sources shows where it all comes from, how fresh it is and what is left out.</p>
+    <div><button class="btn" id="intro-more">How it works</button><button class="btn solid" id="intro-ok">Got it</button></div>
   </main>
 </div>
 <p class="vh" id="status" role="status"></p>

@@ -2469,7 +2469,7 @@ function readState() {
   sStat = ['ok', 'quiet', 'bad', 'ai'].includes(p.get('status')) ? p.get('status') : 'all';
   const col = v === 'sources' && ['name', 'area', 'how', 'org', 'count', 'newest', 'read', 'status'].includes(p.get('sort')) ? p.get('sort') : null;
   sSort = col || 'status'; sDir = col ? (p.get('dir') === 'asc' ? 1 : -1) : -1;
-  return { view: VIEWS[v] ? v : 'map', topic: p.get('topic'), paper: p.get('paper'), item: p.get('item') };
+  return { view: VIEWS[v] ? v : 'screen', topic: p.get('topic'), paper: p.get('paper'), item: p.get('item') };
 }
 // The item an address names. `ax:` and an arXiv number is a paper from the week's list that no source carries.
 function linkedItem(id) {
@@ -2744,7 +2744,7 @@ function begin(d, index) {
   renderBadge();
   renderTape(); renderBriefing(); renderSourceButton(); fillMethods(); update(); show(start.view); applyLink(start);
   // A first visit: the welcome note gets the keyboard, so it is the first stop and not the fiftieth, and Escape closes it.
-  if (!$('intro').hidden && start.view === 'map' && (document.activeElement === document.body || !document.activeElement)) $('intro-ok').focus({ preventScroll: true });
+  if (!$('intro').hidden && (document.activeElement === document.body || !document.activeElement)) $('intro-ok').focus({ preventScroll: true });
 }
 // A failed load (offline, a deploy in progress) is tried again, waiting longer each time. The archive's list of
 // days comes with it: it says which days have gaps. The page works without it.

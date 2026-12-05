@@ -10,10 +10,10 @@ comes from the rules below. Where a rule is a guess, this file says so.
 
 ## The seven tabs
 
+- **Screen**: the front page, one dense screen with a wire of everything newest first,
+  area tiles, top stories, topics and trending papers.
 - **Map**: the topics in the headlines as bubbles joined by shared headlines, and the
   week's new AI papers as dots placed where Paperscape puts them on its map of arXiv.
-- **Screen**: the same data as one dense screen, with a wire of everything newest first,
-  area tiles, top stories, topics and trending papers.
 - **Daily**: one page per UTC day from the archive, with that day's stories, names,
   papers and headlines, and a search over the days kept.
 - **Watchlist**: labs, companies, institutes, models, people, policies and benchmarks
