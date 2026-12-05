@@ -3337,16 +3337,34 @@ def _local_test_server_allowed(monkeypatch):
 
 def test_only_public_hosts_are_asked(monkeypatch):
     """A link in somebody's feed cannot send the crawler to this machine or its network, also not by a redirect."""
-    answers = {"good.example": "93.184.216.34", "inside.example": "10.0.0.5", "meta.example": "169.254.169.254", "me.example": "127.0.0.1", "127.0.0.1": "127.0.0.1"}
-    monkeypatch.setattr(crawl.socket, "getaddrinfo", lambda host, port: [(2, 1, 6, "", (answers[host], 0))])
-    assert crawl.public_host("good.example", {})
+    answers = {"good.example": ["93.184.216.34"], "inside.example": ["10.0.0.5"], "meta.example": ["169.254.169.254"],
+               "me.example": ["127.0.0.1"], "127.0.0.1": ["127.0.0.1"], "mixed.example": ["93.184.216.34", "10.0.0.5"]}
+
+    def lookup(host, port=None, **more):
+        if host not in answers:
+            raise OSError("no such host")
+        return [(2, 1, 6, "", (a, port or 0)) for a in answers[host]]
+    monkeypatch.setattr(crawl.socket, "getaddrinfo", lookup)
     monkeypatch.setattr(crawl, "TEST_HOSTS", set())
-    with pytest.raises(requests.ConnectionError):
-        crawl.PublicOnly().get("http://127.0.0.1:9/")
-    for host in ("inside.example", "meta.example", "me.example"):
-        assert not crawl.public_host(host, {})
+    assert crawl.public_host("good.example")
+    for host in ("inside.example", "meta.example", "me.example", "127.0.0.1", "mixed.example", "nowhere.example"):
+        assert not crawl.public_host(host)  # one private answer among public ones, or no answer at all, is a no
         with pytest.raises(requests.ConnectionError):
             crawl.PublicOnly().get(f"http://{host}/latest/meta-data")
+
+
+def test_the_socket_goes_to_the_address_that_was_checked(monkeypatch):
+    """A name that answers public when asked and private when connected to (rebinding) is connected to by the checked
+    address, and a name whose answer turned private is refused at the socket even when the first check let it by."""
+    monkeypatch.setattr(crawl, "TEST_HOSTS", set())
+    opened = []
+    monkeypatch.setattr(crawl, "_connect", lambda address, *a, **k: opened.append(address) or "socket")
+    monkeypatch.setattr(crawl.socket, "getaddrinfo", lambda host, port=None, **k: [(2, 1, 6, "", ("93.184.216.34", port))])
+    assert crawl.connect_public(("turn.example", 443)) == "socket" and opened == [("93.184.216.34", 443)]
+    monkeypatch.setattr(crawl.socket, "getaddrinfo", lambda host, port=None, **k: [(2, 1, 6, "", ("127.0.0.1", port))])
+    with pytest.raises(OSError):
+        crawl.connect_public(("turn.example", 443))
+    assert len(opened) == 1
 
 
 def test_an_article_lookup_never_reads_a_local_file(tmp_path):

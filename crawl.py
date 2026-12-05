@@ -219,21 +219,47 @@ ATTR = re.compile(r"""(?<![\w:-])([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
 TEST_HOSTS = set()  # hosts the tests serve from on this machine; always empty in a real run
 
 
-def public_host(host, _seen={}):
-    """Whether `host` is on the open internet. Links come from other people's feeds and pages, so a link must not be
-    able to send this program to its own machine or network: a host that resolves to a loopback, private, link-local
-    or otherwise reserved address is refused. A host that does not resolve is let through and fails by itself."""
-    if host not in _seen:
+def public_addresses(host, port=None):
+    """The addresses `host` resolves to, when every one of them is on the open internet; else none. Links come from
+    other people's feeds and pages, so a link must not be able to send this program to its own machine or network:
+    a loopback, private, link-local or otherwise reserved address is refused, and so is a host that does not
+    resolve. Nothing is remembered, so each connection is judged by the answer it is about to use."""
+    try:
+        found = list(dict.fromkeys(info[4][0].split("%")[0] for info in socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)))
+        return found if found and all(ipaddress.ip_address(a).is_global for a in found) else []
+    except (OSError, ValueError):
+        return []
+
+
+def public_host(host):
+    return bool(public_addresses(host))
+
+
+_connect = urllib3.util.connection.create_connection
+
+
+def connect_public(address, *args, **more):
+    """Every connection this program opens goes through here (requests uses urllib3). The host is looked up once,
+    the answer is checked, and the socket is opened to a checked address, never to a second look-up of the name:
+    a name that answers with a public address first and a private one next gets nowhere."""
+    host, port = address
+    if host in TEST_HOSTS:
+        return _connect(address, *args, **more)
+    last = OSError(f"not a public address: {host}")
+    for ip in public_addresses(host, port):
         try:
-            found = {info[4][0].split("%")[0] for info in socket.getaddrinfo(host, None)}
-            _seen[host] = all(ipaddress.ip_address(a).is_global for a in found)
-        except (OSError, ValueError):
-            _seen[host] = True
-    return _seen[host]
+            return _connect((ip, port), *args, **more)
+        except OSError as err:
+            last = err
+    raise last
+
+
+urllib3.util.connection.create_connection = connect_public
 
 
 class PublicOnly(requests.Session):
-    """A session that asks only public hosts. Every request passes through send, a redirect's next step too."""
+    """A session that asks only public hosts. Every request passes through send, a redirect's next step too, so a
+    refused address is reported with its link. The connection itself is checked again in connect_public."""
 
     def send(self, request, **more):
         host = urlsplit(request.url).hostname
