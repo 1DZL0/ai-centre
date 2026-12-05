@@ -9,11 +9,13 @@ import calendar
 import hashlib
 import html
 import io
+import ipaddress
 import json
 import math
 import os
 import queue
 import re
+import socket
 import sys
 import tarfile
 import threading
@@ -214,7 +216,33 @@ VALIDATORS = (("etag", "ETag", "If-None-Match"), ("modified", "Last-Modified", "
 # The lookbehind starts a name only at the start of a word: without it a long run of letters takes quadratic time.
 ATTR = re.compile(r"""(?<![\w:-])([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
 
-HTTP = requests.Session()  # one session for the whole run, so connections to a site are reused
+TEST_HOSTS = set()  # hosts the tests serve from on this machine; always empty in a real run
+
+
+def public_host(host, _seen={}):
+    """Whether `host` is on the open internet. Links come from other people's feeds and pages, so a link must not be
+    able to send this program to its own machine or network: a host that resolves to a loopback, private, link-local
+    or otherwise reserved address is refused. A host that does not resolve is let through and fails by itself."""
+    if host not in _seen:
+        try:
+            found = {info[4][0].split("%")[0] for info in socket.getaddrinfo(host, None)}
+            _seen[host] = all(ipaddress.ip_address(a).is_global for a in found)
+        except (OSError, ValueError):
+            _seen[host] = True
+    return _seen[host]
+
+
+class PublicOnly(requests.Session):
+    """A session that asks only public hosts. Every request passes through send, a redirect's next step too."""
+
+    def send(self, request, **more):
+        host = urlsplit(request.url).hostname
+        if not host or not (host in TEST_HOSTS or public_host(host)):
+            raise requests.ConnectionError(f"not a public address: {request.url}")
+        return super().send(request, **more)
+
+
+HTTP = PublicOnly()  # one session for the whole run, so connections to a site are reused
 for scheme in ("http://", "https://"):
     HTTP.mount(scheme, requests.adapters.HTTPAdapter(pool_connections=200, pool_maxsize=PER_HOST))
 LOCK = threading.Lock()
@@ -493,7 +521,9 @@ def page_facts(page, now):
 def lookup(url, now):
     """Read an article's own page for its date and description, if robots.txt lets us."""
     try:
-        return (None, "", None) if blocked(url) else page_facts(load(url).decode("utf-8", "replace"), now)
+        if not url.startswith(("http://", "https://")) or blocked(url):  # never a file on this machine
+            return None, "", None
+        return page_facts(load(url).decode("utf-8", "replace"), now)
     except Exception:
         return None, "", None
 

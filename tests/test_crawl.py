@@ -3196,7 +3196,7 @@ def test_a_feed_that_dates_an_old_article_today_is_checked_against_the_page(web,
 
 
 def test_a_kept_post_of_such_a_feed_is_dated_by_its_page_and_leaves_when_old(web, tmp_path, monkeypatch):
-    now = int(time.time())
+    now = NOW  # the clock the tests hold still, not the real one: a real "last week" is in the future to it
     page = lambda day: f'<html><head><meta property="article:published_time" content="{day}T10:00:00+00:00"></head></html>'
     recent = time.strftime("%Y-%m-%d", time.gmtime(now - 6 * 86400))
     web.routes.update({"/robots.txt": (404, {}, ""), "/feed": (200, {}, rss(("Today's post about AI", web.base + "/today", ""))),
@@ -3327,3 +3327,29 @@ def test_items_dropped_on_purpose_leave_the_archive_and_other_absences_stay(tmp_
     crawl.archive(tmp_path, [overview], [], None, 0, NOW, NOW - 30 * 86400, set(gone.values()), None, set(gone))
     left = {i["title"] for path in tmp_path.glob(crawl.DAY_FILE) for i in json.loads(path.read_text())["items"]}
     assert left == {archived[n]["title"] for n in ("just absent", "source deleted", "aged", "held")}
+
+
+@pytest.fixture(autouse=True)
+def _local_test_server_allowed(monkeypatch):
+    """The tests serve pages from this machine, which a real run refuses to ask."""
+    monkeypatch.setattr(crawl, "TEST_HOSTS", {"127.0.0.1"})
+
+
+def test_only_public_hosts_are_asked(monkeypatch):
+    """A link in somebody's feed cannot send the crawler to this machine or its network, also not by a redirect."""
+    answers = {"good.example": "93.184.216.34", "inside.example": "10.0.0.5", "meta.example": "169.254.169.254", "me.example": "127.0.0.1", "127.0.0.1": "127.0.0.1"}
+    monkeypatch.setattr(crawl.socket, "getaddrinfo", lambda host, port: [(2, 1, 6, "", (answers[host], 0))])
+    assert crawl.public_host("good.example", {})
+    monkeypatch.setattr(crawl, "TEST_HOSTS", set())
+    with pytest.raises(requests.ConnectionError):
+        crawl.PublicOnly().get("http://127.0.0.1:9/")
+    for host in ("inside.example", "meta.example", "me.example"):
+        assert not crawl.public_host(host, {})
+        with pytest.raises(requests.ConnectionError):
+            crawl.PublicOnly().get(f"http://{host}/latest/meta-data")
+
+
+def test_an_article_lookup_never_reads_a_local_file(tmp_path):
+    secret = tmp_path / "secret.html"
+    secret.write_text('<meta property="article:published_time" content="2026-01-01T00:00:00Z">')
+    assert crawl.lookup(str(secret), 1796000000) == (None, "", None)
