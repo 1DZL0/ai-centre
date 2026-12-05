@@ -6,12 +6,12 @@
 :root {
   /* Light grey by default: it hides smudges and glare on the screen. ?theme=dark gives black, ?theme=light white. */
   --bg: #e8eaed; --ink: #12151a; --ink2: #3b414b; --muted: #595f6a; --line: #c9cdd4; --wash: #dde0e5;
-  --up: #0a7d3c; --down: #c5352f; --glass: rgba(232, 234, 237, .9);
+  --up: #0a7d3c; --down: #c5352f; --me: #1c58a6; --glass: rgba(232, 234, 237, .9);
   --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #6250d6; --s0: #9aa0aa;
   --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  /* Room for the menu bar above and the Dock below. Change with ?top=48&bottom=96 in the address. */
-  --top: 48px; --bottom: 96px;
+  /* Room for the menu bar above and the Dock below. The app that shows the wallpaper starts the page under the menu bar, so the top needs little. Change with ?top=48&bottom=96 in the address. */
+  --top: 14px; --bottom: 96px;
   font-size: clamp(11px, 0.93vw, 22px);
 }
 * { box-sizing: border-box; }
@@ -27,23 +27,23 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .wall { height: 100%; padding: var(--top) 2.2rem var(--bottom); display: grid; gap: 1rem 1.6rem;
   grid-template-columns: 1.15fr 1.25fr 1fr; grid-template-rows: auto 1.05fr 1fr auto;
   grid-template-areas: "head head head" "lead map dead" "wire map papers" "tape tape tape"; }
-.head { grid-area: head; display: flex; align-items: center; gap: 2rem; padding-bottom: .7rem; border-bottom: 2px solid var(--ink); }
+.head { grid-area: head; display: flex; align-items: center; gap: 2.2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
 .lead { grid-area: lead; } .wire { grid-area: wire; } .map { grid-area: map; } .dead { grid-area: dead; } .papers { grid-area: papers; } .tape { grid-area: tape; }
 /* The labs list shares the right column's lower cell on wide screens and is dropped on small ones. */
-.labs { grid-area: papers; display: none; }
+.card.labs { grid-area: papers; display: none; }
 .card { min-height: 0; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
 
-.brand { display: flex; align-items: center; gap: .6rem; font: 700 1.5rem var(--sans); letter-spacing: -.01em; }
-.brand img { width: 2.1rem; height: 2.1rem; }
-.now { display: flex; align-items: baseline; gap: .9rem; }
-#time { font: 500 2.4rem var(--mono); letter-spacing: -.02em; }
-#day { color: var(--ink2); font-size: 1.05rem; }
-.areas { display: flex; gap: 1.3rem; margin-left: auto; }
+.brand { display: flex; align-items: center; gap: .7rem; font: 700 2rem var(--sans); letter-spacing: -.015em; white-space: nowrap; }
+.brand img { width: 2.8rem; height: 2.8rem; }
+.now { display: flex; align-items: baseline; gap: 1rem; white-space: nowrap; }
+#time { font: 500 3.2rem/1 var(--mono); letter-spacing: -.03em; }
+#day { color: var(--ink2); font-size: 1.35rem; }
+.areas { display: flex; gap: 1.5rem; margin-left: auto; }
 .area { display: flex; flex-direction: column; line-height: 1.15; }
-.area b { font: 500 1.35rem var(--mono); }
-.area span { font-size: .72rem; color: var(--muted); display: flex; align-items: center; gap: .35rem; white-space: nowrap; }
+.area b { font: 500 1.8rem var(--mono); }
+.area span { font-size: .84rem; color: var(--muted); display: flex; align-items: center; gap: .35rem; white-space: nowrap; }
 .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--c, var(--s0)); flex: none; display: inline-block; }
-.fresh { display: flex; align-items: center; gap: .5rem; font: .8rem var(--mono); color: var(--ink2); white-space: nowrap; }
+.fresh { display: flex; align-items: center; gap: .5rem; font: .86rem var(--mono); color: var(--ink2); white-space: nowrap; }
 .pulse { width: .6rem; height: .6rem; border-radius: 50%; background: var(--up); animation: pulse 2.4s ease-in-out infinite; }
 .fresh.old .pulse { background: var(--s4); } .fresh.dead .pulse { background: var(--down); animation: none; }
 @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
@@ -116,11 +116,11 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 /* Tall or very wide screens have room for the labs list under the papers. */
 @media (min-height: 1000px) {
   .wall { grid-template-rows: auto 1fr .9fr .9fr auto; grid-template-areas: "head head head" "lead map dead" "wire map papers" "wire map labs" "tape tape tape"; }
-  .labs { grid-area: labs; display: flex; }
+  .card.labs { grid-area: labs; display: flex; }
 }
 @media (max-width: 1100px) {
   .wall { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr 1fr auto; grid-template-areas: "head head" "lead dead" "wire papers" "tape tape"; }
-  .map, .labs { display: none; } .areas { display: none; } .fresh { margin-left: auto; }
+  .map, .card.labs { display: none; } .areas { display: none; } .fresh { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .run, .pulse, .ring::after, .leadbox, .spot, #wire li.in { animation: none; }
@@ -138,6 +138,15 @@ body.focus .group .rows .t { font-size: .92rem; } body.focus .group .rows .w { f
 .legend.groups button[aria-pressed="true"] { color: var(--bg); }
 .legend.groups .back { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 500; }
 
-:root[data-theme="light"] { --bg: #ffffff; --ink: #12151a; --ink2: #454b56; --muted: #676d79; --line: #dfe2e7; --wash: #f5f6f8; --up: #0a7d3c; --down: #c5352f; --glass: rgba(255, 255, 255, .9); }
+:root[data-theme="light"] { --me: #1c58a6; --bg: #ffffff; --ink: #12151a; --ink2: #454b56; --muted: #676d79; --line: #dfe2e7; --wash: #f5f6f8; --up: #0a7d3c; --down: #c5352f; --glass: rgba(255, 255, 255, .9); }
 .brand img { background: #fff; border-radius: 50%; }
-:root[data-theme="dark"] { --bg: #000000; --ink: #f2f4f7; --ink2: #b9bfc9; --muted: #8b919d; --line: #272b33; --wash: #0c0e12; --up: #35c46f; --down: #ff6b63; --glass: rgba(0, 0, 0, .82); }
+:root[data-theme="dark"] { --me: #7db6f7; --bg: #000000; --ink: #f2f4f7; --ink2: #b9bfc9; --muted: #8b919d; --line: #272b33; --wash: #0c0e12; --up: #35c46f; --down: #ff6b63; --glass: rgba(0, 0, 0, .82); }
+
+/* Interests: the For you card takes the place of the most voted papers, and a star marks a row that matches. */
+.foryou { grid-area: papers; display: none; }
+body.mine .foryou { display: flex; }
+body.mine .papers { display: none; }
+.rows .me { color: var(--me); font-size: .8rem; line-height: 1; flex: none; }
+#for .k { font: .68rem var(--mono); color: var(--muted); flex: none; width: 2.6rem; }
+#for .why { font: 500 .68rem var(--mono); color: var(--me); border: 1px solid currentColor; border-radius: 3px; padding: 0 .3rem; flex: none; max-width: 9.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#dead li.mine .ev { color: var(--me); }

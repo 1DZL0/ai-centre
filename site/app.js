@@ -1070,6 +1070,185 @@ let pubBy = new Map(), affBy = new Map();
 let follows = store.get('follows', []), seenAt = store.get('lastSeen', 0), badgeOff = false;
 const entText = e => `${e.name} ${(e.aliases || []).join(' ')} ${typeName(e.type)}`;
 
+// ---------- Interests: what the reader cares about, said once ----------
+// One picture of the reader, read through interests(): topics, authors, fields, venues and names. The names, the
+// topics and the conference series are the follows the Watchlist has always kept (key `follows`), so nothing saved
+// earlier is lost and there is no second list. The authors and the paper fields live in one versioned object (key
+// `interests`). All of it stays in this browser, or in a link the reader copies.
+const LISTS = ['topics', 'authors', 'fields', 'venues', 'names'], FKIND = { topics: 'topic', venues: 'conf', names: 'entity' };
+const LIST_NAME = { topics: 'Topics', authors: 'Authors', fields: 'Fields', venues: 'Venues', names: 'Names' };
+const EXAMPLES = ['agents', 'world models', 'interpretability', 'safety'];
+const sameText = (a, b) => a.toLowerCase() === b.toLowerCase();
+// A list of short texts with no commas (a link separates values with commas), no repeats and no empty ones.
+const tidyList = (list, max = 40) => [...new Set((Array.isArray(list) ? list : []).map(s => String(s).replace(/[,\s]+/g, ' ').trim().slice(0, 80)).filter(Boolean))].slice(0, max);
+const readPrefs = d => { const p = store.get('interests', d) || {}; return { v: 1, authors: tidyList(p.authors), fields: tidyList(p.fields).filter(f => FIELDS.includes(f)) }; };
+let prefs = readPrefs(null), incoming = null, yShown = { papers: 6, news: 6 };
+const followed = kind => follows.filter(f => f.kind === kind).map(f => f.name);
+const interests = () => ({ topics: followed('topic'), authors: prefs.authors, fields: prefs.fields, venues: followed('conf'), names: followed('entity') });
+const hasInterests = (me = interests()) => LISTS.some(k => me[k].length);
+function setInterest(kind, value, on) {
+  if (FKIND[kind]) { if (isFollowed(FKIND[kind], value) !== on) toggleFollow(FKIND[kind], value); return; }
+  prefs = readPrefs(prefs);  // another tab may have changed them
+  prefs[kind] = prefs[kind].filter(x => !sameText(x, value)); if (on) prefs[kind].push(value);
+  store.set('interests', prefs);
+  if (!store.get('lastSeen', 0)) store.set('lastSeen', data.generated);  // so the next visit can say what is new
+}
+// What matches, and why. A topic is looked for in the title and the summary, every word of it, by the rules of the
+// search box. An author is looked for in one name of the authors text at a time. A field is the paper's field.
+// A name matches a headline that mentions it, a post it published, or a paper alphaXiv lists under it.
+const tsHay = new WeakMap(), whoHay = new WeakMap();
+const tsOf = o => { let h = tsHay.get(o); if (h === undefined) tsHay.set(o, h = norm(`${o.title} ${o.summary || ''}`)); return h; };
+const whoOf = p => { let h = whoHay.get(p); if (h === undefined) whoHay.set(p, h = String(p.authors || '').split(/,|\sand\s/).map(norm)); return h; };
+function matcher(me = interests()) {
+  const words = list => list.map(t => [t, wordsIn(t)]).filter(x => x[1].length), topics = words(me.topics), authors = words(me.authors), fields = new Set(me.fields), names = me.names;
+  const topicWhy = o => topics.filter(([, w]) => hasWords(tsOf(o), w)).map(([t]) => `Topic: ${t}`);
+  return {
+    paper: (p, affil) => [...topicWhy(p), ...authors.filter(([, w]) => whoOf(p).some(a => hasWords(a, w))).map(([a]) => `Author: ${a}`),
+      ...names.filter(n => (affil || []).includes(n)).map(n => `Listed under ${n}`), ...(fields.has(p.field) ? [`Field: ${p.field}`] : [])],
+    item: i => [...topicWhy(i), ...names.flatMap(n => i.org === n ? [`Published by ${n}`] : (i.ents || []).includes(n) ? [`Mentions ${n}`] : [])],
+  };
+}
+// The reasons for a paper wherever it is listed: its record on the trending lists and its record in the week's list
+// from arXiv can hold different summaries and authors, so both are looked at and a paper gets the same answer everywhere.
+function paperWhy(m, p) {
+  const t = p.copies ? p : hot.get(p.arxiv), w = p.copies ? weekBy.get(p.arxiv) : p;
+  return [...new Set([...(t ? m.paper(t, t.affil) : []), ...(w ? m.paper(w) : [])])];
+}
+// A small mark on a row that matches, with the reason for a pointer and for a screen reader.
+function forYouMark(why) { const s = el('span', 'fy', 'for you'); s.title = why.join('. ') + '.'; s.append(el('span', 'vh', `: ${why.join(', ')}. `)); return s; }
+// The interests as the query of a link: topics=agents,world%20models&authors=...&fields=...&venues=...&names=...
+const linkQuery = (me = interests()) => LISTS.filter(k => me[k].length).map(k => `${k}=${me[k].map(encodeURIComponent).join(',')}`).join('&');
+const wallUrl = () => new URL('wall.html?' + linkQuery(), location.origin + location.pathname).href;
+const siteUrl = () => location.origin + location.pathname + '#watch?' + linkQuery();
+const venueTitles = () => [...new Set([...confEvents(), ...((data.conferences && data.conferences.series) || [])].map(e => String(e.title)))].sort((a, b) => a.localeCompare(b));
+// The interests a link carries, spelled the way this site spells its fields, names and venues. None: null.
+function linkInterests(p) {
+  const canon = { topics: v => v.toLowerCase(), authors: v => v, fields: v => FIELDS.find(f => sameText(f, v)) || '',
+    venues: v => (venueTitles().find(t => sameText(t, v)) || v), names: v => ((data.entities || []).find(e => sameText(e.name, v)) || { name: v }).name };
+  const out = {}; let n = 0;
+  for (const k of LISTS) { out[k] = p.has(k) ? tidyList(tidyList(p.get(k).split(',')).map(canon[k])) : []; n += out[k].length; }
+  return n ? out : null;
+}
+// Taking the interests of a link happens only on the reader's say-so. `replace` drops the reader's own first.
+function takeIncoming(replace) {
+  const inc = incoming; incoming = null; if (!inc) return;
+  if (replace) { follows = store.get('follows', follows).filter(f => f.kind === 'source'); store.set('follows', follows); prefs = { v: 1, authors: [], fields: [] }; store.set('interests', prefs); }
+  for (const k of LISTS) for (const v of inc[k]) if (!interests()[k].some(x => sameText(x, v))) setInterest(k, v, true);
+  renderBadge(); announce('Interests saved in this browser.'); wantFocus = 'you-h'; renderWatch();
+}
+// Everything that matches, by kind. Papers: the trending ones and the week's new ones on arXiv, each paper once,
+// newest day first and inside a day what matched a topic, an author or a name before what only matched a field.
+function forYou() {
+  const me = interests(), m = matcher(me), papersOut = [], seen = new Set(), strong = why => why.some(w => !w.startsWith('Field:'));
+  for (const p of papers) { seen.add(p.arxiv || norm(p.title)); const why = paperWhy(m, p); if (why.length) papersOut.push({ p, hot: true, why, at: feedAt(p), strong: strong(why) }); }
+  for (const p of week ? week.papers : []) { if (seen.has(p.arxiv)) continue; const why = m.paper(p); if (why.length) papersOut.push({ p, why, at: p.date, strong: strong(why) }); }
+  papersOut.sort((a, b) => startOfDay(b.at * 1000) - startOfDay(a.at * 1000) || b.strong - a.strong || b.at - a.at);
+  const top = papersOut.slice(0, 200).map(e => ({ i: e.hot ? e.p : listedItem(e.p), why: e.why, at: e.at }));
+  const news = live.filter(i => i.kind !== 'paper').map(i => ({ i, why: m.item(i), at: i.date })).filter(e => e.why.length).sort((a, b) => b.at - a.at);
+  const venues = me.venues.map(name => ({ name, ...confFollowed(name) })).sort((a, b) => ((a.st && a.st.next) ? a.st.next.at : 9e12) - ((b.st && b.st.next) ? b.st.next.at : 9e12));
+  return { papers: top, nPapers: papersOut.length, news, venues };
+}
+function importCard(page) {
+  const me = interests(), has = hasInterests(me), box = el('div', 'import'), head = el('b', '', 'This link carries interests.'), list = el('ul'), row = el('div', 'import-b');
+  const n = LISTS.reduce((a, k) => a + incoming[k].filter(v => !me[k].some(x => sameText(x, v))).length, 0);
+  box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Interests in this link'); head.id = 'import-h'; head.tabIndex = -1;
+  for (const k of LISTS) if (incoming[k].length) { const li = el('li'); li.append(el('span', 'kindl', LIST_NAME[k] + ' '), incoming[k].join(', ')); list.append(li); }
+  const say = !has ? 'You have none set in this browser. Nothing is saved until you choose.' : n ? `${n} of them ${n === 1 ? 'is' : 'are'} not among yours. Nothing changes until you choose.` : 'You already have all of them.';
+  const btn = (text, key, run, solid) => { const b = el('button', 'btn' + (solid ? ' solid' : ''), text); b.dataset.key = 'import:' + key; b.onclick = run; row.append(b); };
+  if (n && has) { btn('Add to mine', 'add', () => takeIncoming(false), true); btn('Replace mine', 'replace', () => takeIncoming(true)); }
+  else if (n) btn('Use these', 'add', () => takeIncoming(false), true);
+  btn(n ? 'No thanks' : 'Close', 'no', () => { incoming = null; wantFocus = 'you-h'; renderWatch(); });
+  box.append(head, list, el('p', '', say), row); page.append(box);
+}
+// For you: the top of the Watchlist. With nothing set it invites; with interests it lists what matches, by kind.
+function youSection(page) {
+  const me = interests(), h = el('h3', 'sec', 'For you'); h.id = 'you-h'; h.tabIndex = -1; page.append(h);
+  if (incoming) importCard(page);
+  if (!hasInterests(me)) {
+    const chips = el('div', 'chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Example topics');
+    for (const t of EXAMPLES) { const c = el('button', 'chip', `+ ${t}`); c.setAttribute('aria-label', `Add the topic ${t}`); c.dataset.key = 'you-try:' + t; c.onclick = () => { setInterest('topics', t, true); wantFocus = 'you-h'; renderWatch(); }; chips.append(c); }
+    page.append(el('p', 'hint', 'Say once what you care about and this page puts it first: new papers on your topics, by your authors or in your fields, news about your topics and the names you follow, and the next deadlines of your venues. Start with one click, or type your own under My interests.'), chips);
+    return;
+  }
+  const wantPapers = me.topics.length || me.authors.length || me.fields.length || me.names.length, wantNews = me.topics.length || me.names.length;
+  if (me.topics.length || me.authors.length || me.fields.length) needWeek(() => { if (view === 'watch' && !wEntity) renderWatch(); });
+  const y = forYou(), nNew = y.papers.filter(e => isFresh(e.i)).length + y.news.filter(e => isFresh(e.i)).length, note = el('p', 'hint you-note');
+  if (seenAt) { const b = el('span', 'new', `${nNew} new`); b.id = 'you-new'; note.append(b, ` since your last visit (${whenS(seenAt)}). `); }
+  note.append('Newest first, and each row says why it is here. Papers are the week\'s new papers on arXiv and the trending lists, each paper once. News and posts are from the 14 days held.'
+    + (wantPapers && !week && !weekFailed ? ' The week\'s new papers are still loading.' : ''));
+  page.append(note);
+  const group = (box, title, key, list, total, none) => {
+    box.append(el('h4', 'subsec', total > list.length ? `${title} (the ${list.length} newest of ${total.toLocaleString()})` : `${title} (${total.toLocaleString()})`));
+    if (!list.length) { box.append(el('p', 'empty', none)); return; }
+    const rows = rove(el('div', 'feedlist you-' + key), title), ctx = list.map(e => e.i); box.append(rows);
+    for (const e of list.slice(0, yShown[key])) {
+      const row = wireRow(e.i, ctx, 'date', e.why.join('. ') + '.', e.at);
+      if (isFresh(e.i)) row.querySelector('.src').append(el('span', 'new', 'new'));
+      rows.append(row);
+    }
+    if (list.length > yShown[key]) { const m = el('button', 'btn morebtn', `Show ${Math.min(20, list.length - yShown[key])} more`); m.dataset.key = 'you-more:' + key;
+      m.onclick = () => { const at = yShown[key]; yShown[key] += 20; renderWatch(); const a = $('watch-page').querySelectorAll(`.you-${key} .w a`)[at]; if (a) a.focus(); }; rows.append(m); }
+  };
+  const left = el('div'), right = el('div');
+  if (wantPapers) group(left, 'New papers', 'papers', y.papers, y.nPapers, week || weekFailed ? 'No new paper matches your interests right now.' : 'Loading the week\'s new papers.');
+  if (wantNews) group(right, 'News and lab posts', 'news', y.news, y.news.length, 'No headline or post matches your topics or names in the last two weeks.');
+  if (y.venues.length) {
+    right.append(el('h4', 'subsec', `Next deadlines of your venues (${y.venues.length})`));
+    const rows = rove(el('div', 'ydl'), 'Next deadlines of your venues'); right.append(rows);
+    for (const v of y.venues) {
+      const r = el('div', 'yd'), name = el('button', 'lnk', v.st ? confName(v.st.e) : v.name), next = v.st && v.st.next; name.dataset.key = 'you-venue:' + v.name;
+      name.onclick = () => openConf(v.st && v.st.e.id);
+      if (next) { const t = el('time', 'kindl wrap', localTime(next.at)); t.dateTime = new Date(next.at * 1000).toISOString(); r.append(cd(next.at), name, el('span', 'kindl wrap', dlLabel(next)), t); }
+      else r.append(el('span', 'cd none', 'no date'), name, el('span', 'kindl wrap', v.text));
+      rows.append(r);
+    }
+  }
+  const cols = el('div', left.children.length && right.children.length ? 'cols2 you' : 'you'); cols.append(left, right); page.append(cols);
+}
+// The editor: topics and authors are typed, fields are chips, venues and names are picked from what the data holds.
+function interestEditor(page) {
+  const me = interests(), h = el('h3', 'sec', 'My interests'), box = el('div', 'mine'); h.id = 'mine-h'; h.tabIndex = -1;
+  const again = to => { renderWatch(); if (to) setTimeout(() => { const t = $(to); if (t) t.focus(); }); };
+  page.append(h, el('p', 'hint', 'What you set here decides what For you lists, what is marked on the Papers tab and what the wallpaper puts first. A topic is looked for in titles and summaries, and every word of it must be there. An author is looked for in a paper\'s authors, of which the lists name only the first few. Everything is kept in this browser only.'), box);
+  const line = k => {
+    const r = el('div', 'mine-row'), body = el('div', 'mine-b'), chips = rove(el('div', 'chips'), `Your ${LIST_NAME[k].toLowerCase()}`), l = el('span', 'mine-l', LIST_NAME[k]);
+    for (const v of k === 'fields' ? [] : me[k]) {
+      const c = el('button', 'chip on', `${v} ×`); c.setAttribute('aria-label', `Remove ${v} from your ${LIST_NAME[k].toLowerCase()}`); c.dataset.key = `mine-x:${k}:${v}`;
+      c.onclick = () => { setInterest(k, v, false); again(); }; chips.append(c);
+    }
+    chips.hidden = k !== 'fields' && !me[k].length; body.append(chips); r.append(l, body); box.append(r); return [body, chips];
+  };
+  const typed = (k, hint, lower) => {
+    const [body] = line(k), ctl = el('span', 'pick'), inp = el('input'), b = el('button', 'btn', 'Add');
+    inp.type = 'text'; inp.id = 'mine-' + k; inp.placeholder = hint; inp.maxLength = 80; inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('aria-label', `Add to your ${LIST_NAME[k].toLowerCase()}: ${hint}`);
+    const add = () => { const vals = tidyList(inp.value.split(',')); if (!vals.length) { inp.focus(); return; } for (const v of vals) setInterest(k, lower ? v.toLowerCase() : v, true); again(inp.id); };
+    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } }; b.onclick = add; b.dataset.key = 'mine-add:' + k; b.setAttribute('aria-label', `Add to your ${LIST_NAME[k].toLowerCase()}`);
+    ctl.append(inp, b); body.append(ctl);
+  };
+  const picked = (k, first, fill) => {
+    const [body] = line(k), ctl = el('span', 'pick'), sel = el('select'); sel.id = 'mine-' + k; sel.dataset.key = 'mine-' + k; sel.setAttribute('aria-label', first);
+    sel.append(new Option(first, '')); fill(sel);
+    sel.onchange = () => { if (sel.value) { setInterest(k, sel.value, true); again(sel.id); } }; ctl.append(sel); body.append(ctl);
+  };
+  typed('topics', 'a word or a phrase, such as world models', true);
+  typed('authors', 'a name, such as Yann LeCun', false);
+  const [, fchips] = line('fields');
+  for (const f of FIELDS) {
+    const on = me.fields.includes(f), c = el('button', 'chip' + (on ? ' on' : '')); c.append(fieldDot(f), f); c.setAttribute('aria-pressed', on); c.dataset.key = 'mine-field:' + f;
+    c.onclick = () => { setInterest('fields', f, !on); again(); }; fchips.append(c);
+  }
+  picked('venues', 'Add a conference series', sel => { for (const t of venueTitles()) if (!me.venues.includes(t)) sel.append(new Option(t, t)); });
+  picked('names', 'Add a lab, a company, a person or another name', sel => {
+    for (const [t, label] of TYPES) { const g = el('optgroup'); g.label = label; for (const e of ents.filter(x => x.type === t && !me.names.includes(x.name)).sort((a, b) => a.name.localeCompare(b.name))) g.append(new Option(e.name, e.name)); if (g.children.length) sel.append(g); }
+  });
+  if (hasInterests(me)) {
+    const links = el('div', 'mine-links');
+    const wall = copyButton('Copy my wallpaper link', wallUrl, 'Wallpaper link with your interests'), site = copyButton('Copy a link with my interests', siteUrl, 'Link to this site with your interests');
+    wall.dataset.key = 'mine-wall'; site.dataset.key = 'mine-site';
+    links.append(wall, site); box.append(links, el('p', 'hint', 'The wallpaper runs in an app with its own storage, so its link carries your interests in the address: set it as the page the app shows. Add &theme=dark or &theme=light for another look. The second link opens this site on another device or for a colleague and asks before it adds anything.'));
+  }
+}
+
 // One definition for every number about a name, used on its card, its row and its page:
 // a mention is someone else naming it (a headline, a post or a paper summary), never its own posts or a paper
 // listed under it; "published" is what it put out itself; "papers" are the trending papers for which alphaXiv names it as an
@@ -1172,6 +1351,7 @@ function renderWatch() {
   if (wEntity && ents.some(e => e.name === wEntity)) { entityPage(page, wEntity); writeState(); land(); return; }
   wEntity = null;
   const head = el('div', 'pagehead'); head.append(heading('Watchlist', 'watch-h')); page.append(head);
+  youSection(page); interestEditor(page);
   section(page, 'Following');
   if (!follows.length) page.append(el('p', 'hint', 'Follow labs, companies, institutes, models, benchmarks, people, policies, topics, sources or conferences with ☆ and they appear here, with one feed of what they published and what mentions them. Your list is saved in this browser.'));
   const cards = el('div', 'fcards');
@@ -1627,11 +1807,6 @@ function paperLinks(arxiv) {
   if (onMap.has(arxiv)) { const b = el('button', '', 'Show on map'); b.dataset.key = 'onmap:' + arxiv; b.onclick = () => showOnMap(arxiv); links.append(b); }
   return links;
 }
-// "Only what I follow": a paper listed under a followed name, or whose title matches a followed topic.
-function mineTest() {
-  const names = new Set(follows.filter(f => f.kind === 'entity').map(f => f.name)), topicWords = follows.filter(f => f.kind === 'topic').map(f => wordsIn(f.name));
-  return (title, affil) => (affil || []).some(a => names.has(a)) || topicWords.some(w => hasWords(norm(title), w));
-}
 
 function renderPapersTab() {
   const page = $('papers-page'); page.replaceChildren(); page.scrollTop = 0;
@@ -1643,13 +1818,14 @@ function renderPapersTab() {
     seg('Order', 'psort', trend ? [['votes', 'Most voted', 'By the votes on alphaXiv and Hugging Face added together'], ['new', 'Newest published'], ['listed', 'Newly trending', 'By the day Hugging Face listed a paper, or the time this site first saw it on alphaXiv']]
       : [['new', 'Newest'], ['votes', 'Most voted', 'Papers on a trending list first, by their votes']], pSort[pList], v => { pSort[pList] = v; again(); }));
   if (trend) bar.append(seg('Listed, or first seen trending, in the last', 'pdays', [[7, '7 days'], [14, '14 days']], pDays, v => { pDays = v; again(); }));
-  const mine = el('button', 'chip' + (pMine ? ' on' : ''), '★ Only what I follow'); mine.setAttribute('aria-pressed', pMine); mine.dataset.key = 'pmine';
-  mine.title = 'Papers for which alphaXiv names an organisation you follow, or with a topic you follow in the title';
+  const mine = el('button', 'chip' + (pMine ? ' on' : ''), '★ Mine'); mine.setAttribute('aria-pressed', pMine); mine.dataset.key = 'pmine';
+  mine.title = 'Only the papers that match your interests: a topic, an author, a field, or a name you follow that alphaXiv lists them under';
   mine.onclick = () => { pMine = !pMine; again(); }; bar.append(mine);
   page.append(bar);
   // One pipeline for both lists: the search, what you follow, the institutions, then the field.
   const all = trend ? trendPapers(pDays) : weekPapers(), text = trend ? paperText : weekText, affilOf = trend ? p => p.affil || [] : p => (hot.get(p.arxiv) || {}).affil || [];
-  const isMine = mineTest(), searched = all.filter(p => found(p, text) && (!pMine || isMine(p.title, affilOf(p))));
+  // "Mine": the papers that match the reader's interests, by the same test as For you.
+  const m = matcher(), searched = all.filter(p => found(p, text) && (!pMine || paperWhy(m, p).length));
   const count = new Map(); for (const p of searched) for (const a of affilOf(p)) count.set(a, (count.get(a) || 0) + 1);
   for (const name of [...pInsts]) if (!isEntity(name)) pInsts.delete(name);
   // Institutions: any number of them. A paper stays when it is listed under at least one.
@@ -1676,9 +1852,12 @@ function renderPapersTab() {
   }
   page.append(chips);
   const list = placedAt.filter(p => field === 'All' || (p.field || 'none') === field);
-  const filters = (pMine ? ', from what you follow' : '') + (pInsts.size ? `, listed under ${[...pInsts].join(' or ')}` : '') + (field === 'none' ? ', with no field known' : field !== 'All' ? `, in ${field}` : '') + (q ? `, matching “${q}”` : '');
+  const filters = (pMine ? ', matching your interests' : '') + (pInsts.size ? `, listed under ${[...pInsts].join(' or ')}` : '') + (field === 'none' ? ', with no field known' : field !== 'All' ? `, in ${field}` : '') + (q ? `, matching “${q}”` : '');
   if (trend) papersTrending(page, list, filters); else papersAll(page, list, filters);
-  if (pMine && !follows.some(f => f.kind === 'entity' || f.kind === 'topic')) page.append(el('p', 'empty', 'You follow no name or topic yet. Use ☆ on the Watchlist, or Follow on a topic of the map, and their papers are picked out here.'));
+  if (pMine && !hasInterests({ ...interests(), venues: [] })) {
+    const p = el('p', 'empty', 'You have set no topic, author, field or name yet. '), b = el('button', 'lnk', 'Set your interests on the Watchlist'); b.onclick = () => { wEntity = null; wantFocus = 'mine-h'; step(); show('watch'); };
+    p.append(b, ' and their papers are picked out here.'); page.append(p);
+  }
   writeState(); land();
 }
 
@@ -1692,8 +1871,10 @@ function papersTrending(page, list, filters) {
     + ' Each count says how long ago it was read and links to the page it came from. alphaXiv states no listing date, so "first seen on alphaXiv" is the time of the collection run that first found the paper there, and "on or before" means it was already listed when collecting began or resumed after a stop.'
     + ` Institutions come from alphaXiv alone: Hugging Face gives none. Of the ${all.length.toLocaleString()} papers of these ${pDays} days, ${onAx.toLocaleString()} are on alphaXiv's list and ${withInst.toLocaleString()} have an institution that is on this site's list of names, so the institution filter reaches only those.`)); tell(sum + ' ' + order);
   const box = rove(el('div', 'plist'), 'Trending papers'); page.append(box);
+  const m = matcher();
   list.slice(0, pShown).forEach((p, k) => {
-    const row = el('div', 'prow'), body = el('div'), by = el('div', 'by'), foot = el('div', 'pfoot');
+    const row = el('div', 'prow'), body = el('div'), by = el('div', 'by'), foot = el('div', 'pfoot'), why = paperWhy(m, p);
+    if (why.length) by.append(forYouMark(why), ' ');
     if (p.field) by.append(fieldDot(p.field), ` ${p.field}. `);
     by.append(paperDates(p));
     body.append(link(p, 't', list));
@@ -1742,9 +1923,10 @@ function papersAll(page, list, filters) {
     return nav;
   };
   if (pages > 1) page.append(pager('ptop'));
-  const box = rove(el('div', 'plist'), 'New papers of the week'); page.append(box);
+  const box = rove(el('div', 'plist'), 'New papers of the week'), m = matcher(); page.append(box);
   rows.forEach((p, k) => {
-    const row = el('div', 'prow all'), body = el('div'), by = el('div', 'by'), t = hot.get(p.arxiv);
+    const row = el('div', 'prow all'), body = el('div'), by = el('div', 'by'), t = hot.get(p.arxiv), why = paperWhy(m, p);
+    if (why.length) by.append(forYouMark(why), ' ');
     by.append(fieldDot(p.field), ` ${p.field || 'No field known'}. ${p.authors || ''}${p.authors && !/\.$/.test(p.authors) ? '.' : ''} ${p.arxiv}${p.cats && p.cats.length ? ` (${p.cats.join(', ')})` : ''}`);
     body.append(link(ctx[k], 't', ctx), by);
     if (p.summary) body.append(el('div', 's clamp', p.summary));
@@ -1930,7 +2112,8 @@ function renderConf() {
   }
   const again = () => { cShown = 60; renderConf(); }, bar = el('div', 'bar');
   bar.append(seg('Order', 'cmode', [['deadlines', 'Deadlines'], ['dates', 'Conferences by date']], cMode, v => { cMode = v; again(); }));
-  const mine = el('button', 'chip' + (cMine ? ' on' : ''), '★ Only what I follow'); mine.setAttribute('aria-pressed', cMine); mine.dataset.key = 'cmine';
+  const mine = el('button', 'chip' + (cMine ? ' on' : ''), '★ My venues'); mine.setAttribute('aria-pressed', cMine); mine.dataset.key = 'cmine';
+  mine.title = 'Only the conference series you follow. The star on a conference follows its series.';
   mine.onclick = () => { cMine = !cMine; again(); }; bar.append(mine); page.append(bar);
   const count = new Map(); for (const e of all) for (const t of e.tags || []) count.set(t, (count.get(t) || 0) + 1);
   for (const t of [...cTags]) if (!count.has(t)) cTags.delete(t);
@@ -1998,7 +2181,7 @@ function renderConf() {
       main.append(foot); row.append(left, main); box.append(row);
     }
   }
-  if (!shown) page.append(el('p', 'empty', cMine && !follows.some(f => f.kind === 'conf') ? 'You follow no conference yet. Use ☆ next to a conference and it appears here and on your Watchlist.'
+  if (!shown) page.append(el('p', 'empty', cMine && !follows.some(f => f.kind === 'conf') ? 'You follow no venue yet. Use ☆ next to a conference and its series appears here, on your Watchlist and first on the wallpaper.'
     : cMode === 'deadlines' && states.length ? 'No open deadline matches. Conferences by date shows the events themselves.' : 'No conference matches. Clear the search or the filters to see all of them.'));
   const ended = states.filter(s => s.over).length;
   if (cMode === 'dates' && ended && !cEnded) { const b = el('button', 'btn morebtn', `Show ${plural(ended, 'ended conference')}`); b.dataset.key = 'cended'; b.onclick = () => { cEnded = true; redrawConf(); }; page.append(b); }
@@ -2263,14 +2446,18 @@ function writeState() {
   if (kind) history.pushState({ n: (st.n || 0) + 1, k: kind }, '', url); else history.replaceState(history.state, '', url);
 }
 function readState() {
-  const [v, rest = ''] = location.hash.slice(1).split('?'), p = new URLSearchParams(rest);
+  const [v0, rest = ''] = location.hash.slice(1).split('?'), p = new URLSearchParams(rest), inc = linkInterests(p);
+  // #foryou is the Watchlist at its For you section. A link that carries interests opens there too, and asks.
+  const v = v0 === 'foryou' || inc ? 'watch' : v0;
+  if (inc) incoming = inc;
+  if (v0 === 'foryou' || inc) wantFocus = inc ? 'import-h' : 'you-h';
   lens = p.get('lens') === 'papers' ? 'papers' : 'news';
   win = wins[lens] = [1, 3, 7, 14].includes(+p.get('days')) ? +p.get('days') : WIN[lens];
   cat = cats.includes(p.get('area')) ? p.get('area') : 'All';
   field = FIELDS.includes(p.get('field')) || (v === 'papers' && p.get('field') === 'none') ? p.get('field') : 'All';
   setQ(p.get('q')); $('q').value = q;
   setLens(lens);
-  wEntity = p.get('e'); wType = TYPES.some(([t]) => t === p.get('type')) ? p.get('type') : 'all'; wFeed = p.get('feed') || 'all'; wShown = 30;
+  wEntity = v0 === 'foryou' || inc ? null : p.get('e'); wType = TYPES.some(([t]) => t === p.get('type')) ? p.get('type') : 'all'; wFeed = p.get('feed') || 'all'; wShown = 30;
   dDay = DAYRE.test(p.get('day') || '') ? p.get('day') : null; dFind = (p.get('find') || '').toLowerCase(); dEnt = p.get('ent') || ''; dSpan = p.get('span') in SPANS ? p.get('span') : '';
   if (v === 'daily' && q && !dFind && !dEnt && !dDay && !dSpan) dFind = q;  // a search with no day: search every day, as the tab does
   pList = p.get('list') === 'all' ? 'all' : 'trending'; pSort = { ...PSORT }; if (v === 'papers' && (p.get('sort') in { votes: 1, new: 1 } || (pList === 'trending' && p.get('sort') === 'listed'))) pSort[pList] = p.get('sort');
@@ -2363,7 +2550,7 @@ function update() {
     ? `${items.length} ${items.length === 1 ? 'item matches' : 'items match'}${q ? ` “${q}”` : ''}${cat !== 'All' ? ` in ${cat}` : ''} in the last 14 days. The bar under the header counts every tab.` : `Filter cleared. ${items.length} items.`);
   lastFilter = f;
   writeState(); renderFound();
-  if (view === 'watch' && !wEntity) renderWatch();
+  if (view === 'watch' && !wEntity && !routing) renderWatch();
   // On these three tabs the search box filters the tab's own list.
   if (routing) return;
   if (view === 'papers') { pPage = 0; pShown = PAGE; renderPapersTab(); } else if (view === 'conf') { cShown = 60; renderConf(); } else if (view === 'sources' && sSec === 'list') renderSourcesTab();
@@ -2464,9 +2651,9 @@ document.addEventListener('focusin', e => {
 
 // Follows changed in another tab of this site.
 addEventListener('storage', e => {
-  if (e.key !== 'follows' || !data) return;
-  follows = store.get('follows', []); renderBadge();
-  if (view === 'watch') renderWatch(); else if (view === 'conf') redrawConf(); else if (view === 'map' && !picked) renderDetail();
+  if ((e.key !== 'follows' && e.key !== 'interests') || !data) return;
+  follows = store.get('follows', []); prefs = readPrefs(null); renderBadge();
+  if (view === 'watch') { if (!document.activeElement || !document.activeElement.matches('.mine input')) renderWatch(); } else if (view === 'papers') renderPapersTab(); else if (view === 'conf') redrawConf(); else if (view === 'map' && !picked) renderDetail();
 });
 
 // The moving tape. A pause button for touch and mouse, remembered here. For the keyboard it is one Tab stop:

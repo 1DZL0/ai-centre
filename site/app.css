@@ -619,3 +619,32 @@ a.found-i.on:hover { background: #2a2f38; }
 .pv-parts a { overflow-wrap: anywhere; }
 /* A filter tag long enough to need two lines (a subject filter said in words). */
 .tagf.wrapf { white-space: normal; }
+
+/* Interests: the For you section, the editor under it and the small mark on a matching row. */
+.fy { display: inline-block; font: 600 10px/1.5 var(--mono); letter-spacing: .02em; color: #1c5cab; background: #e8f0fb; border-radius: 3px; padding: 0 5px; white-space: nowrap; vertical-align: 1px; }
+.you-note .new { margin: 0 2px 0 0; }
+.you .feedlist { max-width: none; }
+.you .morebtn { margin: 8px 0 0; }
+.you .empty { padding: 8px 0; }
+.ydl { border-top: 1px solid var(--line); }
+.yd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.yd .cd { flex: 0 0 96px; font-weight: 600; }
+.yd .cd.none { color: var(--muted); font-weight: 400; }
+.yd .lnk { font-weight: 600; text-decoration: none; }
+.yd .lnk:hover { text-decoration: underline; }
+.mine { display: grid; gap: 8px; max-width: 900px; }
+.mine-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 10px; align-items: start; }
+.mine-l { font-weight: 600; font-size: 12px; line-height: 26px; color: var(--ink2); }
+.mine-b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.mine-b .chips[hidden] { display: none; }
+.mine .pick { flex-wrap: nowrap; max-width: 100%; }
+.mine .pick input { font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: 5px; background: var(--bg); padding: 4px 8px; width: 270px; min-width: 0; flex: 0 1 auto; }
+.mine .pick select { min-width: 0; max-width: 100%; }
+.mine .chip { overflow-wrap: anywhere; text-align: left; }
+.mine-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.mine + .hint, .mine .hint { max-width: 86ch; }
+.import { border: 1px solid #b9cdea; background: #f3f7fd; border-radius: 8px; padding: 12px 14px; margin: 6px 0 12px; max-width: 900px; }
+.import ul { margin: 6px 0; padding: 0; list-style: none; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.import p { margin: 0 0 8px; color: var(--ink2); }
+.import-b { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 560px) { .mine-row { grid-template-columns: 1fr; } .mine-l { line-height: 1.4; } .mine .pick { display: flex; width: 100%; } .mine .pick input { width: auto; flex: 1 1 auto; } }

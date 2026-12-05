@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const COLORS = ['--s1', '--s2', '--s3', '--s4', '--s5', '--s6'];
 const FIELD_COLORS = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#6250d6', '#9aa0aa', '#12151a'];
-const REFRESH = 5 * 60e3, STORY_EVERY = 12e3, WIRE_EVERY = 5e3, SPOT_EVERY = 8e3;
+const REFRESH = 5 * 60e3, STORY_EVERY = 12e3, WIRE_EVERY = 5e3, SPOT_EVERY = 8e3, FOR_EVERY = 20e3;
 const VOTE_SITES = new Set(['alphaXiv', 'Hugging Face Papers']);
 
 let D = null, byId = new Map(), areaColor = new Map();
@@ -20,6 +20,45 @@ if (THEME === 'dark') FIELD_COLORS[FIELD_COLORS.length - 1] = '#c9ced6';
 for (const k of ['top', 'bottom']) { const v = parseInt(params.get(k), 10); if (v >= 0 && v <= 400) document.documentElement.style.setProperty('--' + k, v + 'px'); }
 
 const now = () => Date.now() / 1000;
+
+// What the reader cares about: topics, authors, fields, venues and names. The app that shows this page as a
+// wallpaper has its own storage, so the interests come in the address:
+// wall.html?topics=agents,world%20models&authors=...&fields=Vision&venues=ICLR,ACL&names=Anthropic
+// With none in the address, the ones the main page saved in this browser are used. Nothing is sent anywhere.
+const LISTS = ['topics', 'authors', 'fields', 'venues', 'names'];
+let ME = null, mine = false;
+function readInterests() {
+  const list = a => [...new Set(a.map(x => String(x).replace(/\s+/g, ' ').trim().slice(0, 80)).filter(Boolean))].slice(0, 40), me = {};
+  for (const k of LISTS) me[k] = list((params.get(k) || '').split(','));
+  if (!LISTS.some(k => me[k].length)) {
+    try {
+      const f = JSON.parse(localStorage.getItem('follows') || '[]'), p = JSON.parse(localStorage.getItem('interests') || '{}') || {}, of = kind => (Array.isArray(f) ? f : []).filter(x => x && x.kind === kind).map(x => x.name);
+      Object.assign(me, { topics: list(of('topic')), venues: list(of('conf')), names: list(of('entity')), authors: list(Array.isArray(p.authors) ? p.authors : []), fields: list(Array.isArray(p.fields) ? p.fields : []) });
+    } catch (e) { /* storage can be off: no interests then */ }
+  }
+  const words = a => a.map(t => [t, norm(t).trim().split(' ').filter(Boolean)]).filter(x => x[1].length);
+  ME = { topics: words(me.topics), authors: words(me.authors), fields: new Set(me.fields.map(f => f.toLowerCase())), venues: new Set(me.venues.map(v => v.toLowerCase())), names: new Set(me.names) };
+  mine = LISTS.some(k => me[k].length);
+  document.body.classList.toggle('mine', mine);
+}
+// The same word matching as the main page: every word of a topic, in the title or the summary. A word of up to
+// four letters must be a whole word, give or take a final s, and a longer one may be the start of a word.
+const norm = s => ' ' + (String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/\p{M}+/gu, '').match(/[\p{L}\p{N}]+(?:\.\d+)*/gu) || []).join(' ') + ' ';
+const hasWords = (hay, words) => words.every(w => w.length > 4 ? hay.includes(' ' + w) : hay.includes(` ${w} `) || hay.includes(` ${w}s `));
+const topicWhy = o => { const h = norm(`${o.title} ${o.summary || ''}`); return ME.topics.filter(([, w]) => hasWords(h, w)).map(([t]) => t); };
+// Why a paper or a headline matches: the topics, authors and names first, a field last. An empty list: no match.
+function paperWhy(p) {
+  if (!mine) return [];
+  const who = String(p.authors || '').split(/,|\sand\s/).map(norm);
+  return [...topicWhy(p), ...ME.authors.filter(([, w]) => who.some(a => hasWords(a, w))).map(([a]) => a), ...(ME.fields.has(String(p.field || '').toLowerCase()) ? [p.field] : [])];
+}
+function itemWhy(i) {
+  if (!mine) return [];
+  return [...topicWhy(i), ...[...ME.names].filter(n => i.org === n || (i.ents || []).includes(n))];
+}
+const strong = p => !!p.why.length && !(p.why.length === 1 && ME.fields.has(String(p.why[0]).toLowerCase()) && p.why[0] === p.field);
+// A small star on a row that matches, with the reason for a pointer.
+const star = why => { const s = el('span', 'me', '★'); s.title = 'For you: ' + why.join(', '); return s; };
 function ago(t) {
   const s = Math.max(0, now() - t);
   if (s < 90) return 'now'; if (s < 3600) return Math.round(s / 60) + 'm';
@@ -87,7 +126,9 @@ function renderStories() {
 function wireRow(i) {
   const li = el('li'), a = link(i), src = el('span', 'src');
   src.append(dot(colorOf(i.category)), i.source);
-  a.append(el('span', 'w', ago(i.date)), el('span', 't', i.title));
+  const why = itemWhy(i);
+  a.append(el('span', 'w', ago(i.date))); if (why.length) a.append(star(why));
+  a.append(el('span', 't', i.title));
   if (i.release) a.append(el('span', 'tag', 'likely release'));
   a.append(src); li.append(a); return li;
 }
@@ -112,15 +153,20 @@ function renderDeadlines() {
     const next = (e.deadlines || []).filter(d => d.at > t && (d.type === 'paper' || d.type === 'abstract')).sort((a, b) => a.at - b.at)[0];
     if (next) rows.push([e, next]);
   }
-  rows.sort((a, b) => a[1].at - b[1].at);
+  // The venues the reader follows come first, marked, then the rest: each part soonest first.
+  const own = e => mine && ME.venues.has(String(e.title).toLowerCase());
+  rows.sort((a, b) => own(b[0]) - own(a[0]) || a[1].at - b[1].at);
   deadlines = [];
+  $('deadsub').textContent = rows.some(r => own(r[0])) ? 'your venues first, your time' : 'counting down, your time';
   $('dead').replaceChildren(...rows.slice(0, 9).map(([e, d]) => {
     const li = el('li'), left = d.at - t, cd = el('span', 'cd', countdown(d.at));
     if (left < 3 * 86400) li.className = 'soon'; else if (left < 10 * 86400) li.className = 'week';
+    if (own(e)) li.classList.add('mine');
     deadlines.push([cd, d.at]);
     const when = new Date(d.at * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
     const a = el('a'); a.href = e.link || '#'; a.target = '_blank'; a.rel = 'noopener';
-    a.append(cd, el('span', 'ev t', `${e.title} ${e.year || ''}`.trim()), el('span', 'lab', d.type === 'abstract' ? 'abstract' : 'paper'), el('span', 'w', when));
+    a.append(cd); if (own(e)) a.append(star([e.title]));
+    a.append(el('span', 'ev t', `${e.title} ${e.year || ''}`.trim()), el('span', 'lab', d.type === 'abstract' ? 'abstract' : 'paper'), el('span', 'w', when));
     a.querySelector('.ev').classList.remove('t'); li.append(a); return li;
   }));
   if (!rows.length) $('dead').append(el('li', null, 'No open paper deadline in the data.'));
@@ -146,13 +192,14 @@ const FROM = [['all', 'Everything'], ['arXiv', 'arXiv'], ['alphaXiv', 'alphaXiv'
 let week = null, weekAt = 0, newFrom = 'all';
 try { const v = localStorage.getItem('wall-new'); if (FROM.some(f => f[0] === v)) newFrom = v; } catch (e) { /* storage can be off */ }
 async function loadWeek() {
-  try { const r = await fetch('papers.json', { cache: 'no-store' }); if (r.ok) { const d = await r.json(); if (d.fetched !== weekAt) { week = d.papers || []; weekAt = d.fetched; renderNew(); fit(); } } } catch (e) { /* the list still shows the trending papers */ }
+  try { const r = await fetch('papers.json', { cache: 'no-store' }); if (r.ok) { const d = await r.json(); if (d.fetched !== weekAt) { week = d.papers || []; weekAt = d.fetched; renderNew(); renderFor(); fit(); } } } catch (e) { /* the list still shows the trending papers */ }
 }
-function renderNew() {
+function allPapers() {
   const all = new Map(), key = p => p.arxiv || p.title.toLowerCase();
   const add = (p, src, t, url) => {
-    let e = all.get(key(p)); if (!e) all.set(key(p), e = { title: p.title, field: p.field || '', summary: p.summary || '', ts: {}, votes: 0, url });
+    let e = all.get(key(p)); if (!e) all.set(key(p), e = { title: p.title, field: p.field || '', summary: p.summary || '', authors: p.authors || '', ts: {}, votes: 0, url });
     e.ts[src] = Math.max(e.ts[src] || 0, t || 0); if (src !== 'arXiv') { e.votes += p.score || 0; e.url = url; }
+    e.summary = e.summary || p.summary || ''; e.authors = e.authors || p.authors || ''; e.field = e.field || p.field || '';
   };
   for (const p of week || []) add(p, 'arXiv', p.date, 'https://arxiv.org/abs/' + encodeURIComponent(p.arxiv));
   for (const i of D.items) {
@@ -161,6 +208,11 @@ function renderNew() {
     else if (i.source === 'Hugging Face Papers') add(i, 'HF', i.listed || i.seen, i.url);
     else if (i.arxiv) add(i, 'arXiv', i.date, i.url);
   }
+  for (const e of all.values()) e.why = paperWhy(e);
+  return all;
+}
+function renderNew() {
+  const all = allPapers();
   const when = e => newFrom === 'all' ? Math.max(...Object.values(e.ts)) : e.ts[newFrom];
   const pool = [...all.values()].filter(e => newFrom === 'all' || e.ts[newFrom]), rows = pool.sort((a, b) => when(b) - when(a)).slice(0, 12);
   $('newfrom').replaceChildren(...FROM.map(([k, name]) => {
@@ -170,11 +222,39 @@ function renderNew() {
   }));
   $('alpha').replaceChildren(...rows.map(e => {
     const li = el('li'), a = el('a'); a.href = e.url; a.target = '_blank'; a.rel = 'noopener'; a.title = e.summary;
-    a.append(el('span', 'w', ago(when(e))), el('span', 't', e.title));
+    a.append(el('span', 'w', ago(when(e)))); if (e.why.length) a.append(star(e.why));
+    a.append(el('span', 't', e.title));
     if (e.votes) a.append(el('span', 'v', '▲' + e.votes));
     a.append(el('span', 'from', Object.keys(e.ts).join(' + '))); li.append(a); return li;
   }));
   if (!rows.length) $('alpha').append(el('li', null, 'No paper from this place in the data.'));
+}
+
+// For you: the newest papers and headlines that match the reader's interests, a paper and a headline in turn, each
+// with the reason it is there. When more match than fit, the card moves on to the next ones every while.
+let forPool = [], forAt = 0;
+function renderFor(keep) {
+  if (!mine) return;
+  const day = t => Math.floor(t / 86400), at = e => Math.max(...Object.values(e.ts));
+  const ps = [...allPapers().values()].filter(e => e.why.length).sort((a, b) => day(at(b)) - day(at(a)) || strong(b) - strong(a) || at(b) - at(a)).slice(0, 20)
+    .map(e => ({ t: at(e), title: e.title, url: e.url, why: e.why, tip: e.summary, kind: 'paper' }));
+  const ns = D.items.filter(i => i.kind !== 'paper' && i.date <= now() + 300).map(i => ({ t: i.date, title: i.title, url: i.url, why: itemWhy(i), tip: i.source, kind: 'news' })).filter(e => e.why.length).sort((a, b) => b.t - a.t).slice(0, 20);
+  forPool = []; for (let k = 0; k < 20; k++) { if (ps[k]) forPool.push(ps[k]); if (ns[k]) forPool.push(ns[k]); }
+  if (!keep || forAt >= forPool.length) forAt = 0;
+  const rows = [...forPool.slice(forAt), ...forPool.slice(0, forAt)].slice(0, 16);
+  $('for').replaceChildren(...rows.map(e => {
+    const li = el('li'), a = el('a'); a.href = e.url; a.target = '_blank'; a.rel = 'noopener'; a.title = e.tip || '';
+    a.append(el('span', 'w', ago(e.t)), el('span', 'k', e.kind), el('span', 't', e.title), el('span', 'why', e.why[0] + (e.why.length > 1 ? ` +${e.why.length - 1}` : '')));
+    a.lastChild.title = e.why.join(', '); li.append(a); return li;
+  }));
+  if (!rows.length) $('for').append(el('li', null, 'Nothing matches your interests right now.'));
+  $('forsub').textContent = forPool.length ? `${forPool.length} newest matches, papers and news in turn` : 'papers and news that match your interests';
+}
+function stepFor() {
+  if (!mine || !D) return;
+  const seen = [...$('for').children].filter(li => !li.hidden).length;
+  if (forPool.length <= seen || !seen) return;
+  forAt = (forAt + seen) % forPool.length; renderFor(true); fit();
 }
 
 function renderTape() {
@@ -338,7 +418,8 @@ addEventListener('keydown', ev => { if (ev.key === 'Escape' && M && M.group) pic
 function render() {
   byId = new Map(D.items.map(i => [i.id, i]));
   areaColor = new Map(); for (const s of D.sources) if (!areaColor.has(s.category) && areaColor.size < COLORS.length) areaColor.set(s.category, COLORS[areaColor.size]);
-  areas(); renderStories(); renderWire(); renderDeadlines(); renderPapers(); renderNew(); loadWeek(); renderTape(); renderMap(); tick(); fit();
+  readInterests();
+  areas(); renderStories(); renderWire(); renderDeadlines(); renderPapers(); renderNew(); renderFor(); loadWeek(); renderTape(); renderMap(); tick(); fit();
 }
 
 // A wallpaper is never reloaded by hand, so the page reloads itself when wall.html names newer files.
@@ -360,8 +441,10 @@ async function load() {
 function start() {
   timers.forEach(clearInterval);
   timers = [setInterval(tick, 1000), setInterval(load, REFRESH), setInterval(stepWire, WIRE_EVERY), setInterval(spot, SPOT_EVERY),
-    setInterval(() => { storyAt++; showStory(); }, STORY_EVERY),
+    setInterval(() => { storyAt++; showStory(); }, STORY_EVERY), setInterval(stepFor, FOR_EVERY),
     setInterval(() => { if (D) { areas(); renderDeadlines(); fit(); } }, 10 * 60e3)];
 }
 let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (D) { document.body.classList.remove('focus'); $('groups').hidden = true; renderMap(); fit(); } }, 200); });
+// Interests saved by the main page in this same browser show up here without a reload.
+addEventListener('storage', e => { if ((e.key === 'follows' || e.key === 'interests') && D) { render(); } });
 tick(); load(); start();
