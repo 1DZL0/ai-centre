@@ -1,5 +1,5 @@
 {
- "generated": 1796625549,
+ "generated": 1796635550,
  "since": 1795646400,
  "runs": [
   1795655379,
@@ -37,7 +37,8 @@
   1796592022,
   1796604158,
   1796613943,
-  1796625549
+  1796625549,
+  1796635550
  ],
  "briefing": null,
  "briefing_at": null,
@@ -198,6 +199,14 @@
   },
   {
    "ids": [
+    "c0fc790b64",
+    "ed195e8825"
+   ],
+   "sources": 2,
+   "date": 1796629860
+  },
+  {
+   "ids": [
     "ea98e2c783",
     "5889c97266"
    ],
@@ -274,23 +283,15 @@
    ],
    "sources": 2,
    "date": 1796392801
-  },
-  {
-   "ids": [
-    "142ebff839",
-    "1509e9dfc3"
-   ],
-   "sources": 2,
-   "date": 1796407066
   }
  ],
  "sources": [
   {
    "name": "OpenAI",
    "category": "Labs",
-   "count": 25,
+   "count": 23,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://openai.com/news/rss.xml",
    "how": "feed",
@@ -304,7 +305,7 @@
    "category": "Labs",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.anthropic.com/news",
    "how": "page",
@@ -318,7 +319,7 @@
    "category": "Labs",
    "count": 8,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.anthropic.com/research",
    "how": "page",
@@ -332,7 +333,7 @@
    "category": "Labs",
    "count": 4,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://deepmind.google/blog/rss.xml",
    "how": "feed",
@@ -346,7 +347,7 @@
    "category": "Labs",
    "count": 5,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://research.google/blog/rss/",
    "how": "feed",
@@ -360,7 +361,7 @@
    "category": "Labs",
    "count": 7,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
    "how": "feed",
@@ -374,7 +375,7 @@
    "category": "Labs",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.microsoft.com/en-us/research/feed/",
    "how": "feed",
@@ -388,7 +389,7 @@
    "category": "Labs",
    "count": 6,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://machinelearning.apple.com/rss.xml",
    "how": "feed",
@@ -402,7 +403,7 @@
    "category": "Labs",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://ai.meta.com/blog/",
    "how": "page",
@@ -416,7 +417,7 @@
    "category": "Labs",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://engineering.fb.com/feed/",
    "how": "feed",
@@ -431,7 +432,7 @@
    "category": "Labs",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://spacexsi.com/news",
    "how": "page",
@@ -445,7 +446,7 @@
    "category": "Labs",
    "count": 6,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://mistral.ai/news/rss",
    "how": "feed",
@@ -459,7 +460,7 @@
    "category": "Labs",
    "count": 22,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://huggingface.co/blog/feed.xml",
    "how": "feed",
@@ -473,7 +474,7 @@
    "category": "Labs",
    "count": 21,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://blogs.nvidia.com/feed/",
    "how": "feed",
@@ -487,7 +488,7 @@
    "category": "Labs",
    "count": 4,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.amazon.science/index.rss",
    "how": "feed",
@@ -501,7 +502,7 @@
    "category": "Labs",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
    "how": "feed",
@@ -516,7 +517,7 @@
    "category": "Labs",
    "count": 8,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://research.ibm.com/rss",
    "how": "feed",
@@ -530,7 +531,7 @@
    "category": "Labs",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://thinkingmachines.ai/blog/",
    "how": "page",
@@ -544,7 +545,7 @@
    "category": "Labs",
    "count": 6,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://sakana.ai/feed.xml",
    "how": "feed",
@@ -558,7 +559,7 @@
    "category": "Labs",
    "count": 4,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.together.ai/blog/rss.xml",
    "how": "feed",
@@ -572,7 +573,7 @@
    "category": "Labs",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://cursor.com/blog",
    "how": "page",
@@ -586,7 +587,7 @@
    "category": "Labs",
    "count": 4,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://blog.github.com/feed/",
    "how": "feed",
@@ -601,7 +602,7 @@
    "category": "Labs",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.deepseek.com/en/news",
    "how": "page",
@@ -615,14 +616,14 @@
    "category": "Labs",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.alibabacloud.com/blog",
    "how": "page",
    "org": "Alibaba",
    "limit": 6,
    "only": "posts that name the Qwen, Tongyi or Wan models",
-   "found": 5,
+   "found": 4,
    "latest": 1795435200,
    "newest": 1796040000
   },
@@ -631,7 +632,7 @@
    "category": "Labs",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://huggingface.co/Qwen",
    "how": "api",
@@ -646,7 +647,7 @@
    "category": "Labs",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://huggingface.co/deepseek-ai",
    "how": "api",
@@ -661,7 +662,7 @@
    "category": "Labs",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://huggingface.co/moonshotai",
    "how": "api",
@@ -676,7 +677,7 @@
    "category": "Labs",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://huggingface.co/zai-org",
    "how": "api",
@@ -691,7 +692,7 @@
    "category": "Safety & policy",
    "count": 5,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.alignmentforum.org/feed.xml",
    "how": "feed",
@@ -704,7 +705,7 @@
    "category": "Safety & policy",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.lesswrong.com/feed.xml?view=curated-rss",
    "how": "feed",
@@ -717,7 +718,7 @@
    "category": "Safety & policy",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://alignment.anthropic.com/",
    "how": "page",
@@ -731,7 +732,7 @@
    "category": "Safety & policy",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://transformer-circuits.pub/",
    "how": "page",
@@ -745,7 +746,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://alignment.openai.com/rss.xml",
    "how": "feed",
@@ -759,7 +760,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://deepmindsafetyresearch.medium.com/feed",
    "how": "feed",
@@ -773,7 +774,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.far.ai/blog",
    "how": "page",
@@ -787,7 +788,7 @@
    "category": "Safety & policy",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.goodfire.com/research",
    "how": "page",
@@ -800,7 +801,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.goodfire.com/blog",
    "how": "page",
@@ -813,7 +814,7 @@
    "category": "Safety & policy",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://palisaderesearch.org/feed.xml",
    "how": "feed",
@@ -827,7 +828,7 @@
    "category": "Safety & policy",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://transluce.org/",
    "how": "page",
@@ -841,7 +842,7 @@
    "category": "Safety & policy",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://newsletter.safe.ai/feed",
    "how": "feed",
@@ -855,7 +856,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://safe.ai/blog",
    "how": "page",
@@ -869,7 +870,7 @@
    "category": "Safety & policy",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://blog.redwoodresearch.org/feed",
    "how": "feed",
@@ -883,7 +884,7 @@
    "category": "Safety & policy",
    "count": 4,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://metr.org/feed.xml",
    "how": "feed",
@@ -897,7 +898,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.apolloresearch.ai/blog",
    "how": "page",
@@ -911,7 +912,7 @@
    "category": "Safety & policy",
    "count": 6,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.aisi.gov.uk/blog",
    "how": "page",
@@ -925,7 +926,7 @@
    "category": "Safety & policy",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.nist.gov/caissi",
    "how": "page",
@@ -939,7 +940,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.nist.gov/news-events/news/rss.xml",
    "how": "feed",
@@ -954,7 +955,7 @@
    "category": "Safety & policy",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://digital-strategy.ec.europa.eu/en/rss.xml",
    "how": "feed",
@@ -969,7 +970,7 @@
    "category": "Safety & policy",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology.atom",
    "how": "feed",
@@ -984,7 +985,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.bis.gov/news-updates",
    "how": "page",
@@ -999,7 +1000,7 @@
    "category": "Safety & policy",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://oecd.ai/en/wonk",
    "how": "page",
@@ -1013,7 +1014,7 @@
    "category": "Safety & policy",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://intelligence.org/feed/",
    "how": "feed",
@@ -1027,7 +1028,7 @@
    "category": "Safety & policy",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://epoch.ai/atom.xml",
    "how": "feed",
@@ -1042,7 +1043,7 @@
    "count": 0,
    "error": "403 Client Error: Forbidden for url: https://epochai.substack.com/feed",
    "ok_at": 1796604158,
-   "fails": 2,
+   "fails": 3,
    "url": "https://epochai.substack.com/feed",
    "how": "feed",
    "org": "Epoch AI",
@@ -1055,7 +1056,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://blog.aiimpacts.org/feed",
    "how": "feed",
@@ -1069,7 +1070,7 @@
    "category": "Safety & policy",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://blog.aifutures.org/feed",
    "how": "feed",
@@ -1083,7 +1084,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.forethought.org/research",
    "how": "page",
@@ -1097,7 +1098,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.ai-frontiers.org/articles",
    "how": "page",
@@ -1110,7 +1111,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://futureoflife.org/feed/",
    "how": "feed",
@@ -1124,7 +1125,7 @@
    "category": "Safety & policy",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://80000hours.org/feed/",
    "how": "feed",
@@ -1138,7 +1139,7 @@
    "category": "Safety & policy",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://blog.bluedot.org/feed",
    "how": "feed",
@@ -1153,7 +1154,7 @@
    "count": 13,
    "error": "403 Client Error: Forbidden for url: https://thezvi.substack.com/feed",
    "ok_at": 1796604158,
-   "fails": 2,
+   "fails": 3,
    "url": "https://thezvi.substack.com/feed",
    "how": "feed",
    "found": 15,
@@ -1165,7 +1166,7 @@
    "category": "Safety & policy",
    "count": 6,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.transformernews.ai/feed",
    "how": "feed",
@@ -1178,7 +1179,7 @@
    "category": "Safety & policy",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.obsolete.pub/feed",
    "how": "feed",
@@ -1191,7 +1192,7 @@
    "category": "Safety & policy",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://secondthoughts.ai/feed",
    "how": "feed",
@@ -1204,7 +1205,7 @@
    "category": "Safety & policy",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.normaltech.ai/feed",
    "how": "feed",
@@ -1217,7 +1218,7 @@
    "category": "Safety & policy",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://windowsontheory.org/feed/",
    "how": "feed",
@@ -1230,7 +1231,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://blog.peterwildeford.com/feed",
    "how": "feed",
@@ -1243,7 +1244,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.hyperdimensional.co/feed",
    "how": "feed",
@@ -1256,7 +1257,7 @@
    "category": "Safety & policy",
    "count": 9,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.chinatalk.media/feed",
    "how": "feed",
@@ -1269,7 +1270,7 @@
    "category": "Safety & policy",
    "count": 4,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://cset.georgetown.edu/feed/",
    "how": "feed",
@@ -1283,7 +1284,7 @@
    "category": "Safety & policy",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://cset.georgetown.edu/publications/feed/",
    "how": "feed",
@@ -1297,7 +1298,7 @@
    "category": "Safety & policy",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.iaps.ai/research?format=rss",
    "how": "feed",
@@ -1311,7 +1312,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://ifp.org/feed/",
    "how": "feed",
@@ -1326,7 +1327,7 @@
    "category": "Safety & policy",
    "count": 5,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://ainowinstitute.org/feed",
    "how": "feed",
@@ -1340,7 +1341,7 @@
    "category": "Safety & policy",
    "count": 4,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.governance.ai/post/rss.xml",
    "how": "feed",
@@ -1354,7 +1355,7 @@
    "category": "Safety & policy",
    "count": 5,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.rand.org/pubs/new.xml",
    "how": "feed",
@@ -1369,7 +1370,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.rand.org/pubs/commentary.xml",
    "how": "feed",
@@ -1384,7 +1385,7 @@
    "category": "Safety & policy",
    "count": 5,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.brookings.edu/topics/artificial-intelligence/",
    "how": "page",
@@ -1398,7 +1399,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.cnas.org/research/ai-policy-lab",
    "how": "page",
@@ -1412,7 +1413,7 @@
    "category": "Safety & policy",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.csis.org/topics/artificial-intelligence",
    "how": "page",
@@ -1426,7 +1427,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.adalovelaceinstitute.org/blog/",
    "how": "page",
@@ -1440,7 +1441,7 @@
    "category": "Safety & policy",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://hai.stanford.edu/news",
    "how": "page",
@@ -1454,7 +1455,7 @@
    "category": "Safety & policy",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.lawfaremedia.org/feeds/articles",
    "how": "feed",
@@ -1467,7 +1468,7 @@
    "category": "Safety & policy",
    "count": 16,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.techpolicy.press/rss/feed.xml",
    "how": "feed",
@@ -1482,7 +1483,7 @@
    "count": 1,
    "error": "403 Client Error: Forbidden for url: https://artificialintelligenceact.substack.com/feed",
    "ok_at": 1796604158,
-   "fails": 2,
+   "fails": 3,
    "url": "https://artificialintelligenceact.substack.com/feed",
    "how": "feed",
    "found": 15,
@@ -1495,7 +1496,7 @@
    "count": 2,
    "error": "403 Client Error: Forbidden for url: https://importai.substack.com/feed",
    "ok_at": 1796604158,
-   "fails": 2,
+   "fails": 3,
    "url": "https://importai.substack.com/feed",
    "how": "feed",
    "found": 15,
@@ -1507,7 +1508,7 @@
    "category": "News",
    "count": 40,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://simonwillison.net/atom/everything/",
    "how": "feed",
@@ -1520,7 +1521,7 @@
    "category": "News",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.oneusefulthing.org/feed",
    "how": "feed",
@@ -1534,7 +1535,7 @@
    "count": 7,
    "error": "403 Client Error: Forbidden for url: https://garymarcus.substack.com/feed",
    "ok_at": 1796604158,
-   "fails": 2,
+   "fails": 3,
    "url": "https://garymarcus.substack.com/feed",
    "how": "feed",
    "found": 15,
@@ -1546,7 +1547,7 @@
    "category": "News",
    "count": 12,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
    "how": "feed",
@@ -1559,7 +1560,7 @@
    "category": "News",
    "count": 46,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
    "how": "feed",
@@ -1572,7 +1573,7 @@
    "category": "News",
    "count": 21,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://arstechnica.com/ai/feed/",
    "how": "feed",
@@ -1585,7 +1586,7 @@
    "category": "News",
    "count": 71,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
    "how": "feed",
@@ -1598,7 +1599,7 @@
    "category": "News",
    "count": 26,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://feeds.feedburner.com/venturebeat/SZYF",
    "how": "feed",
@@ -1611,7 +1612,7 @@
    "category": "News",
    "count": 32,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.wired.com/feed/tag/ai/latest/rss",
    "how": "feed",
@@ -1622,22 +1623,22 @@
   {
    "name": "The Guardian – AI",
    "category": "News",
-   "count": 73,
+   "count": 74,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.theguardian.com/technology/artificialintelligenceai/rss",
    "how": "feed",
    "found": 15,
-   "latest": 1796623217,
-   "newest": 1796623217
+   "latest": 1796626818,
+   "newest": 1796626818
   },
   {
    "name": "New York Times – AI",
    "category": "News",
    "count": 53,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.nytimes.com/svc/collections/v1/publish/https://www.nytimes.com/spotlight/artificial-intelligence/rss.xml",
    "how": "feed",
@@ -1650,7 +1651,7 @@
    "category": "News",
    "count": 74,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.ft.com/artificial-intelligence?format=rss",
    "how": "feed",
@@ -1661,23 +1662,23 @@
   {
    "name": "Bloomberg Technology",
    "category": "News",
-   "count": 107,
+   "count": 111,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.bloomberg.com/feeds/technology/news.rss",
    "how": "feed",
    "only_ai": true,
-   "found": 15,
-   "latest": 1796624287,
-   "newest": 1796624287
+   "found": 14,
+   "latest": 1796632670,
+   "newest": 1796632670
   },
   {
    "name": "CNBC Technology",
    "category": "News",
    "count": 72,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
    "how": "feed",
@@ -1691,7 +1692,7 @@
    "category": "News",
    "count": 37,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
    "how": "feed",
@@ -1705,7 +1706,7 @@
    "category": "News",
    "count": 71,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.theinformation.com/feed",
    "how": "feed",
@@ -1719,7 +1720,7 @@
    "category": "News",
    "count": 70,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.semafor.com/rss.xml",
    "how": "feed",
@@ -1733,7 +1734,7 @@
    "category": "News",
    "count": 4,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.theatlantic.com/feed/channel/technology/",
    "how": "feed",
@@ -1747,7 +1748,7 @@
    "category": "News",
    "count": 58,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://the-decoder.com/feed/",
    "how": "feed",
@@ -1758,23 +1759,23 @@
   {
    "name": "The Register – AI",
    "category": "News",
-   "count": 47,
+   "count": 48,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.theregister.com/headlines.atom",
    "how": "feed",
    "only_ai": true,
    "found": 15,
-   "latest": 1796603553,
-   "newest": 1796603553
+   "latest": 1796634000,
+   "newest": 1796634000
   },
   {
    "name": "IEEE Spectrum – AI",
    "category": "News",
    "count": 7,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
    "how": "feed",
@@ -1787,7 +1788,7 @@
    "category": "News",
    "count": 40,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.nature.com/subjects/machine-learning.rss",
    "how": "feed",
@@ -1800,7 +1801,7 @@
    "category": "News",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.quantamagazine.org/feed/",
    "how": "feed",
@@ -1814,7 +1815,7 @@
    "category": "News",
    "count": 11,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.404media.co/rss/",
    "how": "feed",
@@ -1828,7 +1829,7 @@
    "category": "News",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://restofworld.org/feed/latest/",
    "how": "feed",
@@ -1842,7 +1843,7 @@
    "category": "News",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.platformer.news/rss/",
    "how": "feed",
@@ -1855,7 +1856,7 @@
    "category": "News",
    "count": 7,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://stratechery.com/feed/",
    "how": "feed",
@@ -1869,7 +1870,7 @@
    "category": "News",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.bigtechnology.com/feed",
    "how": "feed",
@@ -1882,7 +1883,7 @@
    "category": "News",
    "count": 6,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.exponentialview.co/feed",
    "how": "feed",
@@ -1894,9 +1895,9 @@
    "name": "Hacker News (AI, 150+ points)",
    "category": "News",
    "count": 58,
-   "error": "502 Server Error: Bad Gateway for url: https://hnrss.org/newest?q=AI+OR+LLM+OR+OpenAI+OR+Anthropic+OR+Claude+OR+GPT&points=150",
-   "ok_at": 1796613943,
-   "fails": 1,
+   "error": null,
+   "ok_at": 1796635550,
+   "fails": 0,
    "url": "https://hnrss.org/newest?q=AI+OR+LLM+OR+OpenAI+OR+Anthropic+OR+Claude+OR+GPT&points=150",
    "how": "feed",
    "only_ai": true,
@@ -1909,7 +1910,7 @@
    "category": "News",
    "count": 22,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.latent.space/feed",
    "how": "feed",
@@ -1922,7 +1923,7 @@
    "category": "News",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.interconnects.ai/feed",
    "how": "feed",
@@ -1935,7 +1936,7 @@
    "category": "News",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.understandingai.org/feed",
    "how": "feed",
@@ -1948,7 +1949,7 @@
    "category": "News",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://lastweekin.ai/feed",
    "how": "feed",
@@ -1962,7 +1963,7 @@
    "count": 9,
    "error": "403 Client Error: Forbidden for url: https://thesequence.substack.com/feed",
    "ok_at": 1796604158,
-   "fails": 2,
+   "fails": 3,
    "url": "https://thesequence.substack.com/feed",
    "how": "feed",
    "found": 15,
@@ -1974,7 +1975,7 @@
    "category": "News",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.thealgorithmicbridge.com/feed",
    "how": "feed",
@@ -1987,7 +1988,7 @@
    "category": "News",
    "count": 5,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://newsletter.semianalysis.com/feed",
    "how": "feed",
@@ -1998,64 +1999,64 @@
   {
    "name": "InfoQ – AI, ML & Data",
    "category": "News",
-   "count": 31,
+   "count": 32,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://feed.infoq.com/ai-ml-data-eng/",
    "how": "feed",
    "limit": 8,
    "found": 8,
-   "latest": 1796587620,
-   "newest": 1796587620
+   "latest": 1796629860,
+   "newest": 1796629860
   },
   {
    "name": "Sean Goedecke",
    "category": "News",
-   "count": 4,
+   "count": 5,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.seangoedecke.com/rss.xml",
    "how": "feed",
    "found": 15,
-   "latest": 1796342400,
-   "newest": 1796342400
+   "latest": 1796601600,
+   "newest": 1796601600
   },
   {
    "name": "alphaXiv",
    "category": "Research & papers",
-   "count": 175,
+   "count": 185,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://api.alphaxiv.org/papers/v3/feed?pageNum=0&sort=Hot&pageSize=40&interval=7+Days",
    "how": "api",
    "limit": 40,
-   "found": 34,
-   "latest": 1796515200,
+   "found": 38,
+   "latest": 1796428800,
    "newest": 1796515200
   },
   {
    "name": "Hugging Face Papers",
    "category": "Research & papers",
-   "count": 536,
+   "count": 545,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://huggingface.co/api/daily_papers?limit=60",
    "how": "api",
    "limit": 60,
    "found": 60,
    "latest": 1796342400,
-   "newest": 1796407085
+   "newest": 1796409667
   },
   {
    "name": "arXiv cs.AI",
    "category": "Research & papers",
    "count": 50,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://rss.arxiv.org/rss/cs.AI",
    "how": "feed",
@@ -2069,7 +2070,7 @@
    "category": "Research & papers",
    "count": 5,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bair.berkeley.edu/blog/feed.xml",
    "how": "feed",
@@ -2083,7 +2084,7 @@
    "category": "Research & papers",
    "count": 8,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
    "how": "feed",
@@ -2097,7 +2098,7 @@
    "category": "Research & papers",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://blog.ml.cmu.edu/feed/",
    "how": "feed",
@@ -2111,7 +2112,7 @@
    "category": "Research & papers",
    "count": 11,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.nature.com/natmachintell.rss",
    "how": "feed",
@@ -2124,7 +2125,7 @@
    "category": "Research & papers",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://arcprize.org/blog",
    "how": "page",
@@ -2138,7 +2139,7 @@
    "category": "Research & papers",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://artificialanalysis.ai/articles",
    "how": "page",
@@ -2152,7 +2153,7 @@
    "category": "Research & papers",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://arena.ai/blog",
    "how": "page",
@@ -2166,7 +2167,7 @@
    "category": "Research & papers",
    "count": 6,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://press.airstreet.com/feed",
    "how": "feed",
@@ -2179,7 +2180,7 @@
    "category": "Research & papers",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://lilianweng.github.io/index.xml",
    "how": "feed",
@@ -2192,7 +2193,7 @@
    "category": "Research & papers",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://magazine.sebastianraschka.com/feed",
    "how": "feed",
@@ -2205,7 +2206,7 @@
    "category": "Research & papers",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://karpathy.bearblog.dev/feed/",
    "how": "feed",
@@ -2218,7 +2219,7 @@
    "category": "Research & papers",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://nicholas.carlini.com/writing/feed.xml",
    "how": "feed",
@@ -2231,7 +2232,7 @@
    "category": "Research & papers",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://sander.ai/feed.xml",
    "how": "feed",
@@ -2244,7 +2245,7 @@
    "category": "Research & papers",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://newsletter.languagemodels.co/feed",
    "how": "feed",
@@ -2257,7 +2258,7 @@
    "category": "Research & papers",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://eugeneyan.com/rss/",
    "how": "feed",
@@ -2270,7 +2271,7 @@
    "category": "Research & papers",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://hamel.dev/index.xml",
    "how": "feed",
@@ -2283,7 +2284,7 @@
    "category": "Research & papers",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://minimaxir.com/index.xml",
    "how": "feed",
@@ -2296,7 +2297,7 @@
    "category": "Research & papers",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.dbreunig.com/feed.xml",
    "how": "feed",
@@ -2309,7 +2310,7 @@
    "category": "Research & papers",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://lucumr.pocoo.org/feed.atom",
    "how": "feed",
@@ -2322,7 +2323,7 @@
    "category": "Research & papers",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.philschmid.de/rss",
    "how": "feed",
@@ -2335,7 +2336,7 @@
    "category": "Thinkers",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://coefficientgiving.org/research-and-news/",
    "how": "page",
@@ -2349,7 +2350,7 @@
    "category": "Thinkers",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://blog.givewell.org/feed/",
    "how": "feed",
@@ -2363,7 +2364,7 @@
    "category": "Thinkers",
    "count": 9,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://scottaaronson.blog/?feed=rss2",
    "how": "feed",
@@ -2376,7 +2377,7 @@
    "category": "Thinkers",
    "count": 20,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://statmodeling.stat.columbia.edu/feed/",
    "how": "feed",
@@ -2389,7 +2390,7 @@
    "category": "Thinkers",
    "count": 10,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.astralcodexten.com/feed",
    "how": "feed",
@@ -2402,7 +2403,7 @@
    "category": "Thinkers",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.dwarkesh.com/feed",
    "how": "feed",
@@ -2415,7 +2416,7 @@
    "category": "Thinkers",
    "count": 7,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://terrytao.wordpress.com/feed/",
    "how": "feed",
@@ -2428,7 +2429,7 @@
    "category": "Thinkers",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://yoshuabengio.org/feed/",
    "how": "feed",
@@ -2443,7 +2444,7 @@
    "count": 0,
    "error": "403 Client Error: Forbidden for url: https://aiguide.substack.com/feed",
    "ok_at": 1796604158,
-   "fails": 2,
+   "fails": 3,
    "url": "https://aiguide.substack.com/feed",
    "how": "feed",
    "found": 15,
@@ -2455,7 +2456,7 @@
    "category": "Thinkers",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://rodneybrooks.com/feed/",
    "how": "feed",
@@ -2468,7 +2469,7 @@
    "category": "Thinkers",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://writings.stephenwolfram.com/feed/",
    "how": "feed",
@@ -2481,7 +2482,7 @@
    "category": "Thinkers",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://vitalik.eth.limo/feed.xml",
    "how": "feed",
@@ -2494,7 +2495,7 @@
    "category": "Thinkers",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.ben-evans.com/benedictevans?format=rss",
    "how": "feed",
@@ -2507,7 +2508,7 @@
    "category": "Thinkers",
    "count": 21,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://marginalrevolution.com/feed",
    "how": "feed",
@@ -2521,7 +2522,7 @@
    "category": "Thinkers",
    "count": 2,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.noahpinion.blog/feed",
    "how": "feed",
@@ -2535,7 +2536,7 @@
    "category": "Thinkers",
    "count": 6,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.overcomingbias.com/feed",
    "how": "feed",
@@ -2548,7 +2549,7 @@
    "category": "Thinkers",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://asteriskmag.com/feed",
    "how": "feed",
@@ -2561,7 +2562,7 @@
    "category": "Thinkers",
    "count": 7,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://www.worksinprogress.news/feed",
    "how": "feed",
@@ -2574,7 +2575,7 @@
    "category": "Social",
    "count": 14,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/simonwillison.net",
    "how": "api",
@@ -2588,7 +2589,7 @@
    "category": "Social",
    "count": 23,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/emollick.bsky.social",
    "how": "api",
@@ -2602,7 +2603,7 @@
    "category": "Social",
    "count": 7,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/natolambert.bsky.social",
    "how": "api",
@@ -2617,7 +2618,7 @@
    "category": "Social",
    "count": 31,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/timkellogg.me",
    "how": "api",
@@ -2632,7 +2633,7 @@
    "category": "Social",
    "count": 23,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/sungkim.bsky.social",
    "how": "api",
@@ -2647,7 +2648,7 @@
    "category": "Social",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/melaniemitchell.bsky.social",
    "how": "api",
@@ -2662,7 +2663,7 @@
    "category": "Social",
    "count": 13,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/emilymbender.bsky.social",
    "how": "api",
@@ -2676,7 +2677,7 @@
    "category": "Social",
    "count": 9,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/alexhanna.bsky.social",
    "how": "api",
@@ -2690,7 +2691,7 @@
    "category": "Social",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/mmitchell.bsky.social",
    "how": "api",
@@ -2705,7 +2706,7 @@
    "category": "Social",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/garymarcus.bsky.social",
    "how": "api",
@@ -2720,7 +2721,7 @@
    "category": "Social",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/randomwalker.bsky.social",
    "how": "api",
@@ -2735,7 +2736,7 @@
    "category": "Social",
    "count": 13,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/tedunderwood.com",
    "how": "api",
@@ -2750,7 +2751,7 @@
    "category": "Social",
    "count": 20,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/eugenevinitsky.bsky.social",
    "how": "api",
@@ -2765,7 +2766,7 @@
    "category": "Social",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/tdietterich.bsky.social",
    "how": "api",
@@ -2780,7 +2781,7 @@
    "category": "Social",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/togelius.bsky.social",
    "how": "api",
@@ -2795,7 +2796,7 @@
    "category": "Social",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/nsaphra.bsky.social",
    "how": "api",
@@ -2810,7 +2811,7 @@
    "category": "Social",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/hardmaru.bsky.social",
    "how": "api",
@@ -2825,7 +2826,7 @@
    "category": "Social",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/caseynewton.bsky.social",
    "how": "api",
@@ -2840,7 +2841,7 @@
    "category": "Social",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/kashhill.bsky.social",
    "how": "api",
@@ -2855,7 +2856,7 @@
    "category": "Social",
    "count": 6,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/mims.bsky.social",
    "how": "api",
@@ -2870,7 +2871,7 @@
    "category": "Social",
    "count": 0,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/jasonkoebler.bsky.social",
    "how": "api",
@@ -2885,7 +2886,7 @@
    "category": "Social",
    "count": 1,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/metr.org",
    "how": "api",
@@ -2900,7 +2901,7 @@
    "category": "Social",
    "count": 3,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/epochai.bsky.social",
    "how": "api",
@@ -2915,7 +2916,7 @@
    "category": "Social",
    "count": 13,
    "error": null,
-   "ok_at": 1796625549,
+   "ok_at": 1796635550,
    "fails": 0,
    "url": "https://bsky.app/profile/ai2.bsky.social",
    "how": "api",
@@ -2928,7 +2929,77 @@
  ],
  "items": [
   {
-   "title": "Samsung’s Pricey Modexus Deal Shows Heated Race for AI Cooling",
+   "title": "Power isn't enough — the shift to AI inference means enterprises need to focus on maximum efficiency",
+   "url": "https://www.theregister.com/on-prem/2026/12/07/sponsored-power-isnt-enough-the-shift-to-ai-inference-means-enterprises-need-to-focus-on-maximum-efficiency/5314579",
+   "summary": "SPONSORED FEATURE: Fujitsu's new servers focus on custom Arm-based CPUs for efficient AI operation",
+   "date": 1796634000,
+   "source": "The Register – AI",
+   "category": "News",
+   "id": "251952888e",
+   "seen": 1796635550
+  },
+  {
+   "title": "Anthropic CEO Says US Shouldn’t Pause AI Unless China Joins",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/anthropic-ceo-says-us-shouldn-t-pause-ai-unless-china-joins",
+   "summary": "Anthropic PBC Chief Executive Officer Dario Amodei said the artificial intelligence industry, including his company, should not unilaterally pause development unless there’s a verifiable global slowdown that includes China.",
+   "date": 1796632670,
+   "source": "Bloomberg Technology",
+   "category": "News",
+   "id": "cb74176034",
+   "seen": 1796635550,
+   "ents": [
+    "Anthropic",
+    "Dario Amodei"
+   ]
+  },
+  {
+   "title": "Cyberattacks Cause LG Energy Shutdown, Derail Biggest Japan IPO",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/cyberattacks-cause-lg-energy-shutdown-derail-biggest-japan-ipo",
+   "summary": "A spate of cyberattacks forced South Korea’s biggest battery maker to suspend global production, led to the shelving of this year’s biggest Japanese IPO and spurred a South African logistics company to declare force majeure, a sign of growing security threats in the AI era.",
+   "date": 1796632488,
+   "source": "Bloomberg Technology",
+   "category": "News",
+   "id": "ae700ab73e",
+   "seen": 1796635550
+  },
+  {
+   "title": "AWS Relaunches Amplify as a Full-Stack Platform with Postgres and Agent-Driven Deploys",
+   "url": "https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/",
+   "summary": "AWS has relaunched Amplify as one service bundling web hosting, managed PostgreSQL, authentication, and a PostgREST-compatible Data API on flat monthly plans. Built for developers and coding agents, it adds per-branch databases, local backends, and rollback to any of the last 50 deployments, while…",
+   "date": 1796629860,
+   "source": "InfoQ – AI, ML & Data",
+   "category": "News",
+   "id": "c0fc790b64",
+   "seen": 1796635550,
+   "ents": [
+    "Amazon"
+   ]
+  },
+  {
+   "title": "Koc to Acquire Güntner in $1.8 Billion Data Center Cooling Bet",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/koc-to-acquire-guntner-in-1-8-billion-data-center-cooling-bet",
+   "summary": "Koc Holding AS agreed to buy a controlling stake in Güntner Group GmbH in a deal valuing the German manufacturer of cooling systems at €1.69 billion ($1.83 billion).",
+   "date": 1796628600,
+   "source": "Bloomberg Technology",
+   "category": "News",
+   "id": "ca5d51cfb1",
+   "seen": 1796635550
+  },
+  {
+   "title": "Magnifica Humanitas by Pope Leo review – an urgent message on AI that everyone should hear",
+   "url": "https://www.theguardian.com/books/2026/dec/07/magnifica-humanitas-by-pope-leo-review-an-urgent-message-on-ai-that-everyone-should-hear",
+   "summary": "The Pope shows leadership that extends far beyond the church in this profound, necessary document Conversations about AI often take on a religious flavour. Developing AI is like “summoning a demon,” said Elon Musk in 2014 before establishing Open AI a year later and deciding that AI would bring us…",
+   "date": 1796626818,
+   "source": "The Guardian – AI",
+   "category": "News",
+   "id": "5a151e2f5a",
+   "seen": 1796635550,
+   "ents": [
+    "Elon Musk"
+   ]
+  },
+  {
+   "title": "Samsung’s Pricey Modexus Deal Shows Heated AI Cooling Race",
    "url": "https://www.bloomberg.com/news/articles/2026-12-07/samsung-s-pricey-modexus-deal-shows-heated-race-for-ai-cooling",
    "summary": "Samsung Electronics Co.’s potential takeover of Modexus Solutions Inc. at a $15 billion enterprise value reflects the steep premium the world’s largest memory chipmaker is willing to pay to capture a bigger share of the AI infrastructure boom.",
    "date": 1796624287,
@@ -2966,7 +3037,7 @@
   {
    "title": "AI in Practice",
    "url": "https://www.ft.com/reports/AI-in-practice",
-   "summary": "These articles look at the use of AI in public and private bodies such as the police and hospitals and in the corporate world in sectors such as cars and mining, highlighting how the technology is fundamentally changing the way companies and institutions function and perform",
+   "summary": "These articles look at the use of AI in public and private bodies and in the corporate world, highlighting how the technology is fundamentally changing the way companies and institutions function and perform",
    "date": 1796621281,
    "source": "Financial Times – AI",
    "category": "News",
@@ -2974,7 +3045,17 @@
    "seen": 1796625549
   },
   {
-   "title": "AI Computing Neoclouds Set to Spend 40% Less on Data Center Woes",
+   "title": "NTT Eyes Partners to Chase 3-Gigawatt Data Center Growth Target",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/ntt-eyes-partners-to-chase-3-gigawatt-data-center-growth-target",
+   "summary": "Japan’s NTT Data Group Corp. is seeking equity and debt investors for its overseas data center projects to better compete with other AI infrastructure providers and meet surging demand.",
+   "date": 1796620000,
+   "source": "Bloomberg Technology",
+   "category": "News",
+   "id": "f13cfca942",
+   "seen": 1796635550
+  },
+  {
+   "title": "Data Center Fears Spur 40% Cut to Neocloud Spending Outlook",
    "url": "https://www.bloomberg.com/news/articles/2026-12-07/ai-computing-neoclouds-set-to-spend-40-less-on-data-center-woes",
    "summary": "Neoclouds that supply artificial intelligence computing power to technology giants such as Microsoft Corp., Meta Platforms Inc. and Anthropic PBC are set to spend roughly 40% less than previously forecast through 2030 because of challenges in financing, permitting and building data centers.",
    "date": 1796619840,
@@ -3063,7 +3144,7 @@
    "url": "https://bsky.app/profile/tedunderwood.com/post/3n42il7mtu22y",
    "summary": "",
    "date": 1796617608,
-   "score": 70,
+   "score": 90,
    "source": "Ted Underwood (Bluesky)",
    "category": "Social",
    "id": "c48859de6a",
@@ -3085,7 +3166,7 @@
    "url": "https://bsky.app/profile/emollick.bsky.social/post/3n42dqkrltc2d",
    "summary": "",
    "date": 1796612419,
-   "score": 67,
+   "score": 78,
    "source": "Ethan Mollick (Bluesky)",
    "category": "Social",
    "id": "10b1875a60",
@@ -3153,7 +3234,7 @@
   {
    "title": "Battery Maker LG Energy Halts Global Output After Cyberattack",
    "url": "https://www.bloomberg.com/news/articles/2026-12-07/lg-energy-halts-all-global-output-after-cyberattack-shares-drop",
-   "summary": "South Korean battery maker LG Energy Solution Ltd. suspended output across its global production sites after a cyberattack over the weekend, an incident that raises concerns about a recent spate of AI-led security breaches spilling over into manufacturing.",
+   "summary": "South Korean battery maker LG Energy Solution Ltd. resumed production at around half of its global facilities after halting output due to a cyberattack, an incident that raised concerns about a recent spate of AI-led security breaches spilling over into manufacturing.",
    "date": 1796606858,
    "source": "Bloomberg Technology",
    "category": "News",
@@ -3218,6 +3299,16 @@
    "seen": 1796604158
   },
   {
+   "title": "Relentless positivity in big tech companies",
+   "url": "https://seangoedecke.com/relentless-positivity-in-big-tech-companies/",
+   "summary": "In big tech companies, relentless positivity is at the same time a cultural norm, a political tactic, and a survival strategy. As a general rule, you should to try to be as positive as you can at all times. Better yet, you should build a reflex of positivity, so you can react in the right way…",
+   "date": 1796601600,
+   "source": "Sean Goedecke",
+   "category": "News",
+   "id": "4fc334eec7",
+   "seen": 1796635550
+  },
+  {
    "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
    "url": "https://vitalik.ca/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
    "summary": "",
@@ -3256,7 +3347,7 @@
    "url": "https://bsky.app/profile/natolambert.bsky.social/post/3n3zyfxafnl2m",
    "summary": "",
    "date": 1796600251,
-   "score": 31,
+   "score": 33,
    "source": "Nathan Lambert (Bluesky)",
    "category": "Social",
    "id": "8cd2854275",
@@ -3319,7 +3410,7 @@
    "summary": "",
    "date": 1796597589,
    "comments": "https://news.ycombinator.com/item?id=50788769",
-   "score": 194,
+   "score": 400,
    "source": "Hacker News (AI, 150+ points)",
    "category": "News",
    "id": "597141b7e5",
@@ -3376,7 +3467,7 @@
    "url": "https://bsky.app/profile/simonwillison.net/post/3n3zsuwm4fs2j",
    "summary": "",
    "date": 1796594312,
-   "score": 24,
+   "score": 29,
    "source": "Simon Willison (Bluesky)",
    "category": "Social",
    "id": "9dbf23d3f7",
@@ -3431,7 +3522,7 @@
    "url": "https://bsky.app/profile/emollick.bsky.social/post/3n3zr3ti6rk2l",
    "summary": "",
    "date": 1796592396,
-   "score": 73,
+   "score": 77,
    "source": "Ethan Mollick (Bluesky)",
    "category": "Social",
    "id": "0c8ee0581c",
@@ -3510,7 +3601,7 @@
    "summary": "",
    "date": 1796588953,
    "comments": "https://news.ycombinator.com/item?id=50787397",
-   "score": 189,
+   "score": 313,
    "source": "Hacker News (AI, 150+ points)",
    "category": "News",
    "id": "2fd1b547f2",
@@ -3560,7 +3651,7 @@
    "url": "https://bsky.app/profile/timkellogg.me/post/3n3zj54d7l22g",
    "summary": "",
    "date": 1796583849,
-   "score": 46,
+   "score": 51,
    "source": "Tim Kellogg (Bluesky)",
    "category": "Social",
    "id": "2a5a05787f",
@@ -3730,7 +3821,7 @@
    "summary": "",
    "date": 1796568383,
    "comments": "https://news.ycombinator.com/item?id=50784182",
-   "score": 340,
+   "score": 348,
    "source": "Hacker News (AI, 150+ points)",
    "category": "News",
    "id": "87d1cf356f",
@@ -3789,7 +3880,7 @@
    "summary": "",
    "date": 1796564171,
    "comments": "https://news.ycombinator.com/item?id=50783703",
-   "score": 798,
+   "score": 943,
    "source": "Hacker News (AI, 150+ points)",
    "category": "News",
    "id": "ee15c5b8f7",
@@ -4052,7 +4143,7 @@
    "url": "https://bsky.app/profile/emollick.bsky.social/post/3n3y3qhd6x22k",
    "summary": "",
    "date": 1796535106,
-   "score": 123,
+   "score": 126,
    "source": "Ethan Mollick (Bluesky)",
    "category": "Social",
    "id": "586ab41501",
@@ -4084,7 +4175,7 @@
    "url": "https://bsky.app/profile/eugenevinitsky.bsky.social/post/3n3xxv7nuik22",
    "summary": "",
    "date": 1796530970,
-   "score": 17,
+   "score": 18,
    "source": "Eugene Vinitsky (Bluesky)",
    "category": "Social",
    "id": "38342e659b",
@@ -4143,7 +4234,7 @@
    "url": "https://bsky.app/profile/sungkim.bsky.social/post/3n3xozr7bz22r",
    "summary": "",
    "date": 1796521459,
-   "score": 43,
+   "score": 44,
    "source": "Sung Kim (Bluesky)",
    "category": "Social",
    "id": "c221c845a7",
@@ -4155,7 +4246,7 @@
    "url": "https://bsky.app/profile/sungkim.bsky.social/post/3n3xosvpkak2r",
    "summary": "",
    "date": 1796521229,
-   "score": 40,
+   "score": 41,
    "source": "Sung Kim (Bluesky)",
    "category": "Social",
    "id": "b529a84dc8",
@@ -4226,7 +4317,7 @@
    "url": "https://bsky.app/profile/simonwillison.net/post/3n3xjnfhork26",
    "summary": "",
    "date": 1796515676,
-   "score": 33,
+   "score": 34,
    "source": "Simon Willison (Bluesky)",
    "category": "Social",
    "id": "0b1772c914",
@@ -4262,7 +4353,7 @@
    "category": "Research & papers",
    "id": "7274c4bccf",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796613943,
    "field": "AI and agents"
   },
@@ -4292,7 +4383,7 @@
    "summary": "",
    "date": 1796512383,
    "comments": "https://news.ycombinator.com/item?id=50778976",
-   "score": 318,
+   "score": 320,
    "source": "Hacker News (AI, 150+ points)",
    "category": "News",
    "id": "4067f4c792",
@@ -4362,7 +4453,7 @@
    "summary": "",
    "date": 1796505656,
    "comments": "https://news.ycombinator.com/item?id=50777949",
-   "score": 201,
+   "score": 203,
    "source": "Hacker News (AI, 150+ points)",
    "category": "News",
    "id": "041cd0e431",
@@ -4405,7 +4496,7 @@
    "summary": "",
    "date": 1796503381,
    "comments": "https://news.ycombinator.com/item?id=50777628",
-   "score": 401,
+   "score": 402,
    "source": "Hacker News (AI, 150+ points)",
    "category": "News",
    "id": "e92f171618",
@@ -4620,7 +4711,7 @@
    "url": "https://bsky.app/profile/melaniemitchell.bsky.social/post/3n3wxmdpbek2l",
    "summary": "",
    "date": 1796496313,
-   "score": 185,
+   "score": 186,
    "source": "Melanie Mitchell (Bluesky)",
    "category": "Social",
    "id": "037b4a66c5",
@@ -5468,7 +5559,7 @@
    "url": "https://bsky.app/profile/simonwillison.net/post/3n3vch2cafc27",
    "summary": "",
    "date": 1796439227,
-   "score": 156,
+   "score": 158,
    "source": "Simon Willison (Bluesky)",
    "category": "Social",
    "id": "b81ed20fa8",
@@ -5694,7 +5785,7 @@
    "url": "https://www.alphaxiv.org/abs/2612.hintfork",
    "summary": "Visual math models can use annotated facts as testable reasoning suggestions, improving accuracy on familiar problems and transfer to new benchmarks without imitating worked solutions.",
    "date": 1796428800,
-   "score": 4,
+   "score": 5,
    "authors": "Tengjun Huang, Yijie Xu, Fuxiang Zhai and 1 other",
    "cats": [
     "cs.CV",
@@ -5709,7 +5800,7 @@
    "category": "Research & papers",
    "id": "8988d97443",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796527421,
    "field": "Vision",
    "affil": [
@@ -5736,7 +5827,7 @@
    "category": "Research & papers",
    "id": "8a90813cbc",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796505624,
    "field": "AI and agents"
   },
@@ -6496,6 +6587,32 @@
    "org": "Meta"
   },
   {
+   "title": "A Simple World Action Model",
+   "url": "https://www.alphaxiv.org/abs/2612.07966",
+   "summary": "Robot policies can predict action sequences directly from frozen visual features, matching leading methods on familiar tasks without imagining future scenes.",
+   "date": 1796410557,
+   "score": 0,
+   "arxiv": "2612.07966",
+   "authors": "Haodong Li, Shaoteng Liu, Wei Huang and 10 others",
+   "cats": [
+    "cs.RO",
+    "cs.CV"
+   ],
+   "by": "University of California, San Diego, Adobe",
+   "orgs": [
+    "University of California, San Diego",
+    "Adobe"
+   ],
+   "listed": 1796635550,
+   "source": "alphaXiv",
+   "category": "Research & papers",
+   "id": "52d305aac4",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "field": "Robotics"
+  },
+  {
    "title": "Jensen Huang’s testimony has made Nvidia’s mess a lot bigger",
    "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/",
    "summary": "Jensen Huang went to Capitol Hill to shut down a chip-smuggling story and it had the opposite effect.",
@@ -6561,6 +6678,60 @@
    "kind": "post",
    "seen": 1796456584,
    "org": "Allen Institute for AI"
+  },
+  {
+   "title": "Denoising Predictive Coding: End-to-End Generative World Models",
+   "url": "https://huggingface.co/papers/2612.07941",
+   "summary": "World models predict how an environment evolves from past observations and actions, a basis for policy learning and planning. Real-world observations are partial and bury high-level structure in perceptual detail, calling for a stochastic world model whose representation is learned end to end with…",
+   "date": 1796409667,
+   "listed": 1796601600,
+   "score": 12,
+   "arxiv": "2612.07941",
+   "authors": "Dongwon Kim, Yeho Gwon, Gawon Seo and 4 others",
+   "shared_by": "KAIST AI",
+   "source": "Hugging Face Papers",
+   "category": "Research & papers",
+   "id": "407c7de5c8",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "cats": [
+    "cs.CV",
+    "cs.AI",
+    "cs.RO"
+   ],
+   "field": "Vision"
+  },
+  {
+   "title": "Cléo: From Robot-Use To Robot-Dev Agents",
+   "url": "https://www.alphaxiv.org/abs/2612.07934",
+   "summary": "A coding agent can build and iteratively improve robot policies in simulation, enabling real robots to act responsively without waiting for AI reasoning.",
+   "date": 1796409289,
+   "score": 0,
+   "arxiv": "2612.07934",
+   "authors": "Junyi Zhang, Wenli Xiao, Zihan Wang and 11 others",
+   "cats": [
+    "cs.RO"
+   ],
+   "by": "University of California, Berkeley, Carnegie Mellon University, Magenta Labs",
+   "orgs": [
+    "University of California, Berkeley",
+    "Carnegie Mellon University",
+    "Magenta Labs",
+    "Impossible Inc."
+   ],
+   "listed": 1796635550,
+   "source": "alphaXiv",
+   "category": "Research & papers",
+   "id": "06b1e608e6",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "field": "Robotics",
+   "affil": [
+    "CMU",
+    "UC Berkeley"
+   ]
   },
   {
    "title": "Recent attention mechanisms that have been driving down the cost of LLMs - linear, like Gated DeltaNet or Mamba - sparse, like SWA - learned sparse, like DeepSeek & Qwen Sparse Attention we're completing the loop now, where recent models no longer include full attention at all (e.g. Qwen4)",
@@ -6674,7 +6845,7 @@
    "summary": "Recent advances in video generation are shifting the paradigm from coarse-grained synthesis toward fine-grained directorial control. However, existing models still struggle to satisfy complex, compositional constraints, particularly in achieving fine-grained intent alignment, accurate and…",
    "date": 1796407085,
    "listed": 1796601600,
-   "score": 30,
+   "score": 32,
    "arxiv": "2612.07890",
    "authors": "Longbin Ji, Wenxue Li, Kaifei Wang and 7 others",
    "shared_by": "Tencent",
@@ -6682,12 +6853,42 @@
    "category": "Research & papers",
    "id": "6a108e10fd",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796625549,
    "cats": [
     "cs.CV"
    ],
-   "field": "Vision"
+   "field": "Vision",
+   "affil": [
+    "Tencent"
+   ]
+  },
+  {
+   "title": "CodeV: Taming Video Generation via Agentic Coding",
+   "url": "https://www.alphaxiv.org/abs/2612.07890",
+   "summary": "Explicit 3D proxies let video generators follow complex action sequences, camera paths, and scene changes more consistently than prompts alone.",
+   "date": 1796407085,
+   "score": 1,
+   "arxiv": "2612.07890",
+   "authors": "Longbin Ji, Wenxue Li, Kaifei Wang and 7 others",
+   "cats": [
+    "cs.CV"
+   ],
+   "by": "Tencent",
+   "orgs": [
+    "Tencent"
+   ],
+   "listed": 1796635550,
+   "source": "alphaXiv",
+   "category": "Research & papers",
+   "id": "2f986edbcc",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "field": "Vision",
+   "affil": [
+    "Tencent"
+   ]
   },
   {
    "title": "Owning Mathematics When Proofs Are Cheap: Guest Post by Mark Braverman",
@@ -6736,6 +6937,35 @@
    "category": "News",
    "id": "cd06b11df5",
    "seen": 1796456584
+  },
+  {
+   "title": "Unifying Reasoning and Planning through Energy Minimization",
+   "url": "https://www.alphaxiv.org/abs/2612.07853",
+   "summary": "A single learned objective can guide search across constraint-solving and planning tasks, with competitive results and fewer evaluations than diffusion-based energy models.",
+   "date": 1796405563,
+   "score": 0,
+   "arxiv": "2612.07853",
+   "authors": "Adrian Rodriguez, Angelica Kim, Yunhui Guo and 1 other",
+   "cats": [
+    "cs.LG",
+    "cs.AI"
+   ],
+   "by": "University of Texas at Dallas, Harvard University",
+   "orgs": [
+    "University of Texas at Dallas",
+    "Harvard University"
+   ],
+   "listed": 1796635550,
+   "source": "alphaXiv",
+   "category": "Research & papers",
+   "id": "9538a75285",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "field": "Machine learning",
+   "affil": [
+    "Harvard"
+   ]
   },
   {
    "title": "Anthropic refuses to provide MPs with ‘serious’ report",
@@ -6880,7 +7110,7 @@
    "summary": "",
    "date": 1796400011,
    "comments": "https://news.ycombinator.com/item?id=50762585",
-   "score": 996,
+   "score": 998,
    "source": "Hacker News (AI, 150+ points)",
    "category": "News",
    "id": "28b623dd60",
@@ -6987,7 +7217,7 @@
    "summary": "Video world models show plausible generation following interactive inputs, yet their outcomes can disagree with distant history. To our knowledge, we are the first to study this gap over hours of play: in Pokémon Emerald, choices made minutes to hours earlier determine what appears on screen or…",
    "date": 1796397438,
    "listed": 1796601600,
-   "score": 20,
+   "score": 25,
    "arxiv": "2612.07628",
    "authors": "Minhyuk Hwang, Joonghyuk Shin, Jaesik Park",
    "shared_by": "Seoul National University",
@@ -6995,7 +7225,7 @@
    "category": "Research & papers",
    "id": "24f4682613",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796625549,
    "cats": [
     "cs.CV",
@@ -7088,6 +7318,37 @@
    "category": "Thinkers",
    "id": "84f84427f7",
    "seen": 1796456584
+  },
+  {
+   "title": "UrbanAtlas: An Agentic Vision-Language Model for Spatio-Temporal Reasoning in Dynamic Urban Sensing",
+   "url": "https://www.alphaxiv.org/abs/2612.07530",
+   "summary": "A vision-language model can reason across satellite and street-view imagery to estimate urban change, compare socioeconomic patterns, and transfer these judgments to unseen cities.",
+   "date": 1796393595,
+   "score": 1,
+   "arxiv": "2612.07530",
+   "authors": "Tianhui Liu, Hetian Pang, Xin Zhang and 4 others",
+   "cats": [
+    "cs.AI"
+   ],
+   "by": "The Hong Kong University of Science and Technology (Guangzhou), Tsinghua University, Zhongguancun Academy",
+   "orgs": [
+    "The Hong Kong University of Science and Technology (Guangzhou)",
+    "Tsinghua University",
+    "Zhongguancun Academy",
+    "Zhongguancun Institute of Artificial Intelligence"
+   ],
+   "listed": 1796635550,
+   "source": "alphaXiv",
+   "category": "Research & papers",
+   "id": "5ade9fba0b",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "field": "AI and agents",
+   "affil": [
+    "HKUST",
+    "Tsinghua University"
+   ]
   },
   {
    "title": "Whatever you think about the original conversation, this is a great illustration of how atproto + agentic tools + human reflection make it possible to extract meaning from a massive online mess (7000 posts from 2900 accts!)",
@@ -7268,7 +7529,7 @@
    "summary": "Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is governed by matrix-units arithmetic intensity, special-function hardware throughput, and the…",
    "date": 1796388278,
    "listed": 1796601600,
-   "score": 28,
+   "score": 34,
    "arxiv": "2612.07395",
    "authors": "Xunhao Lai, Vito Zhang, Yufeng Yang and 20 others",
    "shared_by": "MiniMax",
@@ -7276,7 +7537,7 @@
    "category": "Research & papers",
    "id": "8627cf47ea",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796613943,
    "cats": [
     "cs.LG",
@@ -7286,6 +7547,51 @@
    "field": "Machine learning",
    "ents": [
     "MiniMax"
+   ],
+   "affil": [
+    "MiniMax",
+    "Peking University",
+    "Tsinghua University",
+    "Zhejiang University"
+   ]
+  },
+  {
+   "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+   "url": "https://www.alphaxiv.org/abs/2612.07395",
+   "summary": "By moving index scoring and key-value transfers off decoding’s critical path, the attention design enables full cache offloading for long-context models.",
+   "date": 1796388278,
+   "score": 0,
+   "arxiv": "2612.07395",
+   "authors": "Xunhao Lai, Vito Zhang, Yufeng Yang and 20 others",
+   "cats": [
+    "cs.LG",
+    "cs.AI",
+    "cs.CL"
+   ],
+   "by": "MiniMax, Peking University, Zhejiang University",
+   "orgs": [
+    "MiniMax",
+    "Peking University",
+    "Zhejiang University",
+    "Tsinghua University",
+    "Hangzhou Dianzi University"
+   ],
+   "listed": 1796635550,
+   "source": "alphaXiv",
+   "category": "Research & papers",
+   "id": "d146cc0691",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "field": "Machine learning",
+   "ents": [
+    "MiniMax"
+   ],
+   "affil": [
+    "MiniMax",
+    "Peking University",
+    "Tsinghua University",
+    "Zhejiang University"
    ]
   },
   {
@@ -7572,7 +7878,7 @@
    "summary": "Mobile-use agents that operate smartphones through graphical user interfaces are advancing from research prototypes to commercial personal assistants. Their access to personal data, payments, and device settings makes safety a central challenge for deployment, yet comprehensive evaluation of safety…",
    "date": 1796381539,
    "listed": 1796601600,
-   "score": 5,
+   "score": 15,
    "arxiv": "2612.07271",
    "authors": "Gongjie Zhang, Lanting Zeng, Hang-Yu Fan and 12 others",
    "shared_by": "Qwen",
@@ -7580,7 +7886,7 @@
    "category": "Research & papers",
    "id": "bb7c53c0d7",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796613943,
    "cats": [
     "cs.AI"
@@ -7747,6 +8053,48 @@
     "UC Berkeley"
    ],
    "org": "UC Berkeley"
+  },
+  {
+   "title": "Beyond Generative Modeling: Harnessing Visual Latent Dynamics for Action Learning",
+   "url": "https://huggingface.co/papers/2612.07087",
+   "summary": "World-action models (WAMs) seek to improve robot policies by generating future observations, but visual generative modeling is computationally costly and targets flow velocities along denoising trajectories rather than environmental changes relevant to robot actions. We therefore argue for directly…",
+   "date": 1796374285,
+   "listed": 1796601600,
+   "score": 1,
+   "arxiv": "2612.07087",
+   "authors": "Jiangyong Huang, Yubin Hu, Mengya Liu and 4 others",
+   "shared_by": "Robbyant Research",
+   "source": "Hugging Face Papers",
+   "category": "Research & papers",
+   "id": "fc63dca6b9",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "cats": [
+    "cs.CV",
+    "cs.RO"
+   ],
+   "field": "Vision"
+  },
+  {
+   "title": "BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies",
+   "url": "https://huggingface.co/papers/2612.07080",
+   "summary": "The strongest entries on robot manipulation benchmarks spend their compute at inference, calling a large model at every step. We spend it at development time instead: coding agents write the robot controllers, and we scale per-task effort by forking parallel agent sessions. Under our protocol,…",
+   "date": 1796373856,
+   "listed": 1796601600,
+   "score": 0,
+   "arxiv": "2612.07080",
+   "authors": "Zheng Sun, Ge Wang, Mingkai Jia and 8 others",
+   "source": "Hugging Face Papers",
+   "category": "Research & papers",
+   "id": "96275b6399",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "cats": [
+    "cs.RO"
+   ],
+   "field": "Robotics"
   },
   {
    "title": "AI and Biosecurity",
@@ -8658,12 +9006,39 @@
    ]
   },
   {
+   "title": "Few-shot Task Learning via Compositional Concept Inference",
+   "url": "https://www.alphaxiv.org/abs/2612.06459",
+   "summary": "Robots can learn new tasks from a handful of demonstrations by recombining familiar behaviors, rather than merely copying motions or relying on language instructions.",
+   "date": 1796326118,
+   "score": 0,
+   "arxiv": "2612.06459",
+   "authors": "Hanming Ye, Yiding Song, Yilun Du",
+   "cats": [
+    "cs.LG"
+   ],
+   "by": "Harvard University",
+   "orgs": [
+    "Harvard University"
+   ],
+   "listed": 1796635550,
+   "source": "alphaXiv",
+   "category": "Research & papers",
+   "id": "9af1376fc8",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "field": "Machine learning",
+   "affil": [
+    "Harvard"
+   ]
+  },
+  {
    "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
    "url": "https://huggingface.co/papers/2612.06455",
    "summary": "LLM multi-agent systems increasingly rely on a coordinator, one agent that reads every report and gives every order, so its load grows with the team and its failure halts it. Animal groups coordinate without one. Here we measure the limit of central coordination in LLM multi-agent systems and show…",
    "date": 1796325919,
    "listed": 1796601600,
-   "score": 8,
+   "score": 11,
    "arxiv": "2612.06455",
    "authors": "Kunlun Zhu, Hongyi Du, Junyu Lu and 12 others",
    "shared_by": "University of Illinois at Urbana-Champaign",
@@ -8671,12 +9046,37 @@
    "category": "Research & papers",
    "id": "c9766000c9",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796625549,
    "cats": [
     "cs.MA",
     "cs.AI"
    ],
+   "field": "AI and agents"
+  },
+  {
+   "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+   "url": "https://www.alphaxiv.org/abs/2612.06455",
+   "summary": "Decentralized, locally informed agents can outperform a central coordinator as teams grow or communication fails, enabling more resilient large-scale LLM systems.",
+   "date": 1796325919,
+   "score": 3,
+   "arxiv": "2612.06455",
+   "authors": "Kunlun Zhu, Hongyi Du, Junyu Lu and 12 others",
+   "cats": [
+    "cs.MA",
+    "cs.AI"
+   ],
+   "by": "University of Illinois Urbana-Champaign",
+   "orgs": [
+    "University of Illinois Urbana-Champaign"
+   ],
+   "listed": 1796635550,
+   "source": "alphaXiv",
+   "category": "Research & papers",
+   "id": "309a0602fe",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
    "field": "AI and agents"
   },
   {
@@ -8708,7 +9108,7 @@
    "url": "https://www.alphaxiv.org/abs/2612.06322",
    "summary": "A coding agent can adapt geometric reasoning to each image or video, improving accuracy across diverse 3D perception tasks without task-specific training.",
    "date": 1796324397,
-   "score": 27,
+   "score": 29,
    "arxiv": "2612.06322",
    "authors": "Seokju Cho, Chan Hee Song, Abhishek Badki and 13 others",
    "cats": [
@@ -8727,7 +9127,7 @@
    "category": "Research & papers",
    "id": "a2060596c5",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Vision",
    "affil": [
@@ -8741,7 +9141,7 @@
    "summary": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure. We explore this capability in geometric perception, the recovery of 3D structure and motion from visual…",
    "date": 1796324397,
    "listed": 1796342400,
-   "score": 82,
+   "score": 84,
    "arxiv": "2612.06322",
    "authors": "Seokju Cho, Chan Hee Song, Abhishek Badki and 13 others",
    "shared_by": "NVIDIA",
@@ -8749,7 +9149,7 @@
    "category": "Research & papers",
    "id": "984c44d7e4",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV",
@@ -8766,7 +9166,7 @@
    "url": "https://www.alphaxiv.org/abs/2612.06319",
    "summary": "Training a model to turn task histories into reusable guidance helps language agents improve across long task sequences, even on unfamiliar tasks and tools.",
    "date": 1796324395,
-   "score": 13,
+   "score": 15,
    "arxiv": "2612.06319",
    "authors": "Tong Chen, Teng Xiao, Mohan Cao and 5 others",
    "cats": [
@@ -8785,7 +9185,7 @@
    "category": "Research & papers",
    "id": "f8c60e3519",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Language",
    "affil": [
@@ -8808,7 +9208,7 @@
    "category": "Research & papers",
    "id": "f781187a69",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV",
@@ -8846,7 +9246,7 @@
    "url": "https://www.alphaxiv.org/abs/2612.06316",
    "summary": "Reusing Transformer blocks for perception and trajectory refinement yields a driving planner with roughly half as many parameters while maintaining benchmark performance.",
    "date": 1796324387,
-   "score": 11,
+   "score": 12,
    "arxiv": "2612.06316",
    "authors": "Haodi Weng, Bohan Li, Tong Zhao and 6 others",
    "cats": [
@@ -8863,7 +9263,7 @@
    "category": "Research & papers",
    "id": "96124c27b7",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Vision",
    "affil": [
@@ -8890,7 +9290,7 @@
    "category": "Research & papers",
    "id": "e42229b123",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Vision",
    "affil": [
@@ -8955,7 +9355,7 @@
    "summary": "Code-as-Action enables video agents to gather evidence and perform computations through executable Python code. Small vision-language models offer faster inference and enable deployment on memory-constrained devices. However, small models often struggle to write reliable Python code for tasks such…",
    "date": 1796324374,
    "listed": 1796601600,
-   "score": 1,
+   "score": 14,
    "arxiv": "2612.06392",
    "authors": "Chengqi Duan, Zhekai Chen, Donglei Yu and 8 others",
    "shared_by": "The University of Hong Kong",
@@ -8963,7 +9363,7 @@
    "category": "Research & papers",
    "id": "8f1158bd2e",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796625549,
    "cats": [
     "cs.CV"
@@ -8997,7 +9397,7 @@
    "url": "https://www.alphaxiv.org/abs/2612.06311",
    "summary": "A model trained from scratch can generate prompt-matched images in one pass and edit real images through object tokens, without multi-step sampling or inversion.",
    "date": 1796324362,
-   "score": 16,
+   "score": 18,
    "arxiv": "2612.06311",
    "authors": "Ruchit Rawal, Menglin Jia, Kaiyu Yue and 1 other",
    "cats": [
@@ -9014,7 +9414,7 @@
    "category": "Research & papers",
    "id": "bec9d160c5",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Vision",
    "affil": [
@@ -9072,6 +9472,38 @@
    ]
   },
   {
+   "title": "DOLA: Latent Action Representation Learning from Delta Observations",
+   "url": "https://www.alphaxiv.org/abs/2612.06391",
+   "summary": "Robots can turn generated video plans into executable actions for unfamiliar tasks using only general calibration data, without task-specific demonstrations or fine-tuning.",
+   "date": 1796324340,
+   "score": 3,
+   "arxiv": "2612.06391",
+   "authors": "Zichen Jeff Cui, Gaoyue Zhou, Pierrick Rugery and 4 others",
+   "cats": [
+    "cs.RO",
+    "cs.CV",
+    "cs.LG"
+   ],
+   "by": "New York University, Advanced Machine Intelligence Labs, Princeton University",
+   "orgs": [
+    "New York University",
+    "Advanced Machine Intelligence Labs",
+    "Princeton University"
+   ],
+   "listed": 1796635550,
+   "source": "alphaXiv",
+   "category": "Research & papers",
+   "id": "714c6e616c",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "field": "Robotics",
+   "affil": [
+    "NYU",
+    "Princeton"
+   ]
+  },
+  {
    "title": "Self-Reinforcing Creativity in Diffusion Generative Models",
    "url": "https://www.alphaxiv.org/abs/2612.06302",
    "summary": "Fine-tuning with a novelty signal derived from the model itself lets diffusion models generate more unusual yet coherent images through standard sampling.",
@@ -9113,7 +9545,7 @@
    "category": "Research & papers",
    "id": "c9465b91d3",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV",
@@ -9124,28 +9556,33 @@
    "field": "Vision"
   },
   {
-   "title": "DDMD-V: Distilling Uniform Discrete Diffusion Models into a One-Step Video Generator",
-   "url": "https://huggingface.co/papers/2612.06298",
-   "summary": "Discrete diffusion has emerged as a competitive paradigm for visual generation, yet high-quality generation still relies on repeated refinement steps, limiting its use in low-latency interactive video generation. Compressing this process into a single forward pass is particularly challenging for…",
-   "date": 1796324227,
-   "listed": 1796342400,
-   "score": 3,
-   "arxiv": "2612.06298",
-   "authors": "Jinbin Bai, Yuanzhi Zhu, Zheng Lu and 4 others",
-   "shared_by": "MeissonFlow Research",
-   "source": "Hugging Face Papers",
-   "category": "Research & papers",
-   "id": "bb5a667535",
-   "kind": "paper",
-   "score_at": 1796625549,
-   "seen": 1796456584,
+   "title": "Building New York City with Agents",
+   "url": "https://www.alphaxiv.org/abs/2612.07444",
+   "summary": "Agents can turn map locations and public imagery into interactive 3D buildings, while reusable architectural skills let low-cost models scale reconstructions across a city district.",
+   "date": 1796324307,
+   "score": 1,
+   "arxiv": "2612.07444",
+   "authors": "Zizhang Li, Carlos Esteves, Haochen Wang and 4 others",
    "cats": [
-    "cs.LG",
     "cs.CV"
    ],
-   "field": "Machine learning",
+   "by": "Stanford University, Google Research, Google DeepMind",
+   "orgs": [
+    "Stanford University",
+    "Google Research",
+    "Google DeepMind"
+   ],
+   "listed": 1796635550,
+   "source": "alphaXiv",
+   "category": "Research & papers",
+   "id": "ff798629f5",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "field": "Vision",
    "affil": [
-    "National University of Singapore"
+    "Google DeepMind",
+    "Stanford"
    ]
   },
   {
@@ -9179,6 +9616,31 @@
    ]
   },
   {
+   "title": "DDMD-V: Distilling Uniform Discrete Diffusion Models into a One-Step Video Generator",
+   "url": "https://huggingface.co/papers/2612.06298",
+   "summary": "Discrete diffusion has emerged as a competitive paradigm for visual generation, yet high-quality generation still relies on repeated refinement steps, limiting its use in low-latency interactive video generation. Compressing this process into a single forward pass is particularly challenging for…",
+   "date": 1796324227,
+   "listed": 1796342400,
+   "score": 3,
+   "arxiv": "2612.06298",
+   "authors": "Jinbin Bai, Yuanzhi Zhu, Zheng Lu and 4 others",
+   "shared_by": "MeissonFlow Research",
+   "source": "Hugging Face Papers",
+   "category": "Research & papers",
+   "id": "bb5a667535",
+   "kind": "paper",
+   "score_at": 1796625549,
+   "seen": 1796456584,
+   "cats": [
+    "cs.LG",
+    "cs.CV"
+   ],
+   "field": "Machine learning",
+   "affil": [
+    "National University of Singapore"
+   ]
+  },
+  {
    "title": "Not All Tokens Are Worth Seeing: The Role of Background Tokens in Object-Centric Video Reasoning",
    "url": "https://huggingface.co/papers/2612.06293",
    "summary": "Many visual question answering (VQA) tasks on video depend on how specific objects move, change and interact, such as which one moved, what hit it, how many landed in a basket, or whether what happened was physically plausible. A person could answer such questions from a clip that shows only the…",
@@ -9192,7 +9654,7 @@
    "category": "Research & papers",
    "id": "9e70d003e3",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV",
@@ -9214,7 +9676,7 @@
    "category": "Research & papers",
    "id": "d43ce859d2",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV"
@@ -9248,7 +9710,7 @@
    "category": "Research & papers",
    "id": "5ee53de656",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Vision",
    "affil": [
@@ -9369,7 +9831,7 @@
    "category": "Research & papers",
    "id": "f77fec3509",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Robotics"
   },
@@ -9396,7 +9858,7 @@
    "category": "Research & papers",
    "id": "71933450ce",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CL"
@@ -9408,7 +9870,7 @@
    "url": "https://www.alphaxiv.org/abs/2612.06252",
    "summary": "Coding agents can iteratively refine robot demonstrations and training until learned policies approach the success of privileged teachers across diverse simulated tasks.",
    "date": 1796323417,
-   "score": 22,
+   "score": 25,
    "arxiv": "2612.06252",
    "authors": "Xinyue Zhu, Shuangyu Xie, Kaiyuan Chen and 5 others",
    "cats": [
@@ -9424,7 +9886,7 @@
    "category": "Research & papers",
    "id": "90bdd83c4e",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Robotics",
    "affil": [
@@ -9465,7 +9927,7 @@
    "url": "https://www.alphaxiv.org/abs/2612.06223",
    "summary": "LeVJEPA’s test loss predicts image, video, and robot-task performance across model scales, giving researchers a way to estimate downstream gains before costly evaluations.",
    "date": 1796322571,
-   "score": 115,
+   "score": 121,
    "arxiv": "2612.06223",
    "authors": "Andy Zeyi Liu, Haoran Sun, Yagiz Devre and 6 others",
    "cats": [
@@ -9484,7 +9946,7 @@
    "category": "Research & papers",
    "id": "fa0a09895b",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Machine learning",
    "affil": [
@@ -9505,7 +9967,7 @@
    "category": "Research & papers",
    "id": "62e605f15f",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV",
@@ -9525,7 +9987,7 @@
    "url": "https://www.alphaxiv.org/abs/2612.06207",
    "summary": "A single video diffusion model can generate new scene views and controllable camera-path videos from one or a few posed images, without 3D reconstruction.",
    "date": 1796321926,
-   "score": 58,
+   "score": 61,
    "arxiv": "2612.06207",
    "authors": "Jian Zhang, Bangya Liu, Nuo Chen and 6 others",
    "cats": [
@@ -9549,7 +10011,7 @@
    "category": "Research & papers",
    "id": "b6493d6003",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Vision",
    "affil": [
@@ -9563,7 +10025,7 @@
    "url": "https://www.alphaxiv.org/abs/2612.06185",
    "summary": "Robot models can learn from extensive human manipulation videos and limited robot data, then adapt shared motion knowledge to different grippers and dexterous hands.",
    "date": 1796321425,
-   "score": 2,
+   "score": 3,
    "arxiv": "2612.06185",
    "authors": "Zhihao Sun, Xinjiang Wang, Yujian Hu and 8 others",
    "cats": [
@@ -9582,7 +10044,7 @@
    "category": "Research & papers",
    "id": "cbd5f4e16f",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "field": "Robotics",
    "affil": [
@@ -9639,7 +10101,7 @@
    "category": "Research & papers",
    "id": "9047fa0a7a",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796505624,
    "field": "Vision",
    "affil": [
@@ -9700,7 +10162,7 @@
    "category": "Research & papers",
    "id": "8e0c0a9a9b",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CL"
@@ -9775,7 +10237,7 @@
    "category": "Research & papers",
    "id": "82316a6879",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CR",
@@ -9843,7 +10305,7 @@
    "category": "Research & papers",
    "id": "c75e56f549",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "field": "Vision",
    "affil": [
@@ -9889,7 +10351,7 @@
    "category": "Research & papers",
    "id": "4a0de0b419",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.RO"
@@ -9916,7 +10378,7 @@
    "category": "Research & papers",
    "id": "742238606b",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Robotics"
   },
@@ -10104,7 +10566,7 @@
    "category": "Research & papers",
    "id": "2201ba71ed",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796592022,
    "field": "Robotics"
   },
@@ -10206,7 +10668,7 @@
    "summary": "We give a scalable recipe for training language flow models from scratch, geared toward the discrete nature of language and guided by an analysis of the noise level at which a token becomes decodable from its noisy embedding. With this recipe, we train FLUNG 8B with variational flow matching on…",
    "date": 1796314639,
    "listed": 1796342400,
-   "score": 8,
+   "score": 9,
    "arxiv": "2612.06003",
    "authors": "Adnen Abdessaied, Ravichandra Addanki, Axel Sauer and 2 others",
    "shared_by": "Black Forest Labs",
@@ -10214,7 +10676,7 @@
    "category": "Research & papers",
    "id": "6f43119b78",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CL"
@@ -10244,7 +10706,7 @@
    "category": "Research & papers",
    "id": "02da9a0f5b",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Language",
    "affil": [
@@ -10321,7 +10783,7 @@
    "category": "Research & papers",
    "id": "06ae9cb0b2",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796570426,
    "field": "Robotics",
    "affil": [
@@ -10464,7 +10926,7 @@
    "category": "Research & papers",
    "id": "07da8ba038",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV"
@@ -10492,7 +10954,7 @@
    "category": "Research & papers",
    "id": "9938f7bf3e",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796613943,
    "field": "Robotics"
   },
@@ -10549,7 +11011,7 @@
    "category": "Research & papers",
    "id": "3c4c5bca28",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV"
@@ -10576,7 +11038,7 @@
    "category": "Research & papers",
    "id": "22026e37ce",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796613943,
    "field": "Vision"
   },
@@ -10600,7 +11062,7 @@
    "category": "Research & papers",
    "id": "afecc06563",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Vision"
   },
@@ -10620,7 +11082,7 @@
    "summary": "Diffusion post-training typically relies on teacher scores or intermediate predictions, which are inaccessible for black-box generators and constrain the student to the teacher's distribution. Direct fine-tuning supervises forward-noised data, leaving the model's sampling states unsupervised. We…",
    "date": 1796307662,
    "listed": 1796601600,
-   "score": 8,
+   "score": 12,
    "arxiv": "2612.05783",
    "authors": "Zeyu Jiang, Lai Man Po, Yuying Hao and 5 others",
    "shared_by": "Tencent",
@@ -10628,7 +11090,7 @@
    "category": "Research & papers",
    "id": "1ad71564dd",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796625549,
    "cats": [
     "cs.CV"
@@ -10688,7 +11150,7 @@
    "category": "Research & papers",
    "id": "1723fd3caa",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "field": "Robotics",
    "affil": [
@@ -10767,7 +11229,7 @@
    "category": "Research & papers",
    "id": "e988759c3f",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "cats": [
     "cs.AI",
@@ -10801,7 +11263,7 @@
    "category": "Research & papers",
    "id": "489e8db607",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "cats": [
     "cs.PL",
@@ -10876,6 +11338,27 @@
    "category": "News",
    "id": "ff09c158da",
    "seen": 1796456584
+  },
+  {
+   "title": "Generate, Track, Match (GTM): Zero-Shot 3D Shape Correspondence via Video Generation",
+   "url": "https://huggingface.co/papers/2612.05610",
+   "summary": "Dense correspondence between non-rigid 3D shapes remains challenging under large changes in pose and geometry, irregular sampling, and topological noise. In this work, we show that the spatiotemporal prior of a pretrained video model can be repurposed for this task. Our key insight is that a…",
+   "date": 1796302287,
+   "listed": 1796601600,
+   "score": 3,
+   "arxiv": "2612.05610",
+   "authors": "Roy Velich, Gal Yona, Noam Rotstein and 4 others",
+   "shared_by": "Technion Israel institute of technology",
+   "source": "Hugging Face Papers",
+   "category": "Research & papers",
+   "id": "f8776c3902",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "cats": [
+    "cs.CV"
+   ],
+   "field": "Vision"
   },
   {
    "title": "Grok is a Make-or-Break Test for the EU’s Digital Services Act",
@@ -10972,7 +11455,7 @@
    "url": "https://www.alphaxiv.org/abs/2612.05524",
    "summary": "Jointly matching a generator’s intermediate states and trajectories helps few-step diffusion models retain video diversity while preserving visual quality.",
    "date": 1796298282,
-   "score": 23,
+   "score": 25,
    "arxiv": "2612.05524",
    "authors": "Yuchao Gu, Guian Fang, Yiren Song and 15 others",
    "cats": [
@@ -10987,7 +11470,7 @@
    "category": "Research & papers",
    "id": "c61b17da09",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Vision",
    "affil": [
@@ -11000,7 +11483,7 @@
    "summary": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation methods such as AnyFlow still suffer from diversity loss. We attribute this to insufficient guidance…",
    "date": 1796298282,
    "listed": 1796342400,
-   "score": 50,
+   "score": 52,
    "arxiv": "2612.05524",
    "authors": "Yuchao Gu, Guian Fang, Yiren Song and 15 others",
    "shared_by": "NVIDIA",
@@ -11008,7 +11491,7 @@
    "category": "Research & papers",
    "id": "868c7bbeaa",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV"
@@ -11105,7 +11588,7 @@
    "category": "Research & papers",
    "id": "64c9a7049f",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CR",
@@ -11139,7 +11622,7 @@
    "summary": "Interactive world models must follow navigation commands and preserve spatial memory over long interactions. Existing benchmarks rarely evaluate interactions beyond several minutes. We introduce WBench-Long, a benchmark of 840 first-person navigation sessions across 120 environments, with durations…",
    "date": 1796292516,
    "listed": 1796342400,
-   "score": 33,
+   "score": 35,
    "arxiv": "2612.05396",
    "authors": "Kaining Ying, Hengrui Hu, Siyu Ren and 3 others",
    "shared_by": "LongCat",
@@ -11147,7 +11630,7 @@
    "category": "Research & papers",
    "id": "28d8f4827a",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "cats": [
     "cs.CV"
@@ -11201,14 +11684,14 @@
    "summary": "A new task episode is not always a new problem. Past attempts may already hold the key to the robot's next success. Successes offer strategies to build on; failures, lessons to carry forward. Carrying these experiences into similar tasks lets the robot build on what came before, instead of starting…",
    "date": 1796288591,
    "listed": 1796601600,
-   "score": 11,
+   "score": 16,
    "arxiv": "2612.05284",
    "authors": "Zeyu Lou, Yanhong Zeng, Shaohan Yu and 7 others",
    "source": "Hugging Face Papers",
    "category": "Research & papers",
    "id": "cb154a704e",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796625549,
    "cats": [
     "cs.RO"
@@ -11261,7 +11744,7 @@
    "category": "Research & papers",
    "id": "5ca7aa3692",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV"
@@ -11316,7 +11799,7 @@
    "summary": "In world action models (WAMs) with cached video features, an action expert still generates each action chunk with ten sequential denoising steps, which dominate the inference time. Speculative decoding reduces this cost by letting a cheap draft propose the chunk and the original model, i.e., the…",
    "date": 1796285801,
    "listed": 1796342400,
-   "score": 19,
+   "score": 20,
    "arxiv": "2612.05210",
    "authors": "Yuye Li, Liulei Li, Ruoyu Qi and 3 others",
    "shared_by": "Zhejiang University",
@@ -11324,7 +11807,7 @@
    "category": "Research & papers",
    "id": "383cbc0d48",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.LG"
@@ -11385,7 +11868,7 @@
    "category": "Research & papers",
    "id": "d89b0219ac",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.RO",
@@ -11409,7 +11892,7 @@
    "category": "Research & papers",
    "id": "92b5322e3a",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CL"
@@ -11522,14 +12005,14 @@
    "summary": "Although existing streaming avatar methods support continuous audio-visual generation, they still face challenges in applications such as e-commerce advertising. These applications require avatars to switch between reference subjects and faithfully reproduce them when revisited, while maintaining…",
    "date": 1796274303,
    "listed": 1796601600,
-   "score": 17,
+   "score": 21,
    "arxiv": "2612.05000",
    "authors": "Guangyuan Li, Shuolin Xu, Xiaoda Yang and 4 others",
    "source": "Hugging Face Papers",
    "category": "Research & papers",
    "id": "4ac54195fe",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796625549,
    "cats": [
     "cs.CV"
@@ -11632,14 +12115,14 @@
    "summary": "Autonomous research is attracting growing interest, with promising progress toward accelerating scientific discovery and AI research and development. However, current systems can stagnate in local exploration and produce hallucinated or insufficiently validated findings. Their expanding research…",
    "date": 1796270492,
    "listed": 1796342400,
-   "score": 24,
+   "score": 26,
    "arxiv": "2612.04936",
    "authors": "Xiaohe Bo, Ruifeng Hu, Jianxun Lian and 4 others",
    "source": "Hugging Face Papers",
    "category": "Research & papers",
    "id": "9c65820108",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.AI",
@@ -11660,7 +12143,7 @@
    "category": "Research & papers",
    "id": "bc201ed9dd",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.AI",
@@ -11708,7 +12191,7 @@
    "category": "Research & papers",
    "id": "71b73b5dc1",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CL"
@@ -11763,7 +12246,7 @@
    "category": "Research & papers",
    "id": "96688bf78b",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV",
@@ -12132,7 +12615,7 @@
    "category": "Research & papers",
    "id": "8976727f10",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CR",
@@ -12205,7 +12688,7 @@
    "category": "Research & papers",
    "id": "8a2ce3715b",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CL"
@@ -12217,7 +12700,7 @@
    "url": "https://www.alphaxiv.org/abs/2612.04362",
    "summary": "The benchmark lets researchers test whether AI agents can adapt across diverse machines and real-world tasks when sensors, controls, or model files are disrupted.",
    "date": 1796237995,
-   "score": 41,
+   "score": 42,
    "arxiv": "2612.04362",
    "authors": "Chengyang Li, Bai Xu, Chi Su and 52 others",
    "cats": [
@@ -12251,7 +12734,7 @@
    "category": "Research & papers",
    "id": "510d48b7f1",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Robotics",
    "affil": [
@@ -12434,7 +12917,7 @@
    "category": "Research & papers",
    "id": "32b0d8686e",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "cats": [
     "cs.CV"
@@ -12447,14 +12930,14 @@
    "summary": "We study whether we can train a native autoregressive video generation model without bidirectional pretraining. Video is a causal visual representation for temporal evolution, yet the common practice of training autoregressive video generators starts from a bidirectional pretrained model, requiring…",
    "date": 1796237634,
    "listed": 1796342400,
-   "score": 31,
+   "score": 33,
    "arxiv": "2612.04334",
    "authors": "Haoyu Wu, Weiyang Jin, Sijin Chen and 7 others",
    "source": "Hugging Face Papers",
    "category": "Research & papers",
    "id": "3be38d8966",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "cats": [
     "cs.CV"
@@ -12995,7 +13478,7 @@
    "summary": "Can an agent carry out a full day of organizational work correctly without supervision? Such work requires an agent to infer obligations, reprioritize ongoing work as conditions change, and coordinate with colleagues under time constraints. Existing agent benchmarks provide limited evidence of…",
    "date": 1796232579,
    "listed": 1796601600,
-   "score": 29,
+   "score": 63,
    "arxiv": "2612.04464",
    "authors": "Yingpeng Ma, Yifei Leng, Yixin Huang and 11 others",
    "shared_by": "SecondAct",
@@ -13003,7 +13486,7 @@
    "category": "Research & papers",
    "id": "baa1270d3f",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796625549,
    "cats": [
     "cs.AI",
@@ -13256,7 +13739,7 @@
    "category": "Research & papers",
    "id": "b992cd106b",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CL"
@@ -13340,7 +13823,7 @@
    "category": "Research & papers",
    "id": "605f6c558f",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "AI and agents"
   },
@@ -13364,7 +13847,7 @@
    "category": "Research & papers",
    "id": "7ad10959f4",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "field": "Vision"
   },
@@ -13394,7 +13877,7 @@
    "category": "Research & papers",
    "id": "a3ee686de9",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796625549,
    "cats": [
     "cs.LG",
@@ -13829,7 +14312,7 @@
    "summary": "Scaling large language models has relied on growing parameters, data, and compute together, leaving open how far efficiency can be pushed at fixed parameter count, in both finite-data and fresh-data regimes. A natural route is superposition, reusing shared weights for multiple computation steps…",
    "date": 1796221540,
    "listed": 1796342400,
-   "score": 132,
+   "score": 136,
    "arxiv": "2612.03907",
    "authors": "Wenjun Feng, Yifei Shen, Hao Liu and 7 others",
    "shared_by": "ZGCAGI",
@@ -13837,7 +14320,7 @@
    "category": "Research & papers",
    "id": "67b37f836c",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "cats": [
     "cs.CL"
@@ -14024,7 +14507,7 @@
    "summary": "Generative models now produce convincing 3D assets and 4D dynamics, yet the real-time visual effects (VFX) used throughout games and film remain challenging. Video generators output pixels that cannot be edited, and large language models (LLMs) that write engine code face a vast interface in which…",
    "date": 1796218220,
    "listed": 1796601600,
-   "score": 21,
+   "score": 23,
    "arxiv": "2612.03822",
    "authors": "Dongge Yu, Yuran Wang, Bohan Zeng and 18 others",
    "shared_by": "Peking University",
@@ -14032,7 +14515,7 @@
    "category": "Research & papers",
    "id": "df65b8fdae",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796613943,
    "cats": [
     "cs.CV",
@@ -14385,7 +14868,7 @@
    "category": "Research & papers",
    "id": "29bc3a6582",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV",
@@ -14679,7 +15162,7 @@
    "category": "Research & papers",
    "id": "176a8ef277",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV",
@@ -14706,7 +15189,7 @@
    "url": "https://www.alphaxiv.org/abs/2612.03534",
    "summary": "Robots can track hidden objects and remember usage histories from hundreds of past images, while reasoning over that visual history improves performance on unseen scenarios.",
    "date": 1796205377,
-   "score": 48,
+   "score": 49,
    "arxiv": "2612.03534",
    "authors": "Ji Woong Kim, Ke Wang, Ajay Sridhar and 3 others",
    "cats": [
@@ -14721,7 +15204,7 @@
    "category": "Research & papers",
    "id": "ccfa8c6e7c",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Robotics",
    "affil": [
@@ -14864,7 +15347,7 @@
    "summary": "Simulation-ready everyday objects are essential for robot learning in simulation, where policies must handle objects that combine physically different parts. Existing generators cannot give every part of an object its own physical model. Even with the right physical models, an asset often fails to…",
    "date": 1796201011,
    "listed": 1796342400,
-   "score": 47,
+   "score": 48,
    "arxiv": "2612.03411",
    "authors": "Chuanrui Zhang, Duomin Wang, Zaijia Yang and 4 others",
    "shared_by": "NVIDIA",
@@ -14872,7 +15355,7 @@
    "category": "Research & papers",
    "id": "7e0ba0ebc3",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "cats": [
     "cs.RO",
@@ -14924,7 +15407,7 @@
    "category": "Research & papers",
    "id": "9bf1b3f3b5",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796625549,
    "cats": [
     "cs.SE",
@@ -14939,7 +15422,7 @@
    "url": "https://www.alphaxiv.org/abs/2612.03329",
    "summary": "An expert-verified benchmark tests AI research agents on 48 active machine-learning questions, revealing that current models often surpass human methods but rarely explain their advances deeply.",
    "date": 1796197118,
-   "score": 184,
+   "score": 187,
    "arxiv": "2612.03329",
    "authors": "Bohan Lyu, Hengyu Fu, Zhifei Li and 72 others",
    "cats": [
@@ -14954,7 +15437,7 @@
    "category": "Research & papers",
    "id": "755e278d17",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "field": "Machine learning",
    "affil": [
@@ -14999,7 +15482,7 @@
    "category": "Research & papers",
    "id": "b9c250a146",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "cats": [
     "cs.CV",
@@ -15067,7 +15550,7 @@
    "category": "Research & papers",
    "id": "3a53149520",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.RO",
@@ -16022,7 +16505,7 @@
    "summary": "Long-horizon reinforcement learning (RL) for Deep Research agents is challenging to scale. Repeated live web search API calls make long rollouts slow and costly, and synthesizing realistic tasks beyond entity-centric web questions remains difficult. Inspired by automatic environment construction…",
    "date": 1796162180,
    "listed": 1796342400,
-   "score": 31,
+   "score": 32,
    "arxiv": "2612.02821",
    "authors": "Zijian Chen, Gonçalo Faria, Jingming Zhuo and 9 others",
    "shared_by": "Ai2",
@@ -16030,7 +16513,7 @@
    "category": "Research & papers",
    "id": "75c294186b",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "cats": [
     "cs.CL",
@@ -16611,7 +17094,7 @@
    "category": "Research & papers",
    "id": "1decdf49ac",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV"
@@ -16642,7 +17125,7 @@
    "category": "Research & papers",
    "id": "c75457224e",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "field": "Vision",
    "affil": [
@@ -16663,7 +17146,7 @@
    "category": "Research & papers",
    "id": "7f7924c99e",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CV"
@@ -16694,7 +17177,7 @@
    "category": "Research & papers",
    "id": "50d5ebfd9f",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "field": "AI and agents",
    "affil": [
@@ -16728,7 +17211,7 @@
    "category": "Research & papers",
    "id": "ff94bf5567",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CV"
@@ -16768,7 +17251,7 @@
    "summary": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool…",
    "date": 1796151551,
    "listed": 1796169600,
-   "score": 185,
+   "score": 188,
    "arxiv": "2612.02442",
    "authors": "Zezi Zeng, Yuke Zhao, Muzhao Tian and 7 others",
    "shared_by": "Microsoft Research",
@@ -16776,7 +17259,7 @@
    "category": "Research & papers",
    "id": "669d1d46ca",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.AI",
@@ -16799,7 +17282,7 @@
    "category": "Research & papers",
    "id": "03fdc9f637",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CV"
@@ -16820,7 +17303,7 @@
    "category": "Research & papers",
    "id": "dad64111f6",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CV",
@@ -16842,7 +17325,7 @@
    "category": "Research & papers",
    "id": "736134b2b4",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CV",
@@ -16865,7 +17348,7 @@
    "summary": "Evaluating open-ended outputs requires task-dependent judgments across multiple aspects of quality that must be balanced in context. Existing proxy metrics and model-based evaluators do not consistently align with human preferences. Although humans can often identify the better of two outputs,…",
    "date": 1796151482,
    "listed": 1796169600,
-   "score": 71,
+   "score": 72,
    "arxiv": "2612.02431",
    "authors": "Muzhao Tian, Anzhe Cheng, Zezi Zeng and 13 others",
    "shared_by": "Microsoft Research",
@@ -16873,7 +17356,7 @@
    "category": "Research & papers",
    "id": "60736b18ba",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.AI"
@@ -16894,7 +17377,7 @@
    "category": "Research & papers",
    "id": "eb66d0b24e",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "cats": [
     "cs.RO",
@@ -16908,7 +17391,7 @@
    "url": "https://www.alphaxiv.org/abs/2612.02428",
    "summary": "Video generators can turn editable scene layouts and motion plans into realistic footage, letting creators revise precise events without rebuilding finished 3D assets.",
    "date": 1796151421,
-   "score": 46,
+   "score": 48,
    "arxiv": "2612.02428",
    "authors": "Xinye Li, Liuzhou Zhang, Te Sun and 39 others",
    "cats": [
@@ -16941,7 +17424,7 @@
    "category": "Research & papers",
    "id": "e8462f7349",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "field": "Vision",
    "affil": [
@@ -16969,7 +17452,7 @@
    "category": "Research & papers",
    "id": "c3ae71d840",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CV",
@@ -17057,7 +17540,7 @@
    "category": "Research & papers",
    "id": "d00e4c635e",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "field": "AI and agents",
    "affil": [
@@ -17078,7 +17561,7 @@
    "category": "Research & papers",
    "id": "4201f8a5c7",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CV"
@@ -17194,7 +17677,7 @@
    "category": "Research & papers",
    "id": "d9045f3326",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.LG",
@@ -17212,7 +17695,7 @@
    "summary": "Artificial intelligence (AI) co-scientists and co-clinicians are rapidly advancing across biomedical research and clinical care. However, scaling such agents to diverse medical tasks is hindered by manual harness configuration across domain resources and runtime controls. Here we introduce…",
    "date": 1796148773,
    "listed": 1796169600,
-   "score": 62,
+   "score": 63,
    "arxiv": "2612.02356",
    "authors": "Jiashi Lin, Jianghan Shen, Chenyu Wang and 31 others",
    "shared_by": "Shanghai AI Laboratory",
@@ -17220,7 +17703,7 @@
    "category": "Research & papers",
    "id": "082deb83e2",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.AI"
@@ -17266,36 +17749,10 @@
   },
   {
    "title": "Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games",
-   "url": "https://huggingface.co/papers/2612.02332",
-   "summary": "We introduce Lumine 2, an open generalist agent that completes full-length modern AAA games in real time and generalizes across seen and unseen worlds. Operating directly from raw pixels to keyboard and mouse actions, Lumine 2 pairs a 24-second recent history with a multi-minute episodic history.…",
-   "date": 1796148084,
-   "listed": 1796342400,
-   "score": 12,
-   "arxiv": "2612.02332",
-   "authors": "Weihao Tan, Zhiyuan Hu, Bairen Yi and 14 others",
-   "source": "Hugging Face Papers",
-   "category": "Research & papers",
-   "id": "9e1370132e",
-   "kind": "paper",
-   "score_at": 1796625549,
-   "seen": 1796456584,
-   "cats": [
-    "cs.AI",
-    "cs.CL"
-   ],
-   "field": "AI and agents",
-   "affil": [
-    "Nanyang Technological University",
-    "National University of Singapore",
-    "Shanghai Jiao Tong University"
-   ]
-  },
-  {
-   "title": "Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games",
    "url": "https://www.alphaxiv.org/abs/2612.02332",
    "summary": "An open agent trained on 134 games completes entire AAA storylines and makes progress in unfamiliar titles using only screenshots and standard controls.",
    "date": 1796148084,
-   "score": 43,
+   "score": 44,
    "arxiv": "2612.02332",
    "authors": "Weihao Tan, Zhiyuan Hu, Bairen Yi and 14 others",
    "cats": [
@@ -17313,8 +17770,34 @@
    "category": "Research & papers",
    "id": "ef90861eaa",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796228686,
+   "field": "AI and agents",
+   "affil": [
+    "Nanyang Technological University",
+    "National University of Singapore",
+    "Shanghai Jiao Tong University"
+   ]
+  },
+  {
+   "title": "Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games",
+   "url": "https://huggingface.co/papers/2612.02332",
+   "summary": "We introduce Lumine 2, an open generalist agent that completes full-length modern AAA games in real time and generalizes across seen and unseen worlds. Operating directly from raw pixels to keyboard and mouse actions, Lumine 2 pairs a 24-second recent history with a multi-minute episodic history.…",
+   "date": 1796148084,
+   "listed": 1796342400,
+   "score": 12,
+   "arxiv": "2612.02332",
+   "authors": "Weihao Tan, Zhiyuan Hu, Bairen Yi and 14 others",
+   "source": "Hugging Face Papers",
+   "category": "Research & papers",
+   "id": "9e1370132e",
+   "kind": "paper",
+   "score_at": 1796625549,
+   "seen": 1796456584,
+   "cats": [
+    "cs.AI",
+    "cs.CL"
+   ],
    "field": "AI and agents",
    "affil": [
     "Nanyang Technological University",
@@ -17373,7 +17856,7 @@
    "category": "Research & papers",
    "id": "89071e81c9",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV"
@@ -17406,6 +17889,27 @@
    "ents": [
     "Amazon"
    ]
+  },
+  {
+   "title": "WebRelay: Plan-First Synthesis of Verifiable Long-Horizon Tasks for Browser Agents",
+   "url": "https://huggingface.co/papers/2612.02298",
+   "summary": "Long-horizon browser tasks require agents to gather live evidence across websites, carry intermediate values across steps, and synthesize structured artifacts. However, agents may rely on parametric knowledge rather than page content, thus producing plausible yet unsupported results. Furthermore,…",
+   "date": 1796147012,
+   "listed": 1796601600,
+   "score": 11,
+   "arxiv": "2612.02298",
+   "authors": "Chenting Xu, Chuang Peng, Zilin Guo and 8 others",
+   "shared_by": "SenseTime",
+   "source": "Hugging Face Papers",
+   "category": "Research & papers",
+   "id": "50b67e0f3a",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "cats": [
+    "cs.AI"
+   ],
+   "field": "AI and agents"
   },
   {
    "title": "Amazon Says Its Open-Weight Ergo AI Model Is the ‘Most Capable’ to Date",
@@ -17471,7 +17975,7 @@
    "category": "Research & papers",
    "id": "9bfdc62e90",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "cats": [
     "cs.CV",
@@ -17568,7 +18072,7 @@
    "category": "Research & papers",
    "id": "59182e37a2",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "field": "Robotics",
    "affil": [
@@ -17698,7 +18202,7 @@
    "url": "https://www.alphaxiv.org/abs/2612.02084",
    "summary": "The model lets assistants keep listening and responding during spoken conversations while delegated tasks run in the background and return results.",
    "date": 1796140100,
-   "score": 14,
+   "score": 15,
    "arxiv": "2612.02084",
    "authors": "Luxin Xu, Zhiqiu Zhang, Song Dai and 14 others",
    "cats": [
@@ -17713,7 +18217,7 @@
    "category": "Research & papers",
    "id": "efc0984de7",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "field": "AI and agents"
   },
@@ -17723,7 +18227,7 @@
    "summary": "Assistants for everyday life and scientific work must engage with users in real time while carrying out tasks that can take substantially longer than a conversational response. We present Sage-Interaction, an interaction omni-model that combines full-duplex communication with agentic task…",
    "date": 1796140100,
    "listed": 1796169600,
-   "score": 60,
+   "score": 61,
    "arxiv": "2612.02084",
    "authors": "Luxin Xu, Zhiqiu Zhang, Song Dai and 14 others",
    "shared_by": "Shanghai AI Laboratory",
@@ -17731,7 +18235,7 @@
    "category": "Research & papers",
    "id": "c08c4018b1",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.AI"
@@ -17779,7 +18283,7 @@
    "category": "Research & papers",
    "id": "78477b7f2d",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CV",
@@ -17813,6 +18317,27 @@
    ]
   },
   {
+   "title": "Synthetic Triangulation Matting for Translucent Color-Key Assets",
+   "url": "https://huggingface.co/papers/2612.02063",
+   "summary": "Translucent structures such as veils, glassware, and thin fabrics cannot be uniquely separated from a single uniform screen because three RGB channels must specify both foreground color and alpha. Classical triangulation resolves this ambiguity by photographing the subject against two known…",
+   "date": 1796139534,
+   "listed": 1796601600,
+   "score": 2,
+   "arxiv": "2612.02063",
+   "authors": "Muting Wang, Yicheng Xu, Jiayin Chen",
+   "shared_by": "Miyang Technology (Shanghai) Co., Ltd.",
+   "source": "Hugging Face Papers",
+   "category": "Research & papers",
+   "id": "47e1dac28b",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "cats": [
+    "cs.CV"
+   ],
+   "field": "Vision"
+  },
+  {
    "title": "SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference",
    "url": "https://www.alphaxiv.org/abs/2612.02036",
    "summary": "Compressing long-context caches lets language models serve more requests and decode faster, while retaining near-full-precision quality at three or four bits.",
@@ -17834,7 +18359,7 @@
    "category": "Research & papers",
    "id": "4eb5616387",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "field": "Machine learning",
    "affil": [
@@ -17912,7 +18437,7 @@
    "category": "Research & papers",
    "id": "8089303d44",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.RO",
@@ -18030,7 +18555,7 @@
    "category": "Research & papers",
    "id": "95efb45b60",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CV"
@@ -18051,7 +18576,7 @@
    "category": "Research & papers",
    "id": "cf4f769ae1",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CV",
@@ -18095,7 +18620,7 @@
    "category": "Research & papers",
    "id": "640f3e3e1b",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "cats": [
     "cs.RO"
@@ -18115,7 +18640,7 @@
    "category": "Research & papers",
    "id": "365bdafd68",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.AI",
@@ -18144,7 +18669,7 @@
    "category": "Research & papers",
    "id": "4d2f94a9e0",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "field": "AI and agents",
    "affil": [
@@ -18164,7 +18689,7 @@
    "category": "Research & papers",
    "id": "992f003eba",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.AI"
@@ -18265,7 +18790,7 @@
    "category": "Research & papers",
    "id": "41b2f4a779",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796625549,
    "cats": [
     "cs.RO"
@@ -18292,7 +18817,7 @@
    "category": "Research & papers",
    "id": "659b4987fe",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "field": "Robotics"
   },
@@ -18330,7 +18855,7 @@
    "category": "Research & papers",
    "id": "d8a653dd23",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.RO",
@@ -18363,7 +18888,7 @@
    "category": "Research & papers",
    "id": "2e3ca5aead",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "field": "AI and agents",
    "affil": [
@@ -18383,7 +18908,7 @@
    "category": "Research & papers",
    "id": "95d3f2eec8",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.AI"
@@ -18418,7 +18943,7 @@
    "category": "Research & papers",
    "id": "911ede7ac9",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "field": "Robotics",
    "affil": [
@@ -18454,7 +18979,7 @@
    "category": "Research & papers",
    "id": "e0170f941b",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CV"
@@ -18674,7 +19199,7 @@
    "category": "Research & papers",
    "id": "04f00cc91a",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796231154,
    "cats": [
     "cs.MA",
@@ -18751,7 +19276,7 @@
    "category": "Research & papers",
    "id": "fafc77a93d",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "field": "AI and agents",
    "affil": [
@@ -19020,7 +19545,7 @@
    "category": "Research & papers",
    "id": "f135b04007",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.AI",
@@ -19422,7 +19947,7 @@
    "category": "Research & papers",
    "id": "097478422d",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796613943,
    "cats": [
     "cs.CV"
@@ -19510,7 +20035,7 @@
    "category": "Research & papers",
    "id": "4c8cfe53c0",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "cats": [
     "cs.RO"
@@ -21483,7 +22008,7 @@
    "category": "Research & papers",
    "id": "bffa8b6140",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CL"
@@ -21495,7 +22020,7 @@
    "url": "https://www.alphaxiv.org/abs/2611.41696",
    "summary": "Researchers can connect frozen encoders of scientific data to language, enabling useful questions about modalities such as simulations and EEG with only a handful of paired examples.",
    "date": 1796059919,
-   "score": 469,
+   "score": 470,
    "arxiv": "2611.41696",
    "authors": "Randall Balestriero, Yann LeCun",
    "cats": [
@@ -21513,7 +22038,7 @@
    "category": "Research & papers",
    "id": "3beab4b87f",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "field": "AI and agents"
   },
@@ -21530,7 +22055,7 @@
    "category": "Research & papers",
    "id": "c701216d9d",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV",
@@ -21594,7 +22119,7 @@
    "summary": "GUI tasks require repeated visual grounding, whose efficiency is key to completion time. Efficiency relative to humans matters for agents' practical value and adoption. High-performing agents often pursue accuracy through extended reasoning, zooming, and cropping at substantial latency costs, yet…",
    "date": 1796058857,
    "listed": 1796342400,
-   "score": 285,
+   "score": 291,
    "arxiv": "2611.41659",
    "authors": "Chenhao Dang, Jiahe Song, Tonghan Wang and 8 others",
    "shared_by": "OpenDataLab",
@@ -21602,7 +22127,7 @@
    "category": "Research & papers",
    "id": "8e37b2ac37",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "cats": [
     "cs.CV",
@@ -22159,7 +22684,7 @@
    "category": "Research & papers",
    "id": "f1e14208f0",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV"
@@ -23298,6 +23823,16 @@
    "seen": 1796078376
   },
   {
+   "title": "Anti-AI group launches new campaign",
+   "url": "https://www.semafor.com/article/11/30/2026/anti-ai-group-launches-new-campaign",
+   "summary": "Irreplaceable is launching a new campaign on Monday modeled after the Nuclear Freeze campaign of the 1980s.",
+   "date": 1796032437,
+   "source": "Semafor",
+   "category": "News",
+   "id": "1e917b9dff",
+   "seen": 1796078376
+  },
+  {
    "title": "CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning",
    "url": "https://huggingface.co/papers/2611.40817",
    "summary": "Representations matter. Frontier LLMs increasingly solve complex tasks by writing and executing code, raising the question of how visual inputs can be represented in the same medium. Reconstructing images and videos as executable programs makes appearance, geometry, and temporal dynamics explicit,…",
@@ -23318,16 +23853,6 @@
     "cs.LG"
    ],
    "field": "Vision"
-  },
-  {
-   "title": "Anti-AI group launches new campaign",
-   "url": "https://www.semafor.com/article/11/30/2026/anti-ai-group-launches-new-campaign",
-   "summary": "Irreplaceable is launching a new campaign on Monday modeled after the Nuclear Freeze campaign of the 1980s.",
-   "date": 1796032437,
-   "source": "Semafor",
-   "category": "News",
-   "id": "1e917b9dff",
-   "seen": 1796078376
   },
   {
    "title": "ZoomLynx: Learning to Zoom In on What Matters",
@@ -23429,6 +23954,27 @@
     "cs.CV"
    ],
    "field": "Vision"
+  },
+  {
+   "title": "GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos",
+   "url": "https://huggingface.co/papers/2611.40739",
+   "summary": "Dexterous manipulation is essential for many real-world tasks, yet robots still struggle to achieve human-like agility under occlusion and complex hand-object interactions. World-action models (WAMs) offer a promising approach by jointly learning action generation and visual dynamics. However,…",
+   "date": 1796030036,
+   "listed": 1796601600,
+   "score": 9,
+   "arxiv": "2611.40739",
+   "authors": "Angyuan Ma, Boyuan Wang, Bingyao Yu and 30 others",
+   "shared_by": "GigaAI",
+   "source": "Hugging Face Papers",
+   "category": "Research & papers",
+   "id": "beb49ed5e6",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "cats": [
+    "cs.RO"
+   ],
+   "field": "Robotics"
   },
   {
    "title": "EZCAM: Data, Benchmark, and Policy for Embodied Photography",
@@ -23776,7 +24322,7 @@
    "category": "Research & papers",
    "id": "3069dbdb76",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV"
@@ -25350,7 +25896,7 @@
    "category": "Research & papers",
    "id": "2b92e46b63",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV",
@@ -25407,7 +25953,7 @@
    "summary": "Interactive co-speech motion generation requires responding to both participants' speech and the preceding exchange while maintaining coherent motion as speech arrives. However, conditioning on separately encoded speech limits joint speech-motion context modeling, while training only on reference…",
    "date": 1795873055,
    "listed": 1796601600,
-   "score": 10,
+   "score": 14,
    "arxiv": "2611.38824",
    "authors": "Jack Yu, Jiangtao Hu, Jamie and 2 others",
    "shared_by": "LimX Dynamics",
@@ -25415,7 +25961,7 @@
    "category": "Research & papers",
    "id": "ad987a23e8",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796613943,
    "cats": [
     "cs.CV"
@@ -25505,12 +26051,33 @@
    ]
   },
   {
+   "title": "Projective Steering of In Situ-Identified Attention Heads Improves Directional Relation Prediction in Vision-Language Models",
+   "url": "https://huggingface.co/papers/2611.38708",
+   "summary": "Despite their strong general capabilities, vision-language models (VLMs) struggle to accurately predict directional relations such as left of, right of, above, below, in front of, and behind. Steering offers a lightweight way to improve model behavior at inference time without expensive weight…",
+   "date": 1795860452,
+   "listed": 1796601600,
+   "score": 8,
+   "arxiv": "2611.38708",
+   "authors": "Patricia Stöhr, Hannah Kniesel, Timo Ropinski",
+   "shared_by": "Visual Computing Group University Ulm",
+   "source": "Hugging Face Papers",
+   "category": "Research & papers",
+   "id": "6db9408b51",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "cats": [
+    "cs.CV"
+   ],
+   "field": "Vision"
+  },
+  {
    "title": "ExecHMR: Transition-Aware Recovery of Robot-Executable Human Motion with Bidirectional Alignment",
    "url": "https://huggingface.co/papers/2611.38651",
    "summary": "Human motion recovery (HMR) from monocular video enables humanoid robot imitation, yet existing methods prioritize pose accuracy without explicitly modeling the transition dynamics required for reliable robot execution. Recent post-hoc fine-tuning with simulation-based tracking feedback treats…",
    "date": 1795855598,
    "listed": 1796601600,
-   "score": 8,
+   "score": 12,
    "arxiv": "2611.38651",
    "authors": "Jamie, Leo Fung, Jack Yu and 1 other",
    "shared_by": "LimX Dynamics",
@@ -25518,7 +26085,7 @@
    "category": "Research & papers",
    "id": "6b0fde844a",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796613943,
    "cats": [
     "cs.RO",
@@ -25532,7 +26099,7 @@
    "summary": "Streaming text-to-motion generates continuous motion from instructions that arrive one at a time, without access to future prompts. Training such a model should assign each piece of text to the motion it describes, yet many motion datasets caption entire clips without marking where each action…",
    "date": 1795853160,
    "listed": 1796601600,
-   "score": 10,
+   "score": 14,
    "arxiv": "2611.38624",
    "authors": "Leo Fung, Jamie, Jack Yu and 1 other",
    "shared_by": "LimX Dynamics",
@@ -25540,7 +26107,7 @@
    "category": "Research & papers",
    "id": "1a0443055b",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796613943,
    "cats": [
     "cs.RO"
@@ -26363,7 +26930,7 @@
    "category": "Research & papers",
    "id": "b4d633a572",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "field": "Vision",
    "affil": [
@@ -26418,7 +26985,7 @@
    "category": "Research & papers",
    "id": "db7fe848d2",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "field": "Robotics",
    "affil": [
@@ -26467,7 +27034,7 @@
    "category": "Research & papers",
    "id": "dfe252aee1",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.CV"
@@ -26607,7 +27174,7 @@
    "category": "Research & papers",
    "id": "488377a07c",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "field": "Vision",
    "affil": [
@@ -26637,7 +27204,7 @@
    "category": "Research & papers",
    "id": "7dea4f0a53",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "field": "Vision",
    "affil": [
@@ -26667,7 +27234,7 @@
    "category": "Research & papers",
    "id": "b8e894af24",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "field": "Robotics",
    "affil": [
@@ -26722,7 +27289,7 @@
    "category": "Research & papers",
    "id": "4ad976db13",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.AI"
@@ -26787,7 +27354,7 @@
    "category": "Research & papers",
    "id": "4faa3f3caa",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.LG",
@@ -26872,7 +27439,7 @@
    "category": "Research & papers",
    "id": "c53bd51889",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.CV"
@@ -26996,7 +27563,7 @@
    "category": "Research & papers",
    "id": "b05f9910af",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "field": "Machine learning"
   },
@@ -27014,7 +27581,7 @@
    "category": "Research & papers",
    "id": "a0422862fb",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.LG",
@@ -27057,7 +27624,7 @@
    "category": "Research & papers",
    "id": "28981ec31d",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "field": "AI and agents",
    "affil": [
@@ -27099,7 +27666,7 @@
    "category": "Research & papers",
    "id": "3d6f0428ec",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "field": "Vision",
    "affil": [
@@ -27120,7 +27687,7 @@
    "category": "Research & papers",
    "id": "84dc457b8c",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.CV"
@@ -27255,7 +27822,7 @@
    "category": "Research & papers",
    "id": "3e4455e927",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "field": "Vision"
   },
@@ -27273,7 +27840,7 @@
    "category": "Research & papers",
    "id": "9e1ae0f203",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.CV"
@@ -27294,7 +27861,7 @@
    "category": "Research & papers",
    "id": "561b38146a",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.CV",
@@ -27330,7 +27897,7 @@
    "category": "Research & papers",
    "id": "ebe9932868",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.AI",
@@ -27391,14 +27958,14 @@
    "summary": "Equipping large language model agents with reusable skills improves exploration and generalization in agentic reinforcement learning. However, existing skill-learning methods typically distill trajectories into isolated skills via costly language-model generation and update the bank only by adding…",
    "date": 1795758708,
    "listed": 1795996800,
-   "score": 7,
+   "score": 8,
    "arxiv": "2611.36935",
    "authors": "Jue Hou, Chengyi Yang, Renxu Bao and 6 others",
    "source": "Hugging Face Papers",
    "category": "Research & papers",
    "id": "a581a1d96c",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.AI",
@@ -27406,6 +27973,27 @@
     "cs.LG"
    ],
    "field": "AI and agents"
+  },
+  {
+   "title": "Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes",
+   "url": "https://huggingface.co/papers/2611.36923",
+   "summary": "Active exploration in cluttered environments is essential for reconstructing occluded 3D scenes, requiring both observation and physical interaction. Existing methods rely on belief maps that indicate where the scene is unresolved but not how each region can be resolved, estimating the gains of…",
+   "date": 1795757700,
+   "listed": 1796601600,
+   "score": 5,
+   "arxiv": "2611.36923",
+   "authors": "Suyun Lee, Minsoo Choi, Jihwan Gong and 3 others",
+   "shared_by": "Seoul National University",
+   "source": "Hugging Face Papers",
+   "category": "Research & papers",
+   "id": "93560c4e67",
+   "kind": "paper",
+   "score_at": 1796635550,
+   "seen": 1796635550,
+   "cats": [
+    "cs.RO"
+   ],
+   "field": "Robotics"
   },
   {
    "title": "DSArena: Evaluating LLMs as Data Science Agents through Human Preferences",
@@ -27421,7 +28009,7 @@
    "category": "Research & papers",
    "id": "82ff64f93a",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.AI",
@@ -27434,7 +28022,7 @@
    "url": "https://www.alphaxiv.org/abs/2611.36849",
    "summary": "The benchmark tests whether vision-language models can infer what others have seen and use that knowledge to guide cooperation in shared spaces.",
    "date": 1795750667,
-   "score": 57,
+   "score": 58,
    "arxiv": "2611.36849",
    "authors": "Han Yin, Yining Hong, Jiageng Liu and 8 others",
    "cats": [
@@ -27456,7 +28044,7 @@
    "category": "Research & papers",
    "id": "95ee40c983",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "field": "Vision",
    "affil": [
@@ -27477,7 +28065,7 @@
    "category": "Research & papers",
    "id": "c0db45de34",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.CL"
@@ -27518,7 +28106,7 @@
    "category": "Research & papers",
    "id": "308b614dd9",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.LG",
@@ -27683,7 +28271,7 @@
    "category": "Research & papers",
    "id": "7c75e8ee35",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "field": "Language",
    "affil": [
@@ -27789,7 +28377,7 @@
    "category": "Research & papers",
    "id": "243da34adf",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.LG",
@@ -27824,7 +28412,7 @@
    "category": "Research & papers",
    "id": "2d028a7b18",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.CV"
@@ -27852,7 +28440,7 @@
    "category": "Research & papers",
    "id": "3a8b03b347",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "field": "Robotics",
    "affil": [
@@ -27873,7 +28461,7 @@
    "category": "Research & papers",
    "id": "0c6ae471a2",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.RO",
@@ -27919,7 +28507,7 @@
    "category": "Research & papers",
    "id": "bd3b8f367e",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.CV"
@@ -27983,7 +28571,7 @@
    "category": "Research & papers",
    "id": "19d7888806",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.CV"
@@ -28003,7 +28591,7 @@
    "category": "Research & papers",
    "id": "b8430bb386",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.LG",
@@ -28047,7 +28635,7 @@
    "category": "Research & papers",
    "id": "68058c5cf3",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.CV"
@@ -28068,7 +28656,7 @@
    "category": "Research & papers",
    "id": "7373332b6e",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.CV"
@@ -28089,7 +28677,7 @@
    "category": "Research & papers",
    "id": "5ee28dfc7d",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.RO"
@@ -28109,7 +28697,7 @@
    "category": "Research & papers",
    "id": "616bcca3ae",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.AI",
@@ -28207,7 +28795,7 @@
    "category": "Research & papers",
    "id": "f52c0ef703",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.CV"
@@ -28247,7 +28835,7 @@
    "category": "Research & papers",
    "id": "7095c9abfe",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.LG"
@@ -28275,7 +28863,7 @@
    "category": "Research & papers",
    "id": "06d6f12d28",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "field": "AI and agents",
    "affil": [
@@ -28328,7 +28916,7 @@
    "category": "Research & papers",
    "id": "ed4cbd2121",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.CV"
@@ -28349,7 +28937,7 @@
    "category": "Research & papers",
    "id": "a8a39df343",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.CV"
@@ -28369,7 +28957,7 @@
    "category": "Research & papers",
    "id": "6a0e103065",
    "kind": "paper",
-   "score_at": 1796592022,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "cats": [
     "cs.CV"
@@ -28496,7 +29084,7 @@
    "category": "Research & papers",
    "id": "967d802cf9",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796078376,
    "field": "AI and agents"
   },
@@ -30478,7 +31066,7 @@
    "category": "Research & papers",
    "id": "f7df6e6b82",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.CL",
@@ -30645,7 +31233,7 @@
    "category": "Research & papers",
    "id": "07af9c5780",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.CV",
@@ -30730,7 +31318,7 @@
    "category": "Research & papers",
    "id": "61e574bea3",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.CV"
@@ -30974,7 +31562,7 @@
    "category": "Research & papers",
    "id": "cde2e17877",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.CV"
@@ -31056,7 +31644,7 @@
    "category": "Research & papers",
    "id": "c8e92f78ca",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.CV"
@@ -31223,7 +31811,7 @@
    "summary": "We envision social world models that sustain persistent, evolving virtual societies, where autonomous characters accumulate experiences, develop relationships, and create stories that people can watch, enter, and influence. Realizing this vision requires preserving the social causes and…",
    "date": 1795622473,
    "listed": 1796601600,
-   "score": 17,
+   "score": 27,
    "arxiv": "2611.35062",
    "authors": "Zoooo Team, Zeyu Zhang, Xianghao Kong and 12 others",
    "shared_by": "MMLab@HKUST",
@@ -31231,7 +31819,7 @@
    "category": "Research & papers",
    "id": "90de7143b2",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796625549,
    "cats": [
     "cs.AI"
@@ -31672,7 +32260,7 @@
    "category": "Research & papers",
    "id": "4342d45f5c",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.CV",
@@ -32070,7 +32658,7 @@
    "category": "Research & papers",
    "id": "17dea68416",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796613943,
    "cats": [
     "cs.CV",
@@ -32121,7 +32709,7 @@
    "category": "Research & papers",
    "id": "cf71a125cc",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.CV",
@@ -32233,7 +32821,7 @@
    "category": "Research & papers",
    "id": "ea247b47b5",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.CV"
@@ -32579,7 +33167,7 @@
    "category": "Research & papers",
    "id": "ec4696bbb0",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.CL",
@@ -32778,7 +33366,7 @@
    "category": "Research & papers",
    "id": "65f9a6336a",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.CV"
@@ -34020,7 +34608,7 @@
    "category": "Research & papers",
    "id": "98d5c63174",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV"
@@ -34559,7 +35147,7 @@
    "category": "Research & papers",
    "id": "cbd6c73ad3",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.CV"
@@ -35563,7 +36151,7 @@
    "category": "Research & papers",
    "id": "e5488922af",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796473156,
    "cats": [
     "cs.CV"
@@ -35683,7 +36271,7 @@
    "kind": "paper",
    "seen": 1795681885,
    "listed": 1795651200,
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "cats": [
     "cs.CV"
    ],
@@ -35992,7 +36580,7 @@
    "category": "Research & papers",
    "id": "b3bc1206fc",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.RO",
@@ -36363,7 +36951,7 @@
    "kind": "paper",
    "seen": 1795681885,
    "listed": 1795651200,
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "cats": [
     "cs.CV"
    ],
@@ -36500,7 +37088,7 @@
    "category": "Research & papers",
    "id": "f37a914567",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1795681885,
    "cats": [
     "cs.CV",
@@ -36896,14 +37484,14 @@
    "summary": "A foundation model for time series is pretrained once and then asked to forecast series it has never seen, so the evidence for it is its score on held-out datasets. Such datasets are scarce, and a few public leaderboards carry most comparisons, yet none of them states how small a difference its…",
    "date": 1795471517,
    "listed": 1795737600,
-   "score": 63,
+   "score": 64,
    "arxiv": "2611.31619",
    "authors": "Arya Sikder, Sriram Pillutla",
    "source": "Hugging Face Papers",
    "category": "Research & papers",
    "id": "9636993dcb",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.LG",
@@ -37122,7 +37710,7 @@
    "category": "Research & papers",
    "id": "bd9323617f",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.CV"
@@ -37169,7 +37757,7 @@
    "category": "Research & papers",
    "id": "74cb5bdf3d",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "q-fin.PR"
@@ -37364,7 +37952,7 @@
    "category": "Research & papers",
    "id": "c7c90aeaca",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796613943,
    "cats": [
     "cs.CV",
@@ -37413,7 +38001,7 @@
    "category": "Research & papers",
    "id": "50feeb1570",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1795681885,
    "cats": [
     "cs.CV",
@@ -37630,7 +38218,7 @@
    "category": "Research & papers",
    "id": "aa5cf4fda4",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.SC"
@@ -38174,7 +38762,7 @@
    "category": "Research & papers",
    "id": "7b3febd5b7",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1795681885,
    "cats": [
     "cs.CL",
@@ -38410,7 +38998,7 @@
    "category": "Research & papers",
    "id": "389b844f08",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1795681885,
    "cats": [
     "cs.CV",
@@ -38506,7 +39094,7 @@
    "category": "Research & papers",
    "id": "2e6f0f3077",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1795681885,
    "cats": [
     "cs.CV",
@@ -38751,7 +39339,7 @@
    "category": "Research & papers",
    "id": "930a042a77",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "eess.AS"
@@ -39100,7 +39688,7 @@
    "category": "Research & papers",
    "id": "126501aed6",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.AI"
@@ -39141,7 +39729,7 @@
    "category": "Research & papers",
    "id": "f16fc64b85",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.SE",
@@ -39163,7 +39751,7 @@
    "category": "Research & papers",
    "id": "b6fa897249",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1795681885,
    "cats": [
     "cs.CV"
@@ -39197,7 +39785,7 @@
    "category": "Research & papers",
    "id": "48dc834320",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1795681885,
    "cats": [
     "cs.CL",
@@ -39230,7 +39818,7 @@
    "category": "Research & papers",
    "id": "493f9f9e6f",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CL"
@@ -39326,34 +39914,6 @@
     "cs.AI"
    ],
    "field": "Vision"
-  },
-  {
-   "title": "Connected intelligence for in-house legal",
-   "url": "https://openai.com/business/learn/connected-intelligence-for-in-house-legal",
-   "summary": "Watch OpenAI’s Stacey Wang and Craig Bruney, Mary O’Carroll of LECG, and Cooley’s Richard Segal explore how AI can help in-house legal teams connect business context, build reusable workflows and get more from outside counsel.",
-   "date": 1795420800,
-   "source": "OpenAI",
-   "category": "Labs",
-   "id": "f8a4e02f42",
-   "seen": 1795420800,
-   "ents": [
-    "OpenAI"
-   ],
-   "org": "OpenAI"
-  },
-  {
-   "title": "Richpanel helps companies automate 50% of support in 30 days",
-   "url": "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
-   "summary": "Richpanel uses GPT-6 Astra and GPT-6.1 Sol to equip its AI support agents with tools and procedures, and GPT-6 Luna for their conversations.",
-   "date": 1795420800,
-   "source": "OpenAI",
-   "category": "Labs",
-   "id": "680b35173b",
-   "seen": 1795420800,
-   "ents": [
-    "GPT"
-   ],
-   "org": "OpenAI"
   },
   {
    "title": "RoomTokens: Masked Diffusion over Structured Tokens for Indoor Scene Synthesis",
@@ -39523,7 +40083,7 @@
    "category": "Research & papers",
    "id": "ba3e993ef6",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.LG"
@@ -39609,7 +40169,7 @@
    "category": "Research & papers",
    "id": "97bce453eb",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.AI",
@@ -39688,14 +40248,14 @@
    "summary": "Agentic pipelines that combine graph detectors, deterministic rules, retrieval-augmented generation and an LLM judge are being proposed to monitor illicit cryptocurrency flows and to write regulation-citing justifications for analysts. They are evaluated on end-to-end accuracy or on the quality of…",
    "date": 1795389410,
    "listed": 1795651200,
-   "score": 2,
+   "score": 3,
    "arxiv": "2611.29829",
    "authors": "Vaishnavi Chaughule, Yuchen Zhang, Mohammed Ahnaf Tajwar and 5 others",
    "source": "Hugging Face Papers",
    "category": "Research & papers",
    "id": "16dccd0a72",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.AI"
@@ -40036,7 +40596,7 @@
    "category": "Research & papers",
    "id": "fff0487071",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.AI"
@@ -40077,7 +40637,7 @@
    "category": "Research & papers",
    "id": "2a15835307",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.RO",
@@ -40222,7 +40782,7 @@
    "summary": "Autoresearch agents, which autonomously design, run, and refine experiments, are accelerating scientific progress, particularly in AI research. However, existing agents rely on harnesses that combine multiple mechanisms, making it difficult to determine how individual components contribute to…",
    "date": 1795202561,
    "listed": 1795651200,
-   "score": 8,
+   "score": 10,
    "arxiv": "2611.28244",
    "authors": "Kelvin Kiu-Wai Tam, Newt Hue-Nam K. Nguyen, Tianshi Zheng and 8 others",
    "shared_by": "HKUST",
@@ -40230,7 +40790,7 @@
    "category": "Research & papers",
    "id": "a3283495e5",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.AI"
@@ -40251,7 +40811,7 @@
    "category": "Research & papers",
    "id": "6cfbaf9eeb",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.IR",
@@ -40466,7 +41026,7 @@
    "category": "Research & papers",
    "id": "8620be798f",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796085984,
    "cats": [
     "cs.SE",
@@ -40807,7 +41367,7 @@
    "category": "Research & papers",
    "id": "46c094a9cd",
    "kind": "paper",
-   "score_at": 1796613943,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.AI"
@@ -40980,7 +41540,7 @@
    "category": "Research & papers",
    "id": "1c013b363c",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CL",
@@ -41002,7 +41562,7 @@
    "category": "Research & papers",
    "id": "66fe800a73",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CL",
@@ -41023,7 +41583,7 @@
    "category": "Research & papers",
    "id": "51c727335e",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.AI",
@@ -41102,7 +41662,7 @@
    "category": "Research & papers",
    "id": "e4d782ea2b",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1795681885,
    "cats": [
     "cs.LG",
@@ -41138,7 +41698,7 @@
    "summary": "Lane-level maps provide foundational structured road information for navigation, intelligent driving, and intelligent transportation systems. Understanding road-scene semantics from structural and contextual cues is essential for reliable lane-level map updating, yet remains challenging in…",
    "date": 1794060482,
    "listed": 1796169600,
-   "score": 1,
+   "score": 2,
    "arxiv": "2611.10746",
    "authors": "Deguo Xia, Zihan Li, Jiaqi Wang and 10 others",
    "shared_by": "BAIDU",
@@ -41146,7 +41706,7 @@
    "category": "Research & papers",
    "id": "abbc1d8217",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CV",
@@ -41330,7 +41890,7 @@
    "category": "Research & papers",
    "id": "1fcfd0b7c4",
    "kind": "paper",
-   "score_at": 1796604158,
+   "score_at": 1796635550,
    "seen": 1796228686,
    "cats": [
     "cs.CV",
@@ -41351,7 +41911,7 @@
    "category": "Research & papers",
    "id": "b90ae5be4b",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV"
@@ -41408,7 +41968,7 @@
    "category": "Research & papers",
    "id": "57017ac735",
    "kind": "paper",
-   "score_at": 1796581297,
+   "score_at": 1796635550,
    "seen": 1795681885,
    "cats": [
     "cs.HC",
@@ -41485,7 +42045,7 @@
    "category": "Research & papers",
    "id": "1435e40cee",
    "kind": "paper",
-   "score_at": 1796625549,
+   "score_at": 1796635550,
    "seen": 1796456584,
    "cats": [
     "cs.CV",
@@ -66077,7 +66637,7 @@
     "name": "hand-checked",
     "url": null,
     "license": null,
-    "fetched": 1796625549,
+    "fetched": 1796635550,
     "events": 26,
     "updated": 1796169600
    }
